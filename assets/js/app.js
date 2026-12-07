@@ -241,7 +241,7 @@
     var index = $writerCards.index($card) + 1;
     if (index < 1) index = 1;
 
-    $("#modal-number").text(pad(index) + " / 10");
+    $("#modal-number").text(pad(index) + " / " + pad($writerCards.length));
     $("#modal-title").text(item.ism);
     $("#modal-period").text(item.davr);
     $("#modal-era").text(item.davr + " adabiyoti · " + item.yillar);
@@ -274,7 +274,7 @@
     $("#modal-image").attr({ src: $link.data("image"), alt: $link.data("name") + " portreti" });
 
     var index = $writerCards.index($link.closest(".writer-card")) + 1;
-    $("#modal-number").text(pad(index > 0 ? index : 1) + " / 10");
+    $("#modal-number").text(pad(index > 0 ? index : 1) + " / " + pad($writerCards.length));
 
     $modalLoading.prop("hidden", false);
     $modalDetails.prop("hidden", true);
@@ -843,7 +843,7 @@
   /* ---------- 12. PDF yuklab olish ---------- */
   $doc.on("click", "[data-book-download]", function () {
     var title = $(this).attr("data-book-download");
-    showToast("“" + title + "” PDF ma’lumotnomasi yuklanmoqda.");
+    showToast("“" + title + "” 4 betlik PDF ma’lumotnomasi yuklanmoqda.");
   });
 
   /* ---------- 13. Tashqi havolalar ---------- */

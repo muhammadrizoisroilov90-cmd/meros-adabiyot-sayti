@@ -1549,6 +1549,38 @@ button:focus:not(:focus-visible) { outline: none; }
   --book-bg: radial-gradient(circle at 50% 34%, #3c443c, #121712 68%), #121712;
   --book-ink: #e8d9b0;
 }
+.book-object--boburnoma {
+  --book-bg: radial-gradient(circle at 50% 34%, #1c6a4e, #06170f 68%), #06170f;
+  --book-ink: #f0d99c;
+}
+.book-object--mehrob {
+  --book-bg: radial-gradient(circle at 50% 34%, #7a2f45, #250a13 68%), #250a13;
+  --book-ink: #f0d3c0;
+}
+.book-object--qutlug {
+  --book-bg: radial-gradient(circle at 50% 34%, #557a34, #17250c 68%), #17250c;
+  --book-ink: #e8e0a8;
+}
+.book-object--sarob {
+  --book-bg: radial-gradient(circle at 50% 34%, #7a6435, #251d0b 68%), #251d0b;
+  --book-ink: #f2e2b8;
+}
+.book-object--ufq {
+  --book-bg: radial-gradient(circle at 50% 34%, #2f6a8a, #081a26 68%), #081a26;
+  --book-ink: #d9ecf5;
+}
+.book-object--dunyo {
+  --book-bg: radial-gradient(circle at 50% 34%, #8a5f34, #2a1a0b 68%), #2a1a0b;
+  --book-ink: #f6dfbc;
+}
+.book-object--shaytanat {
+  --book-bg: radial-gradient(circle at 50% 34%, #6b2424, #190606 68%), #190606;
+  --book-ink: #ecc2b2;
+}
+.book-object--ozbegim {
+  --book-bg: radial-gradient(circle at 50% 34%, #24705c, #071a13 68%), #071a13;
+  --book-ink: #efd99a;
+}
 
 .book-info { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .book-info h3 { font-size: 1.02rem; line-height: 1.25; }
@@ -1566,10 +1598,25 @@ button:focus:not(:focus-visible) { outline: none; }
 }
 .book-note {
   margin-top: 9px;
-  margin-bottom: 14px;
+  margin-bottom: 8px;
   color: var(--muted);
   font-size: 0.7rem;
   line-height: 1.6;
+}
+.book-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-bottom: 14px;
+  color: var(--muted-2);
+  font-size: 0.58rem;
+  line-height: 1.55;
+}
+.book-contents span {
+  color: var(--gold);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .book-pdf-badge {

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Hamid Olimjon portreti">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.82" y2="1">
+      <stop offset="0" stop-color="#3b1a24"/>
+      <stop offset="0.58" stop-color="#12060a"/>
+      <stop offset="1" stop-color="#040907"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="38%" r="55%">
+      <stop offset="0" stop-color="#e0b49e" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#e0b49e" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#e0b49e" opacity="0.32"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#halo)"/>
+  <rect width="800" height="1000" fill="url(#dots)" opacity="0.34"/>
+  <path d="M400 70 L710 250 L710 610 L400 790 L90 610 L90 250 Z" fill="none" stroke="#e0b49e" stroke-opacity="0.18" stroke-width="2"/>
+  <path d="M400 110 L670 270 L670 590 L400 750 L130 590 L130 270 Z" fill="none" stroke="#e0b49e" stroke-opacity="0.12" stroke-width="1.5"/>
+  <path d="M130 1000 C150 760 265 650 400 650 C535 650 650 760 670 1000 Z" fill="#e0b49e" opacity="0.08"/>
+  <circle cx="400" cy="430" r="160" fill="#e0b49e" opacity="0.07"/>
+  <circle cx="400" cy="430" r="190" fill="none" stroke="#e0b49e" stroke-opacity="0.4" stroke-width="2"/>
+  <circle cx="400" cy="430" r="204" fill="none" stroke="#e0b49e" stroke-opacity="0.16" stroke-width="1"/>
+  <path d="M400 220 l16 48 48 16 -48 16 -16 48 -16 -48 -48 -16 48 -16 z" fill="#e0b49e" opacity="0.5"/>
+  <text x="400" y="492" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="170" font-weight="600" fill="#e0b49e" opacity="0.92">HO</text>
+  <text x="400" y="812" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="8" fill="#e0b49e" opacity="0.7">MEROS</text>
+  <text x="400" y="850" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" letter-spacing="4" fill="#f8f2e5" opacity="0.5">SOVET</text>
+  <rect x="36" y="36" width="728" height="928" rx="20" fill="none" stroke="#e0b49e" stroke-opacity="0.32"/>
+</svg>

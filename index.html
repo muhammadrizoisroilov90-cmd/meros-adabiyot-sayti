@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Meros — O‘zbek tili va adabiyotiga oid zamonaviy ta’limiy platforma. Top 10 adib, asarlar kutubxonasi, interaktiv testlar, AJAX materiallari va kod namunasi.">
+  <meta name="description" content="Meros — O‘zbek tili va adabiyotiga oid zamonaviy ta’limiy platforma. 33 nafar adib, 16 asar kutubxonasi, interaktiv testlar, AJAX materiallari va kod namunasi.">
   <meta name="theme-color" content="#07110e">
   <title>Meros — O‘zbek tili va adabiyoti</title>
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
@@ -36,8 +36,8 @@
     MEROS — SAHIFA TUZILISHI
     01. header        — logo, navigatsiya, mavzu almashtirish va mobil menyu
     02. hero          — birinchi ekran va asosiy chaqiruvlar
-    03. #adiblar      — 10 nafar adib, davr filtri, qidiruv va modal oyna
-    04. #asarlar      — 8 ta kitob muqovasi va PDF yuklab olish
+    03. #adiblar      — 33 nafar adib, davr filtri, qidiruv va modal oyna
+    04. #asarlar      - 16 ta kitob muqovasi va 4 betlik PDF yuklab olish
     05. #test         — 5 savolli interaktiv bilim sinovi
     06. #materiallar  — jQuery AJAX orqali JSON materiallarini yuklash
     07. #kod          — VS Code uslubidagi kod oynasi
@@ -150,10 +150,10 @@
               <img src="assets/images/adiblar/navoiy.jpg" alt="" width="64" height="64" loading="eager">
               <img src="assets/images/adiblar/qodiriy.jpg" alt="" width="64" height="64" loading="eager">
               <img src="assets/images/adiblar/cholpon.jpg" alt="" width="64" height="64" loading="eager">
-              <span>+7</span>
+              <span>+30</span>
             </div>
             <div class="proof-copy">
-              <strong>10 buyuk adib</strong>
+              <strong>33 nafar buyuk adib</strong>
               <span>bir platformada</span>
             </div>
             <span class="proof-divider" aria-hidden="true"></span>
@@ -175,7 +175,7 @@
           <article class="hero-portrait glass">
             <div class="portrait-frame">
               <img src="assets/images/adiblar/navoiy.jpg" alt="Alisher Navoiy portreti" width="800" height="1000" loading="eager">
-              <span class="portrait-index">01 / 10</span>
+              <span class="portrait-index">01 / 33</span>
               <span class="portrait-seal" aria-hidden="true">M</span>
             </div>
             <div class="portrait-copy">
@@ -189,7 +189,7 @@
 
           <div class="float-card float-card--stat" aria-hidden="true">
             <span class="float-icon"><svg class="icon"><use href="#i-sparkle"></use></svg></span>
-            <strong>10</strong>
+            <strong>33</strong>
             <span>asrlar osha<br>yashagan ovoz</span>
           </div>
 
@@ -235,19 +235,19 @@
       <div class="container">
         <header class="section-head section-head--split">
           <div>
-            <span class="eyebrow"><span class="eyebrow-line"></span>Top 10 · adabiy meros</span>
+            <span class="eyebrow"><span class="eyebrow-line"></span>Top 33 · adabiy meros</span>
             <h2 id="writers-title">Asrlar osha yashagan <em>ovozlar</em></h2>
           </div>
-          <p class="section-lead">Mumtoz davrdan mustaqillik davrigacha — o‘zbek adabiyotining yo‘nalishini belgilagan o‘n buyuk ijodkor. Kartochkani bosib, hayoti, asarlari va merosi bilan batafsil tanishing.</p>
+          <p class="section-lead">Mumtoz davrdan mustaqillik davrigacha — o‘zbek adabiyotining yo‘nalishini belgilagan 33 nafar buyuk ijodkor. Kartochkani bosib, hayoti, asarlari va merosi bilan batafsil tanishing.</p>
         </header>
 
         <div class="writers-toolbar glass">
           <div class="filter-chips" role="group" aria-label="Davr bo‘yicha filtr">
-            <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Barchasi <span>10</span></button>
-            <button class="chip" type="button" data-filter="mumtoz" aria-pressed="false">Mumtoz <span>1</span></button>
-            <button class="chip" type="button" data-filter="jadid" aria-pressed="false">Jadid <span>3</span></button>
-            <button class="chip" type="button" data-filter="sovet" aria-pressed="false">Sovet <span>2</span></button>
-            <button class="chip" type="button" data-filter="mustaqillik" aria-pressed="false">Mustaqillik <span>4</span></button>
+            <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Barchasi <span>33</span></button>
+            <button class="chip" type="button" data-filter="mumtoz" aria-pressed="false">Mumtoz <span>10</span></button>
+            <button class="chip" type="button" data-filter="jadid" aria-pressed="false">Jadid <span>6</span></button>
+            <button class="chip" type="button" data-filter="sovet" aria-pressed="false">Sovet <span>9</span></button>
+            <button class="chip" type="button" data-filter="mustaqillik" aria-pressed="false">Mustaqillik <span>8</span></button>
           </div>
           <label class="search-field" for="writer-search">
             <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
@@ -257,8 +257,8 @@
         </div>
 
         <div class="writers-grid" id="writers-grid">
-          <article class="writer-card" data-writer="navoiy" data-period="mumtoz" data-search="alisher navoiy xamsa lison ut-tayr mahbub ul-qulub shoir mutafakkir mumtoz">
-            <a class="writer-link" href="#writer-modal" data-writer="navoiy" data-name="Alisher Navoiy" data-years="1441–1501" data-role="Shoir · mutafakkir" data-period-label="Mumtoz adabiyot" data-excerpt="Turkiy adabiyotning buyuk namoyandasi. “Xamsa” va “Lison ut-tayr” asarlari bilan o‘zbek adabiy tilini yuksak cho‘qqiga olib chiqqan." data-image="assets/images/adiblar/navoiy.jpg" aria-label="Alisher Navoiy haqida batafsil ma’lumot">
+          <article class="writer-card" data-writer="navoiy" data-period="mumtoz" data-search="alisher navoiy shoir, mutafakkir, davlat arbobi mumtoz turkiy adabiyotning buyuk namoyandasi. “xamsa” va “lison ut-tayr” asarlari bilan o‘zbek adabiy tilini yuksak cho‘qqiga olib chiqqan. xamsa lison ut-tayr mahbub ul-qulub muhokamat ul-lug‘atayn">
+            <a class="writer-link" href="#writer-modal" data-writer="navoiy" data-name="Alisher Navoiy" data-years="1441–1501" data-role="Shoir, mutafakkir, davlat arbobi" data-period-label="Mumtoz adabiyot" data-excerpt="Turkiy adabiyotning buyuk namoyandasi. “Xamsa” va “Lison ut-tayr” asarlari bilan o‘zbek adabiy tilini yuksak cho‘qqiga olib chiqqan." data-image="assets/images/adiblar/navoiy.jpg" aria-label="Alisher Navoiy haqida batafsil ma’lumot">
               <div class="writer-media">
                 <img src="assets/images/adiblar/navoiy.jpg" alt="Alisher Navoiy portreti" width="800" height="1000" loading="lazy" decoding="async">
                 <span class="writer-index">01</span>
@@ -267,162 +267,553 @@
               </div>
               <div class="writer-body">
                 <div class="writer-heading"><h3>Alisher Navoiy</h3><span>1441–1501</span></div>
-                <p class="writer-role">Shoir · mutafakkir</p>
-                <p class="writer-excerpt">Turkiy adabiyotning buyuk namoyandasi, “Xamsa” muallifi.</p>
+                <p class="writer-role">Shoir, mutafakkir, davlat arbobi</p>
+                <p class="writer-excerpt">Turkiy adabiyotning buyuk namoyandasi. “Xamsa” va “Lison ut-tayr” asarlari bilan o‘zbek adabiy tilini yuksak cho‘qqiga olib chiqqan.</p>
                 <div class="writer-tags"><span>Xamsa</span><span>Lison ut-tayr</span></div>
               </div>
             </a>
           </article>
 
-          <article class="writer-card" data-writer="qodiriy" data-period="jadid" data-search="abdulla qodiriy o‘tkan kunlar mehrobdan chayon roman yozuvchi jadid">
-            <a class="writer-link" href="#writer-modal" data-writer="qodiriy" data-name="Abdulla Qodiriy" data-years="1894–1938" data-role="Yozuvchi · dramaturg" data-period-label="Jadid adabiyoti" data-excerpt="O‘zbek romanchiligining asoschisi. “O‘tkan kunlar” va “Mehrobdan chayon” romanlari bilan milliy nasrga yangi yo‘nalish bergan." data-image="assets/images/adiblar/qodiriy.jpg" aria-label="Abdulla Qodiriy haqida batafsil ma’lumot">
+          <article class="writer-card" data-writer="bobur" data-period="mumtoz" data-search="zahiriddin muhammad bobur shoh, shoir, memuarist mumtoz boburiylar sulolasining asoschisi, “boburnoma” muallifi. she’riyat va tarixiy memuar janrida o‘chmas iz qoldirgan. boburnoma devon mubayyin aruz risolasi">
+            <a class="writer-link" href="#writer-modal" data-writer="bobur" data-name="Zahiriddin Muhammad Bobur" data-years="1483–1530" data-role="Shoh, shoir, memuarist" data-period-label="Mumtoz adabiyot" data-excerpt="Boburiylar sulolasining asoschisi, “Boburnoma” muallifi. She’riyat va tarixiy memuar janrida o‘chmas iz qoldirgan." data-image="assets/images/adiblar/bobur.jpg" aria-label="Zahiriddin Muhammad Bobur haqida batafsil ma’lumot">
               <div class="writer-media">
-                <img src="assets/images/adiblar/qodiriy.jpg" alt="Abdulla Qodiriy portreti" width="600" height="750" loading="lazy" decoding="async">
+                <img src="assets/images/adiblar/bobur.jpg" alt="Zahiriddin Muhammad Bobur portreti" width="800" height="1000" loading="lazy" decoding="async">
                 <span class="writer-index">02</span>
-                <span class="writer-period">Jadid</span>
+                <span class="writer-period">Mumtoz</span>
                 <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
               </div>
               <div class="writer-body">
-                <div class="writer-heading"><h3>Abdulla Qodiriy</h3><span>1894–1938</span></div>
-                <p class="writer-role">Yozuvchi · dramaturg</p>
-                <p class="writer-excerpt">O‘zbek romanchiligining asoschisi, “O‘tkan kunlar” muallifi.</p>
-                <div class="writer-tags"><span>O‘tkan kunlar</span><span>Mehrobdan chayon</span></div>
+                <div class="writer-heading"><h3>Zahiriddin Muhammad Bobur</h3><span>1483–1530</span></div>
+                <p class="writer-role">Shoh, shoir, memuarist</p>
+                <p class="writer-excerpt">Boburiylar sulolasining asoschisi, “Boburnoma” muallifi. She’riyat va tarixiy memuar janrida o‘chmas iz qoldirgan.</p>
+                <div class="writer-tags"><span>Boburnoma</span><span>Devon</span></div>
               </div>
             </a>
           </article>
 
-          <article class="writer-card" data-writer="cholpon" data-period="jadid" data-search="cho‘lpon cholpon kecha va kunduz buloqlar shoir jadid">
-            <a class="writer-link" href="#writer-modal" data-writer="cholpon" data-name="Cho‘lpon" data-years="1897–1938" data-role="Shoir · yozuvchi" data-period-label="Jadid adabiyoti" data-excerpt="Milliy uyg‘onish davrining yorqin shoiri. “Kecha va kunduz” romani va erkinlik ruhidagi she’rlari bilan tanilgan." data-image="assets/images/adiblar/cholpon.jpg" aria-label="Cho‘lpon haqida batafsil ma’lumot">
+          <article class="writer-card" data-writer="mashrab" data-period="mumtoz" data-search="boborahim mashrab shoir, so‘fiy mumtoz erkinlik va ishqni kuylagan so‘fiy shoir. she’rlari xalq og‘zaki ijodiga yaqinligi bilan ajralib turadi. mabdai nur kimyo ishqnoma devon">
+            <a class="writer-link" href="#writer-modal" data-writer="mashrab" data-name="Boborahim Mashrab" data-years="1640–1711" data-role="Shoir, so‘fiy" data-period-label="Mumtoz adabiyot" data-excerpt="Erkinlik va ishqni kuylagan so‘fiy shoir. She’rlari xalq og‘zaki ijodiga yaqinligi bilan ajralib turadi." data-image="assets/images/adiblar/mashrab.jpg" aria-label="Boborahim Mashrab haqida batafsil ma’lumot">
               <div class="writer-media">
-                <img src="assets/images/adiblar/cholpon.jpg" alt="Cho‘lpon portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <img src="assets/images/adiblar/mashrab.jpg" alt="Boborahim Mashrab portreti" width="800" height="1000" loading="lazy" decoding="async">
                 <span class="writer-index">03</span>
-                <span class="writer-period">Jadid</span>
+                <span class="writer-period">Mumtoz</span>
                 <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
               </div>
               <div class="writer-body">
-                <div class="writer-heading"><h3>Cho‘lpon</h3><span>1897–1938</span></div>
-                <p class="writer-role">Shoir · yozuvchi</p>
-                <p class="writer-excerpt">Erkinlik va milliy uyg‘onish g‘oyalarining yorqin kuychisi.</p>
-                <div class="writer-tags"><span>Kecha va kunduz</span><span>Buloqlar</span></div>
+                <div class="writer-heading"><h3>Boborahim Mashrab</h3><span>1640–1711</span></div>
+                <p class="writer-role">Shoir, so‘fiy</p>
+                <p class="writer-excerpt">Erkinlik va ishqni kuylagan so‘fiy shoir. She’rlari xalq og‘zaki ijodiga yaqinligi bilan ajralib turadi.</p>
+                <div class="writer-tags"><span>Mabdai nur</span><span>Kimyo</span></div>
               </div>
             </a>
           </article>
 
-          <article class="writer-card" data-writer="fitrat" data-period="jadid" data-search="abdurauf fitrat abulfayzxon oila chin sevish olim dramaturg jadid">
-            <a class="writer-link" href="#writer-modal" data-writer="fitrat" data-name="Abdurauf Fitrat" data-years="1886–1938" data-role="Olim · dramaturg" data-period-label="Jadid adabiyoti" data-excerpt="Jadidchilik harakatining yirik namoyandasi. Adabiyot, tilshunoslik va tarix sohalarida chuqur iz qoldirgan ma’rifatparvar." data-image="assets/images/adiblar/fitrat.jpg" aria-label="Abdurauf Fitrat haqida batafsil ma’lumot">
+          <article class="writer-card" data-writer="gulxaniy" data-period="mumtoz" data-search="gulxaniy shoir, masalchi mumtoz “zarbulmasal” asari bilan o‘zbek adabiyotida masal janrini yuksak bosqichga ko‘targan shoir. zarbulmasal devon tarjimai hol">
+            <a class="writer-link" href="#writer-modal" data-writer="gulxaniy" data-name="Gulxaniy" data-years="1770–1820" data-role="Shoir, masalchi" data-period-label="Mumtoz adabiyot" data-excerpt="“Zarbulmasal” asari bilan o‘zbek adabiyotida masal janrini yuksak bosqichga ko‘targan shoir." data-image="assets/images/adiblar/gulxaniy.svg" aria-label="Gulxaniy haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/gulxaniy.svg" alt="Gulxaniy portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">04</span>
+                <span class="writer-period">Mumtoz</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Gulxaniy</h3><span>1770–1820</span></div>
+                <p class="writer-role">Shoir, masalchi</p>
+                <p class="writer-excerpt">“Zarbulmasal” asari bilan o‘zbek adabiyotida masal janrini yuksak bosqichga ko‘targan shoir.</p>
+                <div class="writer-tags"><span>Zarbulmasal</span><span>Devon</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="uvaysiy" data-period="mumtoz" data-search="jahonotin uvaysiy shoira, xattot mumtoz o‘zbek mumtoz she’riyatining yorqin ayol shoirasi. lirik she’rlari samimiyati va musiqiy ohangi bilan ajralib turadi. devon g‘azallar muhammaslar">
+            <a class="writer-link" href="#writer-modal" data-writer="uvaysiy" data-name="Jahonotin Uvaysiy" data-years="1781–1845" data-role="Shoira, xattot" data-period-label="Mumtoz adabiyot" data-excerpt="O‘zbek mumtoz she’riyatining yorqin ayol shoirasi. Lirik she’rlari samimiyati va musiqiy ohangi bilan ajralib turadi." data-image="assets/images/adiblar/uvaysiy.svg" aria-label="Jahonotin Uvaysiy haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/uvaysiy.svg" alt="Jahonotin Uvaysiy portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">05</span>
+                <span class="writer-period">Mumtoz</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Jahonotin Uvaysiy</h3><span>1781–1845</span></div>
+                <p class="writer-role">Shoira, xattot</p>
+                <p class="writer-excerpt">O‘zbek mumtoz she’riyatining yorqin ayol shoirasi. Lirik she’rlari samimiyati va musiqiy ohangi bilan ajralib turadi.</p>
+                <div class="writer-tags"><span>Devon</span><span>G‘azallar</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="nodira" data-period="mumtoz" data-search="mohlaroyim nodira shoira, davlat arbobi mumtoz qo‘qon xoni umarxonning rafiqasi, shoira va ma’rifatparvar. she’rlari adolat, vatan va insoniy qadriyatlarni kuylaydi. devon g‘azallar ruboiylar">
+            <a class="writer-link" href="#writer-modal" data-writer="nodira" data-name="Mohlaroyim Nodira" data-years="1792–1842" data-role="Shoira, davlat arbobi" data-period-label="Mumtoz adabiyot" data-excerpt="Qo‘qon xoni Umarxonning rafiqasi, shoira va ma’rifatparvar. She’rlari adolat, vatan va insoniy qadriyatlarni kuylaydi." data-image="assets/images/adiblar/nodira.jpg" aria-label="Mohlaroyim Nodira haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/nodira.jpg" alt="Mohlaroyim Nodira portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">06</span>
+                <span class="writer-period">Mumtoz</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Mohlaroyim Nodira</h3><span>1792–1842</span></div>
+                <p class="writer-role">Shoira, davlat arbobi</p>
+                <p class="writer-excerpt">Qo‘qon xoni Umarxonning rafiqasi, shoira va ma’rifatparvar. She’rlari adolat, vatan va insoniy qadriyatlarni kuylaydi.</p>
+                <div class="writer-tags"><span>Devon</span><span>G‘azallar</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="ogahiy" data-period="mumtoz" data-search="muhammad rizo ogahiy shoir, tarixchi, tarjimon mumtoz xiva adabiy muhitining yirik namoyandasi. she’riyat, tarix va tarjima sohalarida boy meros qoldirgan. ta’viz ul-oshqin riyoz ud-davla zubdat ut-tavorix firdavs ul-iqbol">
+            <a class="writer-link" href="#writer-modal" data-writer="ogahiy" data-name="Muhammad Rizo Ogahiy" data-years="1809–1874" data-role="Shoir, tarixchi, tarjimon" data-period-label="Mumtoz adabiyot" data-excerpt="Xiva adabiy muhitining yirik namoyandasi. She’riyat, tarix va tarjima sohalarida boy meros qoldirgan." data-image="assets/images/adiblar/ogahiy.svg" aria-label="Muhammad Rizo Ogahiy haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/ogahiy.svg" alt="Muhammad Rizo Ogahiy portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">07</span>
+                <span class="writer-period">Mumtoz</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Muhammad Rizo Ogahiy</h3><span>1809–1874</span></div>
+                <p class="writer-role">Shoir, tarixchi, tarjimon</p>
+                <p class="writer-excerpt">Xiva adabiy muhitining yirik namoyandasi. She’riyat, tarix va tarjima sohalarida boy meros qoldirgan.</p>
+                <div class="writer-tags"><span>Ta’viz ul-oshqin</span><span>Riyoz ud-davla</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="muqimiy" data-period="mumtoz" data-search="muhammad aminxo‘ja muqimiy shoir, ma’rifatparvar mumtoz xalq hayoti va adolatni kuylagan shoir. she’rlari sodda tili, yumori va hayotiy kuzatishlari bilan sevilgan. tilak hayot bayonoti ahvol devon">
+            <a class="writer-link" href="#writer-modal" data-writer="muqimiy" data-name="Muhammad Aminxo‘ja Muqimiy" data-years="1850–1903" data-role="Shoir, ma’rifatparvar" data-period-label="Mumtoz adabiyot" data-excerpt="Xalq hayoti va adolatni kuylagan shoir. She’rlari sodda tili, yumori va hayotiy kuzatishlari bilan sevilgan." data-image="assets/images/adiblar/muqimiy.svg" aria-label="Muhammad Aminxo‘ja Muqimiy haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/muqimiy.svg" alt="Muhammad Aminxo‘ja Muqimiy portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">08</span>
+                <span class="writer-period">Mumtoz</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Muhammad Aminxo‘ja Muqimiy</h3><span>1850–1903</span></div>
+                <p class="writer-role">Shoir, ma’rifatparvar</p>
+                <p class="writer-excerpt">Xalq hayoti va adolatni kuylagan shoir. She’rlari sodda tili, yumori va hayotiy kuzatishlari bilan sevilgan.</p>
+                <div class="writer-tags"><span>Tilak</span><span>Hayot</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="zavqiy" data-period="mumtoz" data-search="zokirjon xolmuhammad o‘g‘li zavqiy shoir, hajvchi mumtoz qo‘qon adabiy muhitining so‘nggi yirik shoirlaridan biri. lirikasi va hajviyalari bilan tanilgan. devon g‘azallar hajviyalar">
+            <a class="writer-link" href="#writer-modal" data-writer="zavqiy" data-name="Zokirjon Xolmuhammad o‘g‘li Zavqiy" data-years="1853–1921" data-role="Shoir, hajvchi" data-period-label="Mumtoz adabiyot" data-excerpt="Qo‘qon adabiy muhitining so‘nggi yirik shoirlaridan biri. Lirikasi va hajviyalari bilan tanilgan." data-image="assets/images/adiblar/zavqiy.svg" aria-label="Zokirjon Xolmuhammad o‘g‘li Zavqiy haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/zavqiy.svg" alt="Zokirjon Xolmuhammad o‘g‘li Zavqiy portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">09</span>
+                <span class="writer-period">Mumtoz</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Zokirjon Xolmuhammad o‘g‘li Zavqiy</h3><span>1853–1921</span></div>
+                <p class="writer-role">Shoir, hajvchi</p>
+                <p class="writer-excerpt">Qo‘qon adabiy muhitining so‘nggi yirik shoirlaridan biri. Lirikasi va hajviyalari bilan tanilgan.</p>
+                <div class="writer-tags"><span>Devon</span><span>G‘azallar</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="furqat" data-period="mumtoz" data-search="zokirjon furqat shoir, ma’rifatparvar, tarjimon mumtoz ma’rifat va ilmni kuylagan shoir. she’rlari xalqni jaholatdan uyg‘onishga chorlaydi. devon ilm til adabiyot">
+            <a class="writer-link" href="#writer-modal" data-writer="furqat" data-name="Zokirjon Furqat" data-years="1859–1909" data-role="Shoir, ma’rifatparvar, tarjimon" data-period-label="Mumtoz adabiyot" data-excerpt="Ma’rifat va ilmni kuylagan shoir. She’rlari xalqni jaholatdan uyg‘onishga chorlaydi." data-image="assets/images/adiblar/furqat.svg" aria-label="Zokirjon Furqat haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/furqat.svg" alt="Zokirjon Furqat portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">10</span>
+                <span class="writer-period">Mumtoz</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Zokirjon Furqat</h3><span>1859–1909</span></div>
+                <p class="writer-role">Shoir, ma’rifatparvar, tarjimon</p>
+                <p class="writer-excerpt">Ma’rifat va ilmni kuylagan shoir. She’rlari xalqni jaholatdan uyg‘onishga chorlaydi.</p>
+                <div class="writer-tags"><span>Devon</span><span>Ilm</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="behbudiy" data-period="jadid" data-search="mahmudxo‘ja behbudiy yozuvchi, dramaturg, jamoat arbobi jadid jadidchilik harakatining yetakchisi, o‘zbek teatrining asoschilaridan biri. “padarkush” dramasi bilan tanilgan. padarkush oyna yoshlarga murojaat">
+            <a class="writer-link" href="#writer-modal" data-writer="behbudiy" data-name="Mahmudxo‘ja Behbudiy" data-years="1875–1919" data-role="Yozuvchi, dramaturg, jamoat arbobi" data-period-label="Jadid adabiyoti" data-excerpt="Jadidchilik harakatining yetakchisi, o‘zbek teatrining asoschilaridan biri. “Padarkush” dramasi bilan tanilgan." data-image="assets/images/adiblar/behbudiy.svg" aria-label="Mahmudxo‘ja Behbudiy haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/behbudiy.svg" alt="Mahmudxo‘ja Behbudiy portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">11</span>
+                <span class="writer-period">Jadid</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Mahmudxo‘ja Behbudiy</h3><span>1875–1919</span></div>
+                <p class="writer-role">Yozuvchi, dramaturg, jamoat arbobi</p>
+                <p class="writer-excerpt">Jadidchilik harakatining yetakchisi, o‘zbek teatrining asoschilaridan biri. “Padarkush” dramasi bilan tanilgan.</p>
+                <div class="writer-tags"><span>Padarkush</span><span>Oyna</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="avloniy" data-period="jadid" data-search="abdulla avloniy pedagog, shoir, dramaturg jadid o‘zbek pedagogikasi va bolalar adabiyotining asoschilaridan biri. “turkiy guliston yoxud axloq” asari bilan mashhur. turkiy guliston yoxud axloq sabzavot maktab gulistoni">
+            <a class="writer-link" href="#writer-modal" data-writer="avloniy" data-name="Abdulla Avloniy" data-years="1878–1934" data-role="Pedagog, shoir, dramaturg" data-period-label="Jadid adabiyoti" data-excerpt="O‘zbek pedagogikasi va bolalar adabiyotining asoschilaridan biri. “Turkiy guliston yoxud axloq” asari bilan mashhur." data-image="assets/images/adiblar/avloniy.jpg" aria-label="Abdulla Avloniy haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/avloniy.jpg" alt="Abdulla Avloniy portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">12</span>
+                <span class="writer-period">Jadid</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Abdulla Avloniy</h3><span>1878–1934</span></div>
+                <p class="writer-role">Pedagog, shoir, dramaturg</p>
+                <p class="writer-excerpt">O‘zbek pedagogikasi va bolalar adabiyotining asoschilaridan biri. “Turkiy guliston yoxud axloq” asari bilan mashhur.</p>
+                <div class="writer-tags"><span>Turkiy guliston yoxud axloq</span><span>Sabzavot</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="hamza" data-period="jadid" data-search="hamza hakimzoda niyoziy shoir, dramaturg, ma’rifatparvar jadid o‘zbek dramaturgiyasi va yangi adabiyotining yorqin namoyandasi. “boy ila xizmatchi” asari bilan tanilgan. boy ila xizmatchi maysaraning ishi tuhmatchilar jazosi">
+            <a class="writer-link" href="#writer-modal" data-writer="hamza" data-name="Hamza Hakimzoda Niyoziy" data-years="1889–1929" data-role="Shoir, dramaturg, ma’rifatparvar" data-period-label="Jadid adabiyoti" data-excerpt="O‘zbek dramaturgiyasi va yangi adabiyotining yorqin namoyandasi. “Boy ila xizmatchi” asari bilan tanilgan." data-image="assets/images/adiblar/hamza.svg" aria-label="Hamza Hakimzoda Niyoziy haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/hamza.svg" alt="Hamza Hakimzoda Niyoziy portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">13</span>
+                <span class="writer-period">Jadid</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Hamza Hakimzoda Niyoziy</h3><span>1889–1929</span></div>
+                <p class="writer-role">Shoir, dramaturg, ma’rifatparvar</p>
+                <p class="writer-excerpt">O‘zbek dramaturgiyasi va yangi adabiyotining yorqin namoyandasi. “Boy ila xizmatchi” asari bilan tanilgan.</p>
+                <div class="writer-tags"><span>Boy ila xizmatchi</span><span>Maysaraning ishi</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="fitrat" data-period="jadid" data-search="abdurauf fitrat olim, yozuvchi, dramaturg jadid jadidchilik harakatining yirik namoyandasi. adabiyot, tilshunoslik va tarix sohalarida chuqur iz qoldirgan ma’rifatparvar. abulfayzxon oila chin sevish bedil">
+            <a class="writer-link" href="#writer-modal" data-writer="fitrat" data-name="Abdurauf Fitrat" data-years="1886–1938" data-role="Olim, yozuvchi, dramaturg" data-period-label="Jadid adabiyoti" data-excerpt="Jadidchilik harakatining yirik namoyandasi. Adabiyot, tilshunoslik va tarix sohalarida chuqur iz qoldirgan ma’rifatparvar." data-image="assets/images/adiblar/fitrat.jpg" aria-label="Abdurauf Fitrat haqida batafsil ma’lumot">
               <div class="writer-media">
                 <img src="assets/images/adiblar/fitrat.jpg" alt="Abdurauf Fitrat portreti" width="800" height="1000" loading="lazy" decoding="async">
-                <span class="writer-index">04</span>
+                <span class="writer-index">14</span>
                 <span class="writer-period">Jadid</span>
                 <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
               </div>
               <div class="writer-body">
                 <div class="writer-heading"><h3>Abdurauf Fitrat</h3><span>1886–1938</span></div>
-                <p class="writer-role">Olim · dramaturg</p>
-                <p class="writer-excerpt">Ma’rifatparvar adib, jadidchilik harakatining yirik namoyandasi.</p>
+                <p class="writer-role">Olim, yozuvchi, dramaturg</p>
+                <p class="writer-excerpt">Jadidchilik harakatining yirik namoyandasi. Adabiyot, tilshunoslik va tarix sohalarida chuqur iz qoldirgan ma’rifatparvar.</p>
                 <div class="writer-tags"><span>Abulfayzxon</span><span>Oila</span></div>
               </div>
             </a>
           </article>
 
-          <article class="writer-card" data-writer="gafur" data-period="sovet" data-search="g‘afur g‘ulom gafur gulom shum bola yodgor netay shoir yozuvchi sovet">
-            <a class="writer-link" href="#writer-modal" data-writer="gafur" data-name="G‘afur G‘ulom" data-years="1903–1966" data-role="Shoir · yozuvchi" data-period-label="Sovet davri adabiyoti" data-excerpt="Xalqona, samimiy va hayotbaxsh ijodi bilan sevilgan adib. “Shum bola” qissasi o‘quvchilar qalbidan chuqur joy olgan." data-image="assets/images/adiblar/gafur.jpg" aria-label="G‘afur G‘ulom haqida batafsil ma’lumot">
+          <article class="writer-card" data-writer="qodiriy" data-period="jadid" data-search="abdulla qodiriy yozuvchi, dramaturg, jurnalist jadid o‘zbek romanchiligining asoschisi. “o‘tkan kunlar” va “mehrobdan chayon” romanlari bilan milliy nasrga yangi yo‘nalish bergan. o‘tkan kunlar mehrobdan chayon obid ketmon uloqda">
+            <a class="writer-link" href="#writer-modal" data-writer="qodiriy" data-name="Abdulla Qodiriy" data-years="1894–1938" data-role="Yozuvchi, dramaturg, jurnalist" data-period-label="Jadid adabiyoti" data-excerpt="O‘zbek romanchiligining asoschisi. “O‘tkan kunlar” va “Mehrobdan chayon” romanlari bilan milliy nasrga yangi yo‘nalish bergan." data-image="assets/images/adiblar/qodiriy.jpg" aria-label="Abdulla Qodiriy haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/qodiriy.jpg" alt="Abdulla Qodiriy portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">15</span>
+                <span class="writer-period">Jadid</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Abdulla Qodiriy</h3><span>1894–1938</span></div>
+                <p class="writer-role">Yozuvchi, dramaturg, jurnalist</p>
+                <p class="writer-excerpt">O‘zbek romanchiligining asoschisi. “O‘tkan kunlar” va “Mehrobdan chayon” romanlari bilan milliy nasrga yangi yo‘nalish bergan.</p>
+                <div class="writer-tags"><span>O‘tkan kunlar</span><span>Mehrobdan chayon</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="cholpon" data-period="jadid" data-search="cho‘lpon shoir, yozuvchi, dramaturg jadid milliy uyg‘onish davrining yorqin shoiri. “kecha va kunduz” romani va erkinlik ruhidagi she’rlari bilan tanilgan. kecha va kunduz buloqlar go‘zal turkiston yorqinoy">
+            <a class="writer-link" href="#writer-modal" data-writer="cholpon" data-name="Cho‘lpon" data-years="1897–1938" data-role="Shoir, yozuvchi, dramaturg" data-period-label="Jadid adabiyoti" data-excerpt="Milliy uyg‘onish davrining yorqin shoiri. “Kecha va kunduz” romani va erkinlik ruhidagi she’rlari bilan tanilgan." data-image="assets/images/adiblar/cholpon.jpg" aria-label="Cho‘lpon haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/cholpon.jpg" alt="Cho‘lpon portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">16</span>
+                <span class="writer-period">Jadid</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Cho‘lpon</h3><span>1897–1938</span></div>
+                <p class="writer-role">Shoir, yozuvchi, dramaturg</p>
+                <p class="writer-excerpt">Milliy uyg‘onish davrining yorqin shoiri. “Kecha va kunduz” romani va erkinlik ruhidagi she’rlari bilan tanilgan.</p>
+                <div class="writer-tags"><span>Kecha va kunduz</span><span>Buloqlar</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="gafur" data-period="sovet" data-search="g‘afur g‘ulom shoir, yozuvchi, akademik sovet xalqona, samimiy va hayotbaxsh ijodi bilan sevilgan adib. “shum bola” qissasi o‘quvchilar qalbidan chuqur joy olgan. shum bola yodgor netay mening o‘g‘rigina bolam">
+            <a class="writer-link" href="#writer-modal" data-writer="gafur" data-name="G‘afur G‘ulom" data-years="1903–1966" data-role="Shoir, yozuvchi, akademik" data-period-label="Sovet davri adabiyoti" data-excerpt="Xalqona, samimiy va hayotbaxsh ijodi bilan sevilgan adib. “Shum bola” qissasi o‘quvchilar qalbidan chuqur joy olgan." data-image="assets/images/adiblar/gafur.jpg" aria-label="G‘afur G‘ulom haqida batafsil ma’lumot">
               <div class="writer-media">
                 <img src="assets/images/adiblar/gafur.jpg" alt="G‘afur G‘ulom portreti" width="800" height="1000" loading="lazy" decoding="async">
-                <span class="writer-index">05</span>
+                <span class="writer-index">17</span>
                 <span class="writer-period">Sovet</span>
                 <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
               </div>
               <div class="writer-body">
                 <div class="writer-heading"><h3>G‘afur G‘ulom</h3><span>1903–1966</span></div>
-                <p class="writer-role">Shoir · yozuvchi</p>
-                <p class="writer-excerpt">Xalq hayoti va insoniylikni samimiy tasvirlagan sevimli adib.</p>
+                <p class="writer-role">Shoir, yozuvchi, akademik</p>
+                <p class="writer-excerpt">Xalqona, samimiy va hayotbaxsh ijodi bilan sevilgan adib. “Shum bola” qissasi o‘quvchilar qalbidan chuqur joy olgan.</p>
                 <div class="writer-tags"><span>Shum bola</span><span>Yodgor</span></div>
               </div>
             </a>
           </article>
 
-          <article class="writer-card" data-writer="oybek" data-period="sovet" data-search="oybek qutlug‘ qon navoiy quyosh qoraymas yozuvchi shoir sovet">
-            <a class="writer-link" href="#writer-modal" data-writer="oybek" data-name="Oybek" data-years="1905–1968" data-role="Yozuvchi · shoir" data-period-label="Sovet davri adabiyoti" data-excerpt="Falsafiy teranlik va badiiy yuksaklikni uyg‘unlashtirgan adib. “Navoiy” romani va “Qutlug‘ qon” asari bilan mashhur." data-image="assets/images/adiblar/oybek.jpg" aria-label="Oybek haqida batafsil ma’lumot">
+          <article class="writer-card" data-writer="oybek" data-period="sovet" data-search="oybek yozuvchi, shoir, olim sovet falsafiy teranlik va badiiy yuksaklikni uyg‘unlashtirgan adib. “navoiy” romani va “qutlug‘ qon” asari bilan mashhur. qutlug‘ qon navoiy quyosh qoraymas bolalik">
+            <a class="writer-link" href="#writer-modal" data-writer="oybek" data-name="Oybek" data-years="1905–1968" data-role="Yozuvchi, shoir, olim" data-period-label="Sovet davri adabiyoti" data-excerpt="Falsafiy teranlik va badiiy yuksaklikni uyg‘unlashtirgan adib. “Navoiy” romani va “Qutlug‘ qon” asari bilan mashhur." data-image="assets/images/adiblar/oybek.jpg" aria-label="Oybek haqida batafsil ma’lumot">
               <div class="writer-media">
                 <img src="assets/images/adiblar/oybek.jpg" alt="Oybek portreti" width="800" height="1000" loading="lazy" decoding="async">
-                <span class="writer-index">06</span>
+                <span class="writer-index">18</span>
                 <span class="writer-period">Sovet</span>
                 <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
               </div>
               <div class="writer-body">
                 <div class="writer-heading"><h3>Oybek</h3><span>1905–1968</span></div>
-                <p class="writer-role">Yozuvchi · shoir</p>
-                <p class="writer-excerpt">“Navoiy” va “Qutlug‘ qon” romanlari muallifi, teran mutafakkir.</p>
+                <p class="writer-role">Yozuvchi, shoir, olim</p>
+                <p class="writer-excerpt">Falsafiy teranlik va badiiy yuksaklikni uyg‘unlashtirgan adib. “Navoiy” romani va “Qutlug‘ qon” asari bilan mashhur.</p>
                 <div class="writer-tags"><span>Qutlug‘ qon</span><span>Navoiy</span></div>
               </div>
             </a>
           </article>
 
-          <article class="writer-card" data-writer="oripov" data-period="mustaqillik" data-search="abdulla oripov yillar armoni jannatga yo‘l ruhim shoir madhiya mustaqillik">
-            <a class="writer-link" href="#writer-modal" data-writer="oripov" data-name="Abdulla Oripov" data-years="1941–2016" data-role="Shoir · jamoat arbobi" data-period-label="Mustaqillik davri" data-excerpt="O‘zbekiston xalq shoiri, mustaqillik davri she’riyatining yorqin yulduzi. Milliy madhiya matni muallifi." data-image="assets/images/adiblar/oripov.jpg" aria-label="Abdulla Oripov haqida batafsil ma’lumot">
+          <article class="writer-card" data-writer="qahhor" data-period="sovet" data-search="abdulla qahhor yozuvchi, dramaturg sovet o‘zbek nasrining yirik ustasi. “sarob”, “sinchalak” va “o‘tmishdan ertaklar” asarlari bilan tanilgan. sarob sinchalak o‘tmishdan ertaklar qo‘shchinor chiroqlari">
+            <a class="writer-link" href="#writer-modal" data-writer="qahhor" data-name="Abdulla Qahhor" data-years="1907–1968" data-role="Yozuvchi, dramaturg" data-period-label="Sovet davri adabiyoti" data-excerpt="O‘zbek nasrining yirik ustasi. “Sarob”, “Sinchalak” va “O‘tmishdan ertaklar” asarlari bilan tanilgan." data-image="assets/images/adiblar/qahhor.jpg" aria-label="Abdulla Qahhor haqida batafsil ma’lumot">
               <div class="writer-media">
-                <img src="assets/images/adiblar/oripov.jpg" alt="Abdulla Oripov portreti" width="800" height="1000" loading="lazy" decoding="async">
-                <span class="writer-index">07</span>
-                <span class="writer-period">Mustaqillik</span>
+                <img src="assets/images/adiblar/qahhor.jpg" alt="Abdulla Qahhor portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">19</span>
+                <span class="writer-period">Sovet</span>
                 <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
               </div>
               <div class="writer-body">
-                <div class="writer-heading"><h3>Abdulla Oripov</h3><span>1941–2016</span></div>
-                <p class="writer-role">Shoir · jamoat arbobi</p>
-                <p class="writer-excerpt">Vatan va inson qadrini kuylagan xalq shoiri, madhiya muallifi.</p>
-                <div class="writer-tags"><span>Yillar armoni</span><span>Jannatga yo‘l</span></div>
+                <div class="writer-heading"><h3>Abdulla Qahhor</h3><span>1907–1968</span></div>
+                <p class="writer-role">Yozuvchi, dramaturg</p>
+                <p class="writer-excerpt">O‘zbek nasrining yirik ustasi. “Sarob”, “Sinchalak” va “O‘tmishdan ertaklar” asarlari bilan tanilgan.</p>
+                <div class="writer-tags"><span>Sarob</span><span>Sinchalak</span></div>
               </div>
             </a>
           </article>
 
-          <article class="writer-card" data-writer="vohidov" data-period="mustaqillik" data-search="erkin vohidov ruhlar isyoni o‘zbegim tong nafasi shoir dramaturg mustaqillik">
-            <a class="writer-link" href="#writer-modal" data-writer="vohidov" data-name="Erkin Vohidov" data-years="1936–2016" data-role="Shoir · dramaturg" data-period-label="Mustaqillik davri" data-excerpt="Zamonaviy o‘zbek she’riyatining yirik ustasi. “Ruhlar isyoni” va “O‘zbegim” asarlari bilan o‘quvchilar qalbidan joy olgan." data-image="assets/images/adiblar/vohidov.jpg" aria-label="Erkin Vohidov haqida batafsil ma’lumot">
+          <article class="writer-card" data-writer="hamid-olimjon" data-period="sovet" data-search="hamid olimjon shoir, dramaturg sovet o‘zbek she’riyatining romantik va vatanparvar shoiri. “zaynab va omon”, “o‘zbekiston” asarlari bilan tanilgan. zaynab va omon o‘zbekiston semurg‘ she’rlar">
+            <a class="writer-link" href="#writer-modal" data-writer="hamid-olimjon" data-name="Hamid Olimjon" data-years="1909–1944" data-role="Shoir, dramaturg" data-period-label="Sovet davri adabiyoti" data-excerpt="O‘zbek she’riyatining romantik va vatanparvar shoiri. “Zaynab va Omon”, “O‘zbekiston” asarlari bilan tanilgan." data-image="assets/images/adiblar/hamid-olimjon.svg" aria-label="Hamid Olimjon haqida batafsil ma’lumot">
               <div class="writer-media">
-                <img src="assets/images/adiblar/vohidov.jpg" alt="Erkin Vohidov portreti" width="800" height="1000" loading="lazy" decoding="async">
-                <span class="writer-index">08</span>
-                <span class="writer-period">Mustaqillik</span>
+                <img src="assets/images/adiblar/hamid-olimjon.svg" alt="Hamid Olimjon portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">20</span>
+                <span class="writer-period">Sovet</span>
                 <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
               </div>
               <div class="writer-body">
-                <div class="writer-heading"><h3>Erkin Vohidov</h3><span>1936–2016</span></div>
-                <p class="writer-role">Shoir · dramaturg</p>
-                <p class="writer-excerpt">“Ruhlar isyoni” va “O‘zbegim” bilan milliy she’riyatni yuksaltirgan usta.</p>
-                <div class="writer-tags"><span>Ruhlar isyoni</span><span>O‘zbegim</span></div>
+                <div class="writer-heading"><h3>Hamid Olimjon</h3><span>1909–1944</span></div>
+                <p class="writer-role">Shoir, dramaturg</p>
+                <p class="writer-excerpt">O‘zbek she’riyatining romantik va vatanparvar shoiri. “Zaynab va Omon”, “O‘zbekiston” asarlari bilan tanilgan.</p>
+                <div class="writer-tags"><span>Zaynab va Omon</span><span>O‘zbekiston</span></div>
               </div>
             </a>
           </article>
 
-          <article class="writer-card" data-writer="hoshimov" data-period="mustaqillik" data-search="o‘tkir hoshimov otkir hoshimov ikki eshik orasi dunyoning ishlari tushda kechgan umrlar yozuvchi mustaqillik">
-            <a class="writer-link" href="#writer-modal" data-writer="hoshimov" data-name="O‘tkir Hoshimov" data-years="1941–2013" data-role="Yozuvchi · publitsist" data-period-label="Mustaqillik davri" data-excerpt="Inson qalbi, oilaviy qadriyatlar va hayotiy haqiqatlarni ta’sirli tasvirlagan yozuvchi. “Dunyoning ishlari” asari keng ommalashgan." data-image="assets/images/adiblar/hoshimov.jpg" aria-label="O‘tkir Hoshimov haqida batafsil ma’lumot">
+          <article class="writer-card" data-writer="shayxzoda" data-period="sovet" data-search="maqsud shayxzoda shoir, dramaturg, tarjimon sovet she’riyat, drama va tarjima sohasida samarali ijod qilgan adib. “jaloliddin manguberdi” dramasi bilan tanilgan. jaloliddin manguberdi toshkent noma she’rlar tarjimalar">
+            <a class="writer-link" href="#writer-modal" data-writer="shayxzoda" data-name="Maqsud Shayxzoda" data-years="1908–1967" data-role="Shoir, dramaturg, tarjimon" data-period-label="Sovet davri adabiyoti" data-excerpt="She’riyat, drama va tarjima sohasida samarali ijod qilgan adib. “Jaloliddin Manguberdi” dramasi bilan tanilgan." data-image="assets/images/adiblar/shayxzoda.svg" aria-label="Maqsud Shayxzoda haqida batafsil ma’lumot">
               <div class="writer-media">
-                <img src="assets/images/adiblar/hoshimov.jpg" alt="O‘tkir Hoshimov portreti" width="800" height="1000" loading="lazy" decoding="async">
-                <span class="writer-index">09</span>
-                <span class="writer-period">Mustaqillik</span>
+                <img src="assets/images/adiblar/shayxzoda.svg" alt="Maqsud Shayxzoda portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">21</span>
+                <span class="writer-period">Sovet</span>
                 <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
               </div>
               <div class="writer-body">
-                <div class="writer-heading"><h3>O‘tkir Hoshimov</h3><span>1941–2013</span></div>
-                <p class="writer-role">Yozuvchi · publitsist</p>
-                <p class="writer-excerpt">Ona, oila va inson qalbi haqida unutilmas asarlar yaratgan adib.</p>
-                <div class="writer-tags"><span>Ikki eshik orasi</span><span>Dunyoning ishlari</span></div>
+                <div class="writer-heading"><h3>Maqsud Shayxzoda</h3><span>1908–1967</span></div>
+                <p class="writer-role">Shoir, dramaturg, tarjimon</p>
+                <p class="writer-excerpt">She’riyat, drama va tarjima sohasida samarali ijod qilgan adib. “Jaloliddin Manguberdi” dramasi bilan tanilgan.</p>
+                <div class="writer-tags"><span>Jaloliddin Manguberdi</span><span>Toshkent noma</span></div>
               </div>
             </a>
           </article>
 
-          <article class="writer-card" data-writer="qodirov" data-period="mustaqillik" data-search="pirimqul qodirov yulduzli tunlar avlodlar dovoni humoyun va akbar olmos kamar yozuvchi roman mustaqillik">
-            <a class="writer-link" href="#writer-modal" data-writer="qodirov" data-name="Pirimqul Qodirov" data-years="1928–2010" data-role="Yozuvchi · romanchi" data-period-label="Mustaqillik davri" data-excerpt="Tarixiy roman janrida salmoqli asarlar yaratgan mohir yozuvchi. “Yulduzli tunlar” romani bilan Bobur siymosini gavdalantirgan." data-image="assets/images/adiblar/qodirov.jpg" aria-label="Pirimqul Qodirov haqida batafsil ma’lumot">
+          <article class="writer-card" data-writer="zulfiya" data-period="sovet" data-search="zulfiya shoira, jamoat arbobi sovet o‘zbekiston xalq shoirasi. lirik she’rlari ayol qalbi, muhabbat va vatan mavzularini nozik ifodalaydi. xotira quyoshli qalb muhabbat she’rlar">
+            <a class="writer-link" href="#writer-modal" data-writer="zulfiya" data-name="Zulfiya" data-years="1915–1996" data-role="Shoira, jamoat arbobi" data-period-label="Sovet davri adabiyoti" data-excerpt="O‘zbekiston xalq shoirasi. Lirik she’rlari ayol qalbi, muhabbat va vatan mavzularini nozik ifodalaydi." data-image="assets/images/adiblar/zulfiya.svg" aria-label="Zulfiya haqida batafsil ma’lumot">
               <div class="writer-media">
-                <img src="assets/images/adiblar/qodirov.jpg" alt="Pirimqul Qodirov portreti" width="600" height="750" loading="lazy" decoding="async">
-                <span class="writer-index">10</span>
+                <img src="assets/images/adiblar/zulfiya.svg" alt="Zulfiya portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">22</span>
+                <span class="writer-period">Sovet</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Zulfiya</h3><span>1915–1996</span></div>
+                <p class="writer-role">Shoira, jamoat arbobi</p>
+                <p class="writer-excerpt">O‘zbekiston xalq shoirasi. Lirik she’rlari ayol qalbi, muhabbat va vatan mavzularini nozik ifodalaydi.</p>
+                <div class="writer-tags"><span>Xotira</span><span>Quyoshli qalb</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="said-ahmad" data-period="sovet" data-search="said ahmad yozuvchi, dramaturg sovet o‘zbek nasrining yirik namoyandasi. “ufq” trilogiyasi va “kelinlar fotihasi” asarlari bilan tanilgan. ufq kelinlar fotihasi jimjitlik yulduzlar mangu yonadi">
+            <a class="writer-link" href="#writer-modal" data-writer="said-ahmad" data-name="Said Ahmad" data-years="1920–2007" data-role="Yozuvchi, dramaturg" data-period-label="Sovet davri adabiyoti" data-excerpt="O‘zbek nasrining yirik namoyandasi. “Ufq” trilogiyasi va “Kelinlar fotihasi” asarlari bilan tanilgan." data-image="assets/images/adiblar/said-ahmad.svg" aria-label="Said Ahmad haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/said-ahmad.svg" alt="Said Ahmad portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">23</span>
+                <span class="writer-period">Sovet</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Said Ahmad</h3><span>1920–2007</span></div>
+                <p class="writer-role">Yozuvchi, dramaturg</p>
+                <p class="writer-excerpt">O‘zbek nasrining yirik namoyandasi. “Ufq” trilogiyasi va “Kelinlar fotihasi” asarlari bilan tanilgan.</p>
+                <div class="writer-tags"><span>Ufq</span><span>Kelinlar fotihasi</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="askad-muxtor" data-period="sovet" data-search="askad muxtor yozuvchi, dramaturg sovet o‘zbek adabiyotida tarixiy va zamonaviy mavzularni uyg‘unlashtirgan yozuvchi. “chinor” romani bilan tanilgan. chinor davr mening taqdirimda qoraqalpoq qissasi">
+            <a class="writer-link" href="#writer-modal" data-writer="askad-muxtor" data-name="Askad Muxtor" data-years="1920–1997" data-role="Yozuvchi, dramaturg" data-period-label="Sovet davri adabiyoti" data-excerpt="O‘zbek adabiyotida tarixiy va zamonaviy mavzularni uyg‘unlashtirgan yozuvchi. “Chinor” romani bilan tanilgan." data-image="assets/images/adiblar/askad-muxtor.svg" aria-label="Askad Muxtor haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/askad-muxtor.svg" alt="Askad Muxtor portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">24</span>
+                <span class="writer-period">Sovet</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Askad Muxtor</h3><span>1920–1997</span></div>
+                <p class="writer-role">Yozuvchi, dramaturg</p>
+                <p class="writer-excerpt">O‘zbek adabiyotida tarixiy va zamonaviy mavzularni uyg‘unlashtirgan yozuvchi. “Chinor” romani bilan tanilgan.</p>
+                <div class="writer-tags"><span>Chinor</span><span>Davr mening taqdirimda</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="odil-yoqubov" data-period="sovet" data-search="odil yoqubov yozuvchi, publitsist sovet o‘zbek nasrining yirik ustasi. “ulug‘bek xazinasi” va “diyonat” asarlari bilan tanilgan. ulug‘bek xazinasi diyonat billur qasr er bobo">
+            <a class="writer-link" href="#writer-modal" data-writer="odil-yoqubov" data-name="Odil Yoqubov" data-years="1926–2009" data-role="Yozuvchi, publitsist" data-period-label="Sovet davri adabiyoti" data-excerpt="O‘zbek nasrining yirik ustasi. “Ulug‘bek xazinasi” va “Diyonat” asarlari bilan tanilgan." data-image="assets/images/adiblar/odil-yoqubov.svg" aria-label="Odil Yoqubov haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/odil-yoqubov.svg" alt="Odil Yoqubov portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">25</span>
+                <span class="writer-period">Sovet</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Odil Yoqubov</h3><span>1926–2009</span></div>
+                <p class="writer-role">Yozuvchi, publitsist</p>
+                <p class="writer-excerpt">O‘zbek nasrining yirik ustasi. “Ulug‘bek xazinasi” va “Diyonat” asarlari bilan tanilgan.</p>
+                <div class="writer-tags"><span>Ulug‘bek xazinasi</span><span>Diyonat</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="qodirov" data-period="mustaqillik" data-search="pirimqul qodirov yozuvchi, tarixiy roman ustasi mustaqillik tarixiy roman janrida salmoqli asarlar yaratgan mohir yozuvchi. “yulduzli tunlar” romani bilan bobur siymosini gavdalantirgan. yulduzli tunlar avlodlar dovoni humoyun va akbar olmos kamar">
+            <a class="writer-link" href="#writer-modal" data-writer="qodirov" data-name="Pirimqul Qodirov" data-years="1928–2010" data-role="Yozuvchi, tarixiy roman ustasi" data-period-label="Mustaqillik davri" data-excerpt="Tarixiy roman janrida salmoqli asarlar yaratgan mohir yozuvchi. “Yulduzli tunlar” romani bilan Bobur siymosini gavdalantirgan." data-image="assets/images/adiblar/qodirov.jpg" aria-label="Pirimqul Qodirov haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/qodirov.jpg" alt="Pirimqul Qodirov portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">26</span>
                 <span class="writer-period">Mustaqillik</span>
                 <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
               </div>
               <div class="writer-body">
                 <div class="writer-heading"><h3>Pirimqul Qodirov</h3><span>1928–2010</span></div>
-                <p class="writer-role">Yozuvchi · romanchi</p>
-                <p class="writer-excerpt">Tarixiy roman ustasi, “Yulduzli tunlar” muallifi.</p>
+                <p class="writer-role">Yozuvchi, tarixiy roman ustasi</p>
+                <p class="writer-excerpt">Tarixiy roman janrida salmoqli asarlar yaratgan mohir yozuvchi. “Yulduzli tunlar” romani bilan Bobur siymosini gavdalantirgan.</p>
                 <div class="writer-tags"><span>Yulduzli tunlar</span><span>Avlodlar dovoni</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="vohidov" data-period="mustaqillik" data-search="erkin vohidov shoir, dramaturg, tarjimon mustaqillik zamonaviy o‘zbek she’riyatining yirik ustasi. “ruhlar isyoni” va “o‘zbegim” asarlari bilan o‘quvchilar qalbidan joy olgan. ruhlar isyoni o‘zbegim tong nafasi sharqiy qirg‘oq">
+            <a class="writer-link" href="#writer-modal" data-writer="vohidov" data-name="Erkin Vohidov" data-years="1936–2016" data-role="Shoir, dramaturg, tarjimon" data-period-label="Mustaqillik davri" data-excerpt="Zamonaviy o‘zbek she’riyatining yirik ustasi. “Ruhlar isyoni” va “O‘zbegim” asarlari bilan o‘quvchilar qalbidan joy olgan." data-image="assets/images/adiblar/vohidov.jpg" aria-label="Erkin Vohidov haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/vohidov.jpg" alt="Erkin Vohidov portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">27</span>
+                <span class="writer-period">Mustaqillik</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Erkin Vohidov</h3><span>1936–2016</span></div>
+                <p class="writer-role">Shoir, dramaturg, tarjimon</p>
+                <p class="writer-excerpt">Zamonaviy o‘zbek she’riyatining yirik ustasi. “Ruhlar isyoni” va “O‘zbegim” asarlari bilan o‘quvchilar qalbidan joy olgan.</p>
+                <div class="writer-tags"><span>Ruhlar isyoni</span><span>O‘zbegim</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="oripov" data-period="mustaqillik" data-search="abdulla oripov shoir, tarjimon, jamoat arbobi mustaqillik o‘zbekiston xalq shoiri, mustaqillik davri she’riyatining yorqin yulduzi. milliy madhiya matni muallifi. yillar armoni jannatga yo‘l ruhim saylanma">
+            <a class="writer-link" href="#writer-modal" data-writer="oripov" data-name="Abdulla Oripov" data-years="1941–2016" data-role="Shoir, tarjimon, jamoat arbobi" data-period-label="Mustaqillik davri" data-excerpt="O‘zbekiston xalq shoiri, mustaqillik davri she’riyatining yorqin yulduzi. Milliy madhiya matni muallifi." data-image="assets/images/adiblar/oripov.jpg" aria-label="Abdulla Oripov haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/oripov.jpg" alt="Abdulla Oripov portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">28</span>
+                <span class="writer-period">Mustaqillik</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Abdulla Oripov</h3><span>1941–2016</span></div>
+                <p class="writer-role">Shoir, tarjimon, jamoat arbobi</p>
+                <p class="writer-excerpt">O‘zbekiston xalq shoiri, mustaqillik davri she’riyatining yorqin yulduzi. Milliy madhiya matni muallifi.</p>
+                <div class="writer-tags"><span>Yillar armoni</span><span>Jannatga yo‘l</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="hoshimov" data-period="mustaqillik" data-search="o‘tkir hoshimov yozuvchi, publitsist mustaqillik inson qalbi, oilaviy qadriyatlar va hayotiy haqiqatlarni ta’sirli tasvirlagan yozuvchi. “dunyoning ishlari” asari keng ommalashgan. ikki eshik orasi dunyoning ishlari tushda kechgan umrlar bahor qaytmaydi">
+            <a class="writer-link" href="#writer-modal" data-writer="hoshimov" data-name="O‘tkir Hoshimov" data-years="1941–2013" data-role="Yozuvchi, publitsist" data-period-label="Mustaqillik davri" data-excerpt="Inson qalbi, oilaviy qadriyatlar va hayotiy haqiqatlarni ta’sirli tasvirlagan yozuvchi. “Dunyoning ishlari” asari keng ommalashgan." data-image="assets/images/adiblar/hoshimov.jpg" aria-label="O‘tkir Hoshimov haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/hoshimov.jpg" alt="O‘tkir Hoshimov portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">29</span>
+                <span class="writer-period">Mustaqillik</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>O‘tkir Hoshimov</h3><span>1941–2013</span></div>
+                <p class="writer-role">Yozuvchi, publitsist</p>
+                <p class="writer-excerpt">Inson qalbi, oilaviy qadriyatlar va hayotiy haqiqatlarni ta’sirli tasvirlagan yozuvchi. “Dunyoning ishlari” asari keng ommalashgan.</p>
+                <div class="writer-tags"><span>Ikki eshik orasi</span><span>Dunyoning ishlari</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="tohirmalik" data-period="mustaqillik" data-search="tohir malik yozuvchi, detektiv janr ustasi mustaqillik o‘zbek detektiv adabiyotining yorqin namoyandasi. “shaytanat” romani bilan keng ommalashgan. shaytanat so‘nggi qotil o‘lim hukmi qaldirg‘och">
+            <a class="writer-link" href="#writer-modal" data-writer="tohirmalik" data-name="Tohir Malik" data-years="1946–2013" data-role="Yozuvchi, detektiv janr ustasi" data-period-label="Mustaqillik davri" data-excerpt="O‘zbek detektiv adabiyotining yorqin namoyandasi. “Shaytanat” romani bilan keng ommalashgan." data-image="assets/images/adiblar/tohirmalik.svg" aria-label="Tohir Malik haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/tohirmalik.svg" alt="Tohir Malik portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">30</span>
+                <span class="writer-period">Mustaqillik</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Tohir Malik</h3><span>1946–2013</span></div>
+                <p class="writer-role">Yozuvchi, detektiv janr ustasi</p>
+                <p class="writer-excerpt">O‘zbek detektiv adabiyotining yorqin namoyandasi. “Shaytanat” romani bilan keng ommalashgan.</p>
+                <div class="writer-tags"><span>Shaytanat</span><span>So‘nggi qotil</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="xurshid-davron" data-period="mustaqillik" data-search="xurshid davron shoir, yozuvchi, tarjimon mustaqillik zamonaviy o‘zbek she’riyati va tarixiy nasrining yorqin namoyandasi. “sohibqiron” va “tungi bog‘lar” asarlari bilan tanilgan. sohibqiron tungi bog‘lar uchqun tarjimalar">
+            <a class="writer-link" href="#writer-modal" data-writer="xurshid-davron" data-name="Xurshid Davron" data-years="1952–" data-role="Shoir, yozuvchi, tarjimon" data-period-label="Mustaqillik davri" data-excerpt="Zamonaviy o‘zbek she’riyati va tarixiy nasrining yorqin namoyandasi. “Sohibqiron” va “Tungi bog‘lar” asarlari bilan tanilgan." data-image="assets/images/adiblar/xurshid-davron.svg" aria-label="Xurshid Davron haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/xurshid-davron.svg" alt="Xurshid Davron portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">31</span>
+                <span class="writer-period">Mustaqillik</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Xurshid Davron</h3><span>1952–</span></div>
+                <p class="writer-role">Shoir, yozuvchi, tarjimon</p>
+                <p class="writer-excerpt">Zamonaviy o‘zbek she’riyati va tarixiy nasrining yorqin namoyandasi. “Sohibqiron” va “Tungi bog‘lar” asarlari bilan tanilgan.</p>
+                <div class="writer-tags"><span>Sohibqiron</span><span>Tungi bog‘lar</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="muhammad-yusuf" data-period="mustaqillik" data-search="muhammad yusuf shoir, jamoat arbobi mustaqillik mustaqillik davri she’riyatining eng sevimli shoirlaridan biri. she’rlari samimiyati va xalqona tili bilan ajralib turadi. tabassum bahor kelmoqda vatanim she’rlar">
+            <a class="writer-link" href="#writer-modal" data-writer="muhammad-yusuf" data-name="Muhammad Yusuf" data-years="1954–2001" data-role="Shoir, jamoat arbobi" data-period-label="Mustaqillik davri" data-excerpt="Mustaqillik davri she’riyatining eng sevimli shoirlaridan biri. She’rlari samimiyati va xalqona tili bilan ajralib turadi." data-image="assets/images/adiblar/muhammad-yusuf.svg" aria-label="Muhammad Yusuf haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/muhammad-yusuf.svg" alt="Muhammad Yusuf portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">32</span>
+                <span class="writer-period">Mustaqillik</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Muhammad Yusuf</h3><span>1954–2001</span></div>
+                <p class="writer-role">Shoir, jamoat arbobi</p>
+                <p class="writer-excerpt">Mustaqillik davri she’riyatining eng sevimli shoirlaridan biri. She’rlari samimiyati va xalqona tili bilan ajralib turadi.</p>
+                <div class="writer-tags"><span>Tabassum</span><span>Bahor kelmoqda</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="isajon-sulton" data-period="mustaqillik" data-search="isajon sulton yozuvchi, tarjimon mustaqillik zamonaviy o‘zbek nasrining izlanuvchan yozuvchisi. “boqiy darbadar” va “aziz” asarlari bilan tanilgan. boqiy darbadar aziz qorako‘z tarjimalar">
+            <a class="writer-link" href="#writer-modal" data-writer="isajon-sulton" data-name="Isajon Sulton" data-years="1967–" data-role="Yozuvchi, tarjimon" data-period-label="Mustaqillik davri" data-excerpt="Zamonaviy o‘zbek nasrining izlanuvchan yozuvchisi. “Boqiy darbadar” va “Aziz” asarlari bilan tanilgan." data-image="assets/images/adiblar/isajon-sulton.svg" aria-label="Isajon Sulton haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/isajon-sulton.svg" alt="Isajon Sulton portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">33</span>
+                <span class="writer-period">Mustaqillik</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Isajon Sulton</h3><span>1967–</span></div>
+                <p class="writer-role">Yozuvchi, tarjimon</p>
+                <p class="writer-excerpt">Zamonaviy o‘zbek nasrining izlanuvchan yozuvchisi. “Boqiy darbadar” va “Aziz” asarlari bilan tanilgan.</p>
+                <div class="writer-tags"><span>Boqiy darbadar</span><span>Aziz</span></div>
               </div>
             </a>
           </article>
@@ -447,19 +838,19 @@
             <span class="eyebrow"><span class="eyebrow-line"></span>Kutubxona · tanlangan asarlar</span>
             <h2 id="library-title">Har bir muqovada — <em>bir dunyo</em></h2>
           </div>
-          <p class="section-lead">O‘zbek adabiyotining eng muhim sakkiz asari. Muqovalar — Meros talqini; har bir asar uchun 2 betlik PDF ma’lumotnoma tayyor. Muqova ustiga bosing yoki PDF tugmasini tanlang.</p>
+          <p class="section-lead">O‘zbek adabiyotining eng muhim 16 asari. Muqovalar — Meros talqini; har bir asar uchun 4 betlik PDF ma’lumotnoma tayyor. Muqova ustiga bosing yoki PDF tugmasini tanlang.</p>
         </header>
 
         <div class="library-meta">
-          <span><strong>08</strong> asar</span>
-          <span><strong>07</strong> muallif</span>
-          <span><strong>04</strong> janr</span>
+          <span><strong>16</strong> asar</span>
+          <span><strong>12</strong> muallif</span>
+          <span><strong>07</strong> janr</span>
           <span class="library-meta__note"><svg class="icon"><use href="#i-book"></use></svg> Mutolaa uchun saralangan</span>
         </div>
 
         <div class="books-grid">
           <article class="book-card">
-            <a class="book-object book-object--xamsa" href="assets/pdf/xamsa.pdf" download="Xamsa — Meros.pdf" data-book-download="Xamsa" aria-label="“Xamsa” asari haqidagi PDF ma’lumotnomani yuklab olish">
+            <a class="book-object book-object--xamsa" href="assets/pdf/xamsa.pdf" download="Xamsa — Meros.pdf" data-book-download="Xamsa" aria-label="“Xamsa” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 01</span>
                 <span class="book-emblem">X</span>
@@ -469,19 +860,20 @@
               </div>
               <span class="book-spine"></span><span class="book-pages"></span>
               <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
-              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF yuklab olish</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>4 betlik PDF</span>
             </a>
             <div class="book-info"><div><h3>Xamsa</h3><p>Alisher Navoiy</p></div><span class="book-genre">Doston</span></div>
-            <p class="book-note">Besh doston: “Hayrat ul-abror”dan “Saddi Iskandariy”gacha bo‘lgan ulkan badiiy olam.</p>
-            <a class="book-download" href="assets/pdf/xamsa.pdf" download="Xamsa — Meros.pdf" data-book-download="Xamsa" aria-label="“Xamsa” PDF ma’lumotnomasini yuklab olish">
+            <p class="book-note">Alisher Navoiyning besh dostondan iborat ulkan badiiy olami. “Xamsa” inson kamoloti, sevgi, adolat va ma’rifat haqidagi umumiy g‘oya atrofida birlashadi.</p>
+            <p class="book-contents"><span>PDF ichida:</span> asar tahlili · davr va muhit · savollar</p>
+            <a class="book-download" href="assets/pdf/xamsa.pdf" download="Xamsa — Meros.pdf" data-book-download="Xamsa" aria-label="“Xamsa” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
               <span>PDF yuklab olish</span>
-              <span class="book-download__meta">2 bet</span>
+              <span class="book-download__meta">4 bet</span>
             </a>
           </article>
 
           <article class="book-card">
-            <a class="book-object book-object--otkan" href="assets/pdf/otkan-kunlar.pdf" download="O‘tkan kunlar — Meros.pdf" data-book-download="O‘tkan kunlar" aria-label="“O‘tkan kunlar” asari haqidagi PDF ma’lumotnomani yuklab olish">
+            <a class="book-object book-object--otkan" href="assets/pdf/otkan-kunlar.pdf" download="O‘tkan kunlar — Meros.pdf" data-book-download="O‘tkan kunlar" aria-label="“O‘tkan kunlar” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 02</span>
                 <span class="book-emblem">O‘</span>
@@ -491,19 +883,20 @@
               </div>
               <span class="book-spine"></span><span class="book-pages"></span>
               <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
-              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF yuklab olish</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>4 betlik PDF</span>
             </a>
             <div class="book-info"><div><h3>O‘tkan kunlar</h3><p>Abdulla Qodiriy</p></div><span class="book-genre">Roman</span></div>
-            <p class="book-note">O‘zbek romanchiligining tamal toshi — sevgi, taqdir va XIX asr Toshkent hayoti.</p>
-            <a class="book-download" href="assets/pdf/otkan-kunlar.pdf" download="O‘tkan kunlar — Meros.pdf" data-book-download="O‘tkan kunlar" aria-label="“O‘tkan kunlar” PDF ma’lumotnomasini yuklab olish">
+            <p class="book-note">O‘zbek romanchiligining tamal toshi. Otabek va Kumush taqdiri orqali XIX asr Toshkent hayoti, sevgi va ijtimoiy ziddiyatlar tasvirlanadi.</p>
+            <p class="book-contents"><span>PDF ichida:</span> asar tahlili · davr va muhit · savollar</p>
+            <a class="book-download" href="assets/pdf/otkan-kunlar.pdf" download="O‘tkan kunlar — Meros.pdf" data-book-download="O‘tkan kunlar" aria-label="“O‘tkan kunlar” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
               <span>PDF yuklab olish</span>
-              <span class="book-download__meta">2 bet</span>
+              <span class="book-download__meta">4 bet</span>
             </a>
           </article>
 
           <article class="book-card">
-            <a class="book-object book-object--kecha" href="assets/pdf/kecha-va-kunduz.pdf" download="Kecha va kunduz — Meros.pdf" data-book-download="Kecha va kunduz" aria-label="“Kecha va kunduz” asari haqidagi PDF ma’lumotnomani yuklab olish">
+            <a class="book-object book-object--kecha" href="assets/pdf/kecha-va-kunduz.pdf" download="Kecha va kunduz — Meros.pdf" data-book-download="Kecha va kunduz" aria-label="“Kecha va kunduz” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 03</span>
                 <span class="book-emblem">K</span>
@@ -513,19 +906,20 @@
               </div>
               <span class="book-spine"></span><span class="book-pages"></span>
               <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
-              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF yuklab olish</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>4 betlik PDF</span>
             </a>
             <div class="book-info"><div><h3>Kecha va kunduz</h3><p>Cho‘lpon</p></div><span class="book-genre">Roman</span></div>
-            <p class="book-note">Jamiyat va inson taqdiri, eskilik va yangilik to‘qnashuvi haqidagi psixologik roman.</p>
-            <a class="book-download" href="assets/pdf/kecha-va-kunduz.pdf" download="Kecha va kunduz — Meros.pdf" data-book-download="Kecha va kunduz" aria-label="“Kecha va kunduz” PDF ma’lumotnomasini yuklab olish">
+            <p class="book-note">Cho‘lponning psixologik romani — eskilik va yangilik to‘qnashuvida ayol taqdiri, muhabbat va jamiyat bosimi haqida.</p>
+            <p class="book-contents"><span>PDF ichida:</span> asar tahlili · davr va muhit · savollar</p>
+            <a class="book-download" href="assets/pdf/kecha-va-kunduz.pdf" download="Kecha va kunduz — Meros.pdf" data-book-download="Kecha va kunduz" aria-label="“Kecha va kunduz” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
               <span>PDF yuklab olish</span>
-              <span class="book-download__meta">2 bet</span>
+              <span class="book-download__meta">4 bet</span>
             </a>
           </article>
 
           <article class="book-card">
-            <a class="book-object book-object--shum" href="assets/pdf/shum-bola.pdf" download="Shum bola — Meros.pdf" data-book-download="Shum bola" aria-label="“Shum bola” asari haqidagi PDF ma’lumotnomani yuklab olish">
+            <a class="book-object book-object--shum" href="assets/pdf/shum-bola.pdf" download="Shum bola — Meros.pdf" data-book-download="Shum bola" aria-label="“Shum bola” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 04</span>
                 <span class="book-emblem">Sh</span>
@@ -535,19 +929,20 @@
               </div>
               <span class="book-spine"></span><span class="book-pages"></span>
               <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
-              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF yuklab olish</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>4 betlik PDF</span>
             </a>
             <div class="book-info"><div><h3>Shum bola</h3><p>G‘afur G‘ulom</p></div><span class="book-genre">Qissa</span></div>
-            <p class="book-note">Bolalik, sarguzasht va hayot saboqlari — Qoravoy obrazi orqali samimiy hikoya.</p>
-            <a class="book-download" href="assets/pdf/shum-bola.pdf" download="Shum bola — Meros.pdf" data-book-download="Shum bola" aria-label="“Shum bola” PDF ma’lumotnomasini yuklab olish">
+            <p class="book-note">G‘afur G‘ulomning bolalik, sarguzasht va hayot saboqlari haqidagi samimiy qissasi. Qoravoy obrazi orqali hazil va jiddiy hayot haqiqatlari uyg‘unlashadi.</p>
+            <p class="book-contents"><span>PDF ichida:</span> asar tahlili · davr va muhit · savollar</p>
+            <a class="book-download" href="assets/pdf/shum-bola.pdf" download="Shum bola — Meros.pdf" data-book-download="Shum bola" aria-label="“Shum bola” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
               <span>PDF yuklab olish</span>
-              <span class="book-download__meta">2 bet</span>
+              <span class="book-download__meta">4 bet</span>
             </a>
           </article>
 
           <article class="book-card">
-            <a class="book-object book-object--navoiy" href="assets/pdf/navoiy.pdf" download="Navoiy — Meros.pdf" data-book-download="Navoiy" aria-label="“Navoiy” asari haqidagi PDF ma’lumotnomani yuklab olish">
+            <a class="book-object book-object--navoiy" href="assets/pdf/navoiy.pdf" download="Navoiy — Meros.pdf" data-book-download="Navoiy" aria-label="“Navoiy” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 05</span>
                 <span class="book-emblem">N</span>
@@ -557,19 +952,20 @@
               </div>
               <span class="book-spine"></span><span class="book-pages"></span>
               <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
-              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF yuklab olish</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>4 betlik PDF</span>
             </a>
             <div class="book-info"><div><h3>Navoiy</h3><p>Oybek</p></div><span class="book-genre">Tarixiy roman</span></div>
-            <p class="book-note">Buyuk shoir hayoti va ijodiy yo‘lining badiiy talqini — tarix va san’at uyg‘unligi.</p>
-            <a class="book-download" href="assets/pdf/navoiy.pdf" download="Navoiy — Meros.pdf" data-book-download="Navoiy" aria-label="“Navoiy” PDF ma’lumotnomasini yuklab olish">
+            <p class="book-note">Oybekning tarixiy romani — buyuk shoir Alisher Navoiy hayoti va ijodiy yo‘lining badiiy talqini.</p>
+            <p class="book-contents"><span>PDF ichida:</span> asar tahlili · davr va muhit · savollar</p>
+            <a class="book-download" href="assets/pdf/navoiy.pdf" download="Navoiy — Meros.pdf" data-book-download="Navoiy" aria-label="“Navoiy” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
               <span>PDF yuklab olish</span>
-              <span class="book-download__meta">2 bet</span>
+              <span class="book-download__meta">4 bet</span>
             </a>
           </article>
 
           <article class="book-card">
-            <a class="book-object book-object--yulduzli" href="assets/pdf/yulduzli-tunlar.pdf" download="Yulduzli tunlar — Meros.pdf" data-book-download="Yulduzli tunlar" aria-label="“Yulduzli tunlar” asari haqidagi PDF ma’lumotnomani yuklab olish">
+            <a class="book-object book-object--yulduzli" href="assets/pdf/yulduzli-tunlar.pdf" download="Yulduzli tunlar — Meros.pdf" data-book-download="Yulduzli tunlar" aria-label="“Yulduzli tunlar” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 06</span>
                 <span class="book-emblem">Y</span>
@@ -579,19 +975,20 @@
               </div>
               <span class="book-spine"></span><span class="book-pages"></span>
               <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
-              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF yuklab olish</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>4 betlik PDF</span>
             </a>
             <div class="book-info"><div><h3>Yulduzli tunlar</h3><p>Pirimqul Qodirov</p></div><span class="book-genre">Tarixiy roman</span></div>
-            <p class="book-note">Zahiriddin Muhammad Bobur siymosi, vatan sog‘inchi va boburiylar sulolasi tarixi.</p>
-            <a class="book-download" href="assets/pdf/yulduzli-tunlar.pdf" download="Yulduzli tunlar — Meros.pdf" data-book-download="Yulduzli tunlar" aria-label="“Yulduzli tunlar” PDF ma’lumotnomasini yuklab olish">
+            <p class="book-note">Pirimqul Qodirovning Bobur siymosi haqidagi tarixiy romani — taxt, vatan sog‘inchi va buyuk meros haqida.</p>
+            <p class="book-contents"><span>PDF ichida:</span> asar tahlili · davr va muhit · savollar</p>
+            <a class="book-download" href="assets/pdf/yulduzli-tunlar.pdf" download="Yulduzli tunlar — Meros.pdf" data-book-download="Yulduzli tunlar" aria-label="“Yulduzli tunlar” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
               <span>PDF yuklab olish</span>
-              <span class="book-download__meta">2 bet</span>
+              <span class="book-download__meta">4 bet</span>
             </a>
           </article>
 
           <article class="book-card">
-            <a class="book-object book-object--ikki" href="assets/pdf/ikki-eshik-orasi.pdf" download="Ikki eshik orasi — Meros.pdf" data-book-download="Ikki eshik orasi" aria-label="“Ikki eshik orasi” asari haqidagi PDF ma’lumotnomani yuklab olish">
+            <a class="book-object book-object--ikki" href="assets/pdf/ikki-eshik-orasi.pdf" download="Ikki eshik orasi — Meros.pdf" data-book-download="Ikki eshik orasi" aria-label="“Ikki eshik orasi” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 07</span>
                 <span class="book-emblem">I</span>
@@ -601,19 +998,20 @@
               </div>
               <span class="book-spine"></span><span class="book-pages"></span>
               <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
-              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF yuklab olish</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>4 betlik PDF</span>
             </a>
             <div class="book-info"><div><h3>Ikki eshik orasi</h3><p>O‘tkir Hoshimov</p></div><span class="book-genre">Roman</span></div>
-            <p class="book-note">Urush davri avlodi taqdiri, ona mehri va inson umrining qadri haqida roman.</p>
-            <a class="book-download" href="assets/pdf/ikki-eshik-orasi.pdf" download="Ikki eshik orasi — Meros.pdf" data-book-download="Ikki eshik orasi" aria-label="“Ikki eshik orasi” PDF ma’lumotnomasini yuklab olish">
+            <p class="book-note">O‘tkir Hoshimovning urush davri avlodi, ona mehri va inson umri haqidagi romani. Ikki eshik — o‘tmish va bugunning ramziy chegarasi.</p>
+            <p class="book-contents"><span>PDF ichida:</span> asar tahlili · davr va muhit · savollar</p>
+            <a class="book-download" href="assets/pdf/ikki-eshik-orasi.pdf" download="Ikki eshik orasi — Meros.pdf" data-book-download="Ikki eshik orasi" aria-label="“Ikki eshik orasi” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
               <span>PDF yuklab olish</span>
-              <span class="book-download__meta">2 bet</span>
+              <span class="book-download__meta">4 bet</span>
             </a>
           </article>
 
           <article class="book-card">
-            <a class="book-object book-object--ruhlar" href="assets/pdf/ruhlar-isyoni.pdf" download="Ruhlar isyoni — Meros.pdf" data-book-download="Ruhlar isyoni" aria-label="“Ruhlar isyoni” asari haqidagi PDF ma’lumotnomani yuklab olish">
+            <a class="book-object book-object--ruhlar" href="assets/pdf/ruhlar-isyoni.pdf" download="Ruhlar isyoni — Meros.pdf" data-book-download="Ruhlar isyoni" aria-label="“Ruhlar isyoni” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 08</span>
                 <span class="book-emblem">R</span>
@@ -623,14 +1021,199 @@
               </div>
               <span class="book-spine"></span><span class="book-pages"></span>
               <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
-              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF yuklab olish</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>4 betlik PDF</span>
             </a>
             <div class="book-info"><div><h3>Ruhlar isyoni</h3><p>Erkin Vohidov</p></div><span class="book-genre">Doston</span></div>
-            <p class="book-note">Falsafiy-psixologik doston: inson ruhi, erk va adolat haqidagi kuchli savollar.</p>
-            <a class="book-download" href="assets/pdf/ruhlar-isyoni.pdf" download="Ruhlar isyoni — Meros.pdf" data-book-download="Ruhlar isyoni" aria-label="“Ruhlar isyoni” PDF ma’lumotnomasini yuklab olish">
+            <p class="book-note">Erkin Vohidovning erk, adolat va inson ruhi haqidagi falsafiy-psixologik dostoni.</p>
+            <p class="book-contents"><span>PDF ichida:</span> asar tahlili · davr va muhit · savollar</p>
+            <a class="book-download" href="assets/pdf/ruhlar-isyoni.pdf" download="Ruhlar isyoni — Meros.pdf" data-book-download="Ruhlar isyoni" aria-label="“Ruhlar isyoni” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
               <span>PDF yuklab olish</span>
-              <span class="book-download__meta">2 bet</span>
+              <span class="book-download__meta">4 bet</span>
+            </a>
+          </article>
+
+          <article class="book-card">
+            <a class="book-object book-object--boburnoma" href="assets/pdf/boburnoma.pdf" download="Boburnoma — Meros.pdf" data-book-download="Boburnoma" aria-label="“Boburnoma” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
+              <div class="book-face">
+                <span class="book-series">MEROS · 09</span>
+                <span class="book-emblem">B</span>
+                <h3>Boburnoma</h3>
+                <p>Zahiriddin Muhammad Bobur</p>
+                <span class="book-year">1530</span>
+              </div>
+              <span class="book-spine"></span><span class="book-pages"></span>
+              <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>4 betlik PDF</span>
+            </a>
+            <div class="book-info"><div><h3>Boburnoma</h3><p>Zahiriddin Muhammad Bobur</p></div><span class="book-genre">Memuar</span></div>
+            <p class="book-note">Bobur hayoti, yurishlari va Hindiston tabiati haqidagi jahon miqyosidagi memuar.</p>
+            <p class="book-contents"><span>PDF ichida:</span> asar tahlili · davr va muhit · savollar</p>
+            <a class="book-download" href="assets/pdf/boburnoma.pdf" download="Boburnoma — Meros.pdf" data-book-download="Boburnoma" aria-label="“Boburnoma” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
+              <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+              <span>PDF yuklab olish</span>
+              <span class="book-download__meta">4 bet</span>
+            </a>
+          </article>
+
+          <article class="book-card">
+            <a class="book-object book-object--mehrob" href="assets/pdf/mehrobdan-chayon.pdf" download="Mehrobdan chayon — Meros.pdf" data-book-download="Mehrobdan chayon" aria-label="“Mehrobdan chayon” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
+              <div class="book-face">
+                <span class="book-series">MEROS · 10</span>
+                <span class="book-emblem">M</span>
+                <h3>Mehrobdan chayon</h3>
+                <p>Abdulla Qodiriy</p>
+                <span class="book-year">1929</span>
+              </div>
+              <span class="book-spine"></span><span class="book-pages"></span>
+              <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>4 betlik PDF</span>
+            </a>
+            <div class="book-info"><div><h3>Mehrobdan chayon</h3><p>Abdulla Qodiriy</p></div><span class="book-genre">Roman</span></div>
+            <p class="book-note">Sevgi, xiyonat va eski jamiyat illatlari haqidagi psixologik roman.</p>
+            <p class="book-contents"><span>PDF ichida:</span> asar tahlili · davr va muhit · savollar</p>
+            <a class="book-download" href="assets/pdf/mehrobdan-chayon.pdf" download="Mehrobdan chayon — Meros.pdf" data-book-download="Mehrobdan chayon" aria-label="“Mehrobdan chayon” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
+              <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+              <span>PDF yuklab olish</span>
+              <span class="book-download__meta">4 bet</span>
+            </a>
+          </article>
+
+          <article class="book-card">
+            <a class="book-object book-object--qutlug" href="assets/pdf/qutlug-qon.pdf" download="Qutlug‘ qon — Meros.pdf" data-book-download="Qutlug‘ qon" aria-label="“Qutlug‘ qon” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
+              <div class="book-face">
+                <span class="book-series">MEROS · 11</span>
+                <span class="book-emblem">Q</span>
+                <h3>Qutlug‘ qon</h3>
+                <p>Oybek</p>
+                <span class="book-year">1940</span>
+              </div>
+              <span class="book-spine"></span><span class="book-pages"></span>
+              <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>4 betlik PDF</span>
+            </a>
+            <div class="book-info"><div><h3>Qutlug‘ qon</h3><p>Oybek</p></div><span class="book-genre">Roman</span></div>
+            <p class="book-note">Qishloq hayoti, mehnat va ijtimoiy o‘zgarishlar haqidagi epik roman.</p>
+            <p class="book-contents"><span>PDF ichida:</span> asar tahlili · davr va muhit · savollar</p>
+            <a class="book-download" href="assets/pdf/qutlug-qon.pdf" download="Qutlug‘ qon — Meros.pdf" data-book-download="Qutlug‘ qon" aria-label="“Qutlug‘ qon” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
+              <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+              <span>PDF yuklab olish</span>
+              <span class="book-download__meta">4 bet</span>
+            </a>
+          </article>
+
+          <article class="book-card">
+            <a class="book-object book-object--sarob" href="assets/pdf/sarob.pdf" download="Sarob — Meros.pdf" data-book-download="Sarob" aria-label="“Sarob” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
+              <div class="book-face">
+                <span class="book-series">MEROS · 12</span>
+                <span class="book-emblem">S</span>
+                <h3>Sarob</h3>
+                <p>Abdulla Qahhor</p>
+                <span class="book-year">1937</span>
+              </div>
+              <span class="book-spine"></span><span class="book-pages"></span>
+              <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>4 betlik PDF</span>
+            </a>
+            <div class="book-info"><div><h3>Sarob</h3><p>Abdulla Qahhor</p></div><span class="book-genre">Roman</span></div>
+            <p class="book-note">Orzu va haqiqat o‘rtasidagi ziddiyat haqidagi realistik roman.</p>
+            <p class="book-contents"><span>PDF ichida:</span> asar tahlili · davr va muhit · savollar</p>
+            <a class="book-download" href="assets/pdf/sarob.pdf" download="Sarob — Meros.pdf" data-book-download="Sarob" aria-label="“Sarob” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
+              <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+              <span>PDF yuklab olish</span>
+              <span class="book-download__meta">4 bet</span>
+            </a>
+          </article>
+
+          <article class="book-card">
+            <a class="book-object book-object--ufq" href="assets/pdf/ufq.pdf" download="Ufq — Meros.pdf" data-book-download="Ufq" aria-label="“Ufq” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
+              <div class="book-face">
+                <span class="book-series">MEROS · 13</span>
+                <span class="book-emblem">U</span>
+                <h3>Ufq</h3>
+                <p>Said Ahmad</p>
+                <span class="book-year">1964–1974</span>
+              </div>
+              <span class="book-spine"></span><span class="book-pages"></span>
+              <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>4 betlik PDF</span>
+            </a>
+            <div class="book-info"><div><h3>Ufq</h3><p>Said Ahmad</p></div><span class="book-genre">Trilogiya</span></div>
+            <p class="book-note">Urush yillari va urushdan keyingi avlod taqdiri haqidagi uch kitobli epik asar.</p>
+            <p class="book-contents"><span>PDF ichida:</span> asar tahlili · davr va muhit · savollar</p>
+            <a class="book-download" href="assets/pdf/ufq.pdf" download="Ufq — Meros.pdf" data-book-download="Ufq" aria-label="“Ufq” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
+              <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+              <span>PDF yuklab olish</span>
+              <span class="book-download__meta">4 bet</span>
+            </a>
+          </article>
+
+          <article class="book-card">
+            <a class="book-object book-object--dunyo" href="assets/pdf/dunyoning-ishlari.pdf" download="Dunyoning ishlari — Meros.pdf" data-book-download="Dunyoning ishlari" aria-label="“Dunyoning ishlari” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
+              <div class="book-face">
+                <span class="book-series">MEROS · 14</span>
+                <span class="book-emblem">D</span>
+                <h3>Dunyoning ishlari</h3>
+                <p>O‘tkir Hoshimov</p>
+                <span class="book-year">1982</span>
+              </div>
+              <span class="book-spine"></span><span class="book-pages"></span>
+              <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>4 betlik PDF</span>
+            </a>
+            <div class="book-info"><div><h3>Dunyoning ishlari</h3><p>O‘tkir Hoshimov</p></div><span class="book-genre">Qissa</span></div>
+            <p class="book-note">Ona mehri, bolalik va hayot haqidagi eng samimiy qissa.</p>
+            <p class="book-contents"><span>PDF ichida:</span> asar tahlili · davr va muhit · savollar</p>
+            <a class="book-download" href="assets/pdf/dunyoning-ishlari.pdf" download="Dunyoning ishlari — Meros.pdf" data-book-download="Dunyoning ishlari" aria-label="“Dunyoning ishlari” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
+              <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+              <span>PDF yuklab olish</span>
+              <span class="book-download__meta">4 bet</span>
+            </a>
+          </article>
+
+          <article class="book-card">
+            <a class="book-object book-object--shaytanat" href="assets/pdf/shaytanat.pdf" download="Shaytanat — Meros.pdf" data-book-download="Shaytanat" aria-label="“Shaytanat” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
+              <div class="book-face">
+                <span class="book-series">MEROS · 15</span>
+                <span class="book-emblem">Sh</span>
+                <h3>Shaytanat</h3>
+                <p>Tohir Malik</p>
+                <span class="book-year">1992–2001</span>
+              </div>
+              <span class="book-spine"></span><span class="book-pages"></span>
+              <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>4 betlik PDF</span>
+            </a>
+            <div class="book-info"><div><h3>Shaytanat</h3><p>Tohir Malik</p></div><span class="book-genre">Roman</span></div>
+            <p class="book-note">Jinoyat, jazo va adolat o‘rtasidagi kurash haqidagi mashhur detektiv roman.</p>
+            <p class="book-contents"><span>PDF ichida:</span> asar tahlili · davr va muhit · savollar</p>
+            <a class="book-download" href="assets/pdf/shaytanat.pdf" download="Shaytanat — Meros.pdf" data-book-download="Shaytanat" aria-label="“Shaytanat” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
+              <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+              <span>PDF yuklab olish</span>
+              <span class="book-download__meta">4 bet</span>
+            </a>
+          </article>
+
+          <article class="book-card">
+            <a class="book-object book-object--ozbegim" href="assets/pdf/ozbegim.pdf" download="O‘zbegim — Meros.pdf" data-book-download="O‘zbegim" aria-label="“O‘zbegim” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
+              <div class="book-face">
+                <span class="book-series">MEROS · 16</span>
+                <span class="book-emblem">O‘</span>
+                <h3>O‘zbegim</h3>
+                <p>Erkin Vohidov</p>
+                <span class="book-year">1968</span>
+              </div>
+              <span class="book-spine"></span><span class="book-pages"></span>
+              <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>4 betlik PDF</span>
+            </a>
+            <div class="book-info"><div><h3>O‘zbegim</h3><p>Erkin Vohidov</p></div><span class="book-genre">She’riyat</span></div>
+            <p class="book-note">Milliy o‘zlik, ona til va xalq tarixini kuylagan mashhur she’r.</p>
+            <p class="book-contents"><span>PDF ichida:</span> asar tahlili · davr va muhit · savollar</p>
+            <a class="book-download" href="assets/pdf/ozbegim.pdf" download="O‘zbegim — Meros.pdf" data-book-download="O‘zbegim" aria-label="“O‘zbegim” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
+              <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+              <span>PDF yuklab olish</span>
+              <span class="book-download__meta">4 bet</span>
             </a>
           </article>
         </div>
@@ -899,7 +1482,7 @@
         </div>
         <div class="footer-col">
           <h3>Sahifalar</h3>
-          <a href="#adiblar">Top 10 adib</a>
+          <a href="#adiblar">33 nafar adib</a>
           <a href="#asarlar">Kutubxona</a>
           <a href="#test">Bilim testi</a>
           <a href="#materiallar">AJAX materiallari</a>
@@ -937,7 +1520,7 @@
       <div class="modal-media">
         <img id="modal-image" src="assets/images/adiblar/navoiy.jpg" alt="" width="800" height="1000">
         <span class="modal-media__shade" aria-hidden="true"></span>
-        <span class="modal-number" id="modal-number">01 / 10</span>
+        <span class="modal-number" id="modal-number">01 / 33</span>
         <span class="modal-period" id="modal-period">Mumtoz adabiyot</span>
       </div>
       <div class="modal-content">

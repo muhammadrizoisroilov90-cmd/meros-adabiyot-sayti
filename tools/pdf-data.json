@@ -13,9 +13,36 @@
       "“Xamsa” — “Hayrat ul-abror”, “Farhod va Shirin”, “Layli va Majnun”, “Sab’ai sayyor” va “Saddi Iskandariy” dostonlaridan iborat. Navoiy bu asarni 1483–1485-yillarda yozib tugatgan. Har bir doston mustaqil syujetga ega bo‘lsa-da, ular insonning ma’naviy kamoloti, adolat va sevgi haqidagi yaxlit falsafiy fikr bilan bog‘lanadi.",
       "“Xamsa” sharq xamsachilik an’anasining yorqin namunasi bo‘lib, Navoiy turkiy tilning badiiy imkoniyatlarini butun dunyoga ko‘rsatgan. Asarda ramz, tamsil, hikmat va hayotiy kuzatishlar uyg‘unlashgan. Shuning uchun uni nafaqat badiiy asar, balki axloqiy-ma’rifiy qo‘llanma sifatida ham o‘qish mumkin."
     ],
-    "themes": ["Inson kamoloti", "Sevgi va vafo", "Adolatli hukmdor", "Ilm va ma’rifat", "Vatan va xalq g‘ami"],
+    "themes": [
+      "Inson kamoloti",
+      "Sevgi va vafo",
+      "Adolatli hukmdor",
+      "Ilm va ma’rifat",
+      "Vatan va xalq g‘ami"
+    ],
     "why": "“Xamsa” orqali mumtoz adabiyotning obrazlar tizimi, ramziy tili va axloqiy ideallarini o‘rganish mumkin. Har bir doston o‘quvchiga o‘z savolini beradi: inson qanday kamolga yetadi, adolat nima, sevgi qayerda sinovdan o‘tadi?",
-    "cover": { "from": "#155d45", "to": "#06130e", "accent": "#e2bd76", "emblem": "X" }
+    "cover": {
+      "from": "#155d45",
+      "to": "#06130e",
+      "accent": "#e2bd76",
+      "emblem": "X"
+    },
+    "context": "«Xamsa» XV asr Hirot adabiy muhitida yaratilgan. Navoiy Husayn Boyqaro saroyida davlat arbobi bo‘lib, ilm-fan va san’atni qo‘llab-quvvatlagan. Asar turkiy tilning badiiy imkoniyatlarini namoyish etish va Sharq xamsachilik an’anasini yangi bosqichga ko‘tarish maqsadida yozilgan.",
+    "style": "Asarda ramz, tamsil, hikoyat va pandnoma uyg‘unlashgan. Har bir doston mustaqil syujetga ega bo‘lsa-da, inson kamoloti va adolat g‘oyasi ularni yaxlit bir olamga bog‘laydi. Navoiy she’riy tildan mohirona foydalanib, falsafiy fikrlarni hayotiy obrazlar orqali ifodalaydi.",
+    "legacy": "«Xamsa» o‘zbek mumtoz adabiyotining cho‘qqisi hisoblanadi. U keyingi asrlar she’riyati, dostonchiligi va adabiy tafakkuriga kuchli ta’sir ko‘rsatgan. Asar bugun ham inson kamoloti, adolat va sevgi haqidagi savollarga javob izlaydi.",
+    "facts": [
+      "Besh dostondan iborat.",
+      "1483–1485-yillarda yozilgan.",
+      "Turkiy xamsachilikning ilk yirik namunasi.",
+      "Navoiy uni Hirotda yaratgan."
+    ],
+    "questions": [
+      "«Xamsa»ning besh dostoni qaysilar?",
+      "Farhod obrazi orqali qanday g‘oya ifodalangan?",
+      "Navoiy nima uchun turkiy tilni tanlagan?",
+      "Asardagi ramz va tamsillarni tahlil qiling."
+    ],
+    "quote": "Odami ersang, demagil odami, onikim, yo‘q xalq g‘amidin g‘ami."
   },
   {
     "id": "otkan-kunlar",
@@ -31,9 +58,36 @@
       "“O‘tkan kunlar” 1925-yilda chop etilgan va o‘zbek tilidagi birinchi to‘laqonli roman hisoblanadi. Asarda Otabek va Kumush o‘rtasidagi muhabbat, oilaviy odatlar va jamiyatdagi eski-yangi qarashlar to‘qnashuvi markaziy o‘rin tutadi. Qodiriy voqealarni tarixiy muhit bilan chambarchas bog‘lab tasvirlaydi.",
       "Romanning kuchi — hayotiy detallar, qahramonlar ruhiyati va xalq tilining boyligida. Muallif XIX asr Toshkentining urf-odatlari, bozorlari, uylari va kishilari portretini yaratadi. Shu bilan birga, asar inson erki, sevgi va taqdir haqidagi umuminsoniy savollarni ko‘taradi."
     ],
-    "themes": ["Sevgi va taqdir", "Eski va yangi jamiyat", "Oila va urf-odat", "Milliy o‘zlik", "Ayol taqdiri"],
+    "themes": [
+      "Sevgi va taqdir",
+      "Eski va yangi jamiyat",
+      "Oila va urf-odat",
+      "Milliy o‘zlik",
+      "Ayol taqdiri"
+    ],
     "why": "“O‘tkan kunlar”ni o‘qish orqali roman janrining qonuniyatlari, tarixiy muhit va badiiy detalni tahlil qilishni o‘rganish mumkin. Asar o‘zbek adabiyotining keyingi taraqqiyotiga yo‘l ochgan.",
-    "cover": { "from": "#7a2f2a", "to": "#240c0b", "accent": "#f0d5b4", "emblem": "O‘" }
+    "cover": {
+      "from": "#7a2f2a",
+      "to": "#240c0b",
+      "accent": "#f0d5b4",
+      "emblem": "O‘"
+    },
+    "context": "Roman XX asr boshlarida Toshkent va Qo‘qon muhitida kechadi. Qodiriy jadidchilik harakati ta’sirida yashagan, o‘zbek jamiyatidagi eski-yangi qarashlar to‘qnashuvini yaqindan kuzatgan. Asar 1925-yilda chop etilib, o‘zbek romanchiligiga asos soldi.",
+    "style": "Qodiriy voqealarni tarixiy muhit, urf-odat va real detallar bilan tasvirlaydi. Qahramonlar ruhiyati, ichki kechinmalari va dialog orqali ochiladi. Muallif xalq tilining boyligini, maqol va iboralarni mahorat bilan qo‘llaydi.",
+    "legacy": "«O‘tkan kunlar» o‘zbek romanining tamal toshi bo‘lib, keyingi nasr taraqqiyotiga yo‘l ochdi. Asar tarix, sevgi va jamiyat munosabatlarini bir butun holda ko‘rsatadi. Bugun u milliy adabiyotning eng ko‘p o‘qiladigan asarlaridan biridir.",
+    "facts": [
+      "1925-yilda nashr etilgan.",
+      "O‘zbek tilidagi birinchi to‘laqonli roman.",
+      "Otabek va Kumush taqdiri markazda.",
+      "Muallif 1938-yilda repressiya qurboni bo‘lgan."
+    ],
+    "questions": [
+      "Otabek va Kumush sevgisi qanday sinovlardan o‘tadi?",
+      "Romanda eski va yangi jamiyat qanday qiyoslanadi?",
+      "Qodiriy tarixiy muhitni qanday yaratadi?",
+      "Asar nima uchun o‘zbek romanchiligining boshlanishi hisoblanadi?"
+    ],
+    "quote": "Roman — davr oynasi: unda xalqning ruhi, orzusi va iztiroblari aks etadi."
   },
   {
     "id": "kecha-va-kunduz",
@@ -49,9 +103,36 @@
       "“Kecha va kunduz” o‘zbek adabiyotida psixologik tasvirning yorqin namunalaridan biridir. Roman markazida Zebi taqdiri turadi: u eski dunyo qoliplari va yangi hayot talablari o‘rtasida qoladi. Muhabbat, oila va jamiyat munosabatlari orqali davrning ziddiyatlari ochiladi.",
       "Cho‘lpon qahramonning ichki kechinmalarini nozik tasvirlaydi, voqealarni shunchaki bayon qilmaydi, balki ularning ruhiy oqibatlarini ko‘rsatadi. Asar tili obrazli va musiqiy bo‘lib, shoirning she’riy mahorati nasrda ham seziladi."
     ],
-    "themes": ["Ayol erkinligi", "Eskilik va yangilik", "Muhabbat", "Jamiyat bosimi", "Ruhiy iztirob"],
+    "themes": [
+      "Ayol erkinligi",
+      "Eskilik va yangilik",
+      "Muhabbat",
+      "Jamiyat bosimi",
+      "Ruhiy iztirob"
+    ],
     "why": "Roman ayol taqdiri orqali jamiyatdagi o‘zgarishlarni ko‘rsatadi. U psixologik tahlil, ichki monolog va badiiy detal bilan ishlashni o‘rganish uchun qimmatli material beradi.",
-    "cover": { "from": "#2b4a78", "to": "#0a1424", "accent": "#d9e4f2", "emblem": "K" }
+    "cover": {
+      "from": "#2b4a78",
+      "to": "#0a1424",
+      "accent": "#d9e4f2",
+      "emblem": "K"
+    },
+    "context": "Roman 1936-yilda nashr etilgan. Cho‘lpon jadidchilik g‘oyalari ta’sirida ijod qilgan, ayol erkinligi va jamiyatdagi eskilik-yangilik to‘qnashuvini chuqur his qilgan. Asar o‘zbek adabiyotida psixologik romanning ilk yirik namunalaridandir.",
+    "style": "Cho‘lpon qahramonning ichki dunyosini nozik tahlil qiladi. Ichki monolog, orzu va xotiralar voqeaning asosiy qatlamini tashkil etadi. Nasr tili she’riy ohang va obrazlilik bilan sug‘orilgan.",
+    "legacy": "Roman o‘zbek adabiyotida ayol taqdiri va psixologik tasvir an’analarini rivojlantirdi. U jamiyat bosimi ostidagi inson erki haqidagi savollarni ko‘taradi. Cho‘lpon merosi bugun ham o‘z dolzarbligini yo‘qotmagan.",
+    "facts": [
+      "1936-yilda nashr etilgan.",
+      "Markaziy qahramon — Zebi.",
+      "Psixologik romanning yorqin namunasi.",
+      "Muallif 1938-yilda repressiya qurboni bo‘lgan."
+    ],
+    "questions": [
+      "Zebi taqdirida qanday ijtimoiy ziddiyatlar ko‘rinadi?",
+      "Roman nima uchun psixologik asar hisoblanadi?",
+      "Cho‘lpon ayol erkinligini qanday talqin qiladi?",
+      "Asar tili va uslubining o‘ziga xosligini tushuntiring."
+    ],
+    "quote": "So‘z — qudrat; u zulmatni yoritadi, qalblarni uyg‘otadi."
   },
   {
     "id": "shum-bola",
@@ -67,9 +148,36 @@
       "“Shum bola” qissasining bosh qahramoni Qoravoy — sho‘x, topqir va sarguzashtga chanqoq bola. Uning kundalik hayoti, turli kishilar bilan uchrashuvlari va kutilmagan vaziyatlardan chiqish yo‘llari asarning asosiy voqea chizig‘ini tashkil qiladi.",
       "Asar faqat bolalar uchun emas: unda o‘zbek xalqining tili, hazili, mehnati va hayot falsafasi katta mahorat bilan ko‘rsatilgan. G‘afur G‘ulom kulgili vaziyatlar orqali halollik, jasorat va inson qadri haqida jiddiy fikrlar aytadi."
     ],
-    "themes": ["Bolalik", "Sarguzasht", "Halollik va jasorat", "Mehnat", "Oila va mehr"],
+    "themes": [
+      "Bolalik",
+      "Sarguzasht",
+      "Halollik va jasorat",
+      "Mehnat",
+      "Oila va mehr"
+    ],
     "why": "Qissa o‘zbek xalqining kundalik hayoti, tili va hazilini his qilishga yordam beradi. Yosh o‘quvchilar uchun mutolaa ko‘nikmasini shakllantirish, kattalar uchun esa bolalik va insoniylik haqida o‘ylash imkonini beradi.",
-    "cover": { "from": "#8a6426", "to": "#2b1d09", "accent": "#f6e6bf", "emblem": "Sh" }
+    "cover": {
+      "from": "#8a6426",
+      "to": "#2b1d09",
+      "accent": "#f6e6bf",
+      "emblem": "Sh"
+    },
+    "context": "Qissa 1936-yilda yozilgan bo‘lib, G‘afur G‘ulomning bolalik xotiralari asosida yaratilgan. Unda XX asr boshlaridagi Toshkent mahallalari, bozorlari va oddiy xalq hayoti tasvirlanadi.",
+    "style": "Asar samimiy, yumorga boy va xalqona tilda yozilgan. Qoravoy obrazi orqali bolaning beg‘ubor dunyosi va hayotning achchiq-chuchugi qiyoslanadi. Muallif kulgili vaziyatlar orqali jiddiy axloqiy saboqlar beradi.",
+    "legacy": "«Shum bola» o‘zbek bolalar adabiyotining eng sevimli asarlaridan biridir. U bir necha avlod uchun bolalik, do‘stlik va halollik haqidagi kitobga aylandi. Asar ko‘plab tillarga tarjima qilingan va sahnalashtirilgan.",
+    "facts": [
+      "1936-yilda yozilgan.",
+      "Bosh qahramon — Qoravoy.",
+      "Muallifning bolalik xotiralari asosida yaratilgan.",
+      "Ko‘plab tillarga tarjima qilingan."
+    ],
+    "questions": [
+      "Qoravoy qanday bola? Uning xarakterini tavsiflang.",
+      "Asardagi yumor nima uchun muhim?",
+      "Qissada qanday hayot saboqlari beriladi?",
+      "Muallif bolalikni qanday tasvirlaydi?"
+    ],
+    "quote": "Bolalik — inson umrining eng pokiza va eng katta boyligi."
   },
   {
     "id": "navoiy",
@@ -85,9 +193,36 @@
       "Roman Alisher Navoiy shaxsiyati, uning bolaligi, Hirotdagi hayoti va Husayn Boyqaro davridagi faoliyati atrofida qurilgan. Oybek tarixiy voqealarni badiiy to‘qima bilan uyg‘unlashtirib, Navoiyning shoir va davlat arbobi sifatidagi qiyofasini yaratadi.",
       "Asarda ijod, adolat, do‘stlik va vatan mas’uliyati haqidagi fikrlar markaziy o‘rin tutadi. Muallif tarixiy shaxsni ideallashtiribgina qolmay, uning ichki kechinmalari va tanlovlarini ham ko‘rsatishga intiladi."
     ],
-    "themes": ["Ijod va ma’rifat", "Adolat", "Davlat arbobi mas’uliyati", "Do‘stlik va sadoqat", "Vatan"],
+    "themes": [
+      "Ijod va ma’rifat",
+      "Adolat",
+      "Davlat arbobi mas’uliyati",
+      "Do‘stlik va sadoqat",
+      "Vatan"
+    ],
     "why": "Roman tarixiy shaxsni badiiy obraz sifatida tushunish, tarix va adabiyot o‘rtasidagi chegarani his qilish imkonini beradi. Navoiy merosini o‘rganish uchun badiiy kirish eshigi vazifasini o‘taydi.",
-    "cover": { "from": "#206a55", "to": "#071f18", "accent": "#e8d6a4", "emblem": "N" }
+    "cover": {
+      "from": "#206a55",
+      "to": "#071f18",
+      "accent": "#e8d6a4",
+      "emblem": "N"
+    },
+    "context": "Oybekning «Navoiy» romani 1944-yilda yozilgan. Asar buyuk shoirning bolaligi, Hirotdagi hayoti va Husayn Boyqaro davridagi faoliyati atrofida qurilgan. Muallif tarixiy manbalar va Navoiy merosini chuqur o‘rgangan.",
+    "style": "Roman tarixiy voqelik bilan badiiy to‘qimani uyg‘unlashtiradi. Navoiyning ichki kechinmalari, ijodiy izlanishlari va davlat arbobi sifatidagi mas’uliyati ochib beriladi. Oybek tili ravon, obrazlari yorqin.",
+    "legacy": "Roman Navoiy shaxsiyatini keng o‘quvchilar ommasiga tanitishda muhim rol o‘ynagan. U tarixiy roman janrida badiiy talqin va hujjatli aniqlikni uyg‘unlashtirish namunasini ko‘rsatadi. Asar o‘zbek adabiyotida biografik roman an’anasini rivojlantirgan.",
+    "facts": [
+      "1944-yilda yozilgan.",
+      "Buyuk shoir hayotiga bag‘ishlangan.",
+      "Oybekning eng mashhur romanlaridan biri.",
+      "Tarixiy va badiiy qatlamlarni uyg‘unlashtiradi."
+    ],
+    "questions": [
+      "Oybek Navoiy shaxsiyatini qanday ochib beradi?",
+      "Romanning tarixiy asoslari qaysilar?",
+      "Navoiyning davlat arbobi sifatidagi faoliyati qanday tasvirlangan?",
+      "Badiiy to‘qima va tarixiy haqiqat qanday munosabatda?"
+    ],
+    "quote": "Adabiyot insonni yuksaltiradigan, unga umid va kuch bag‘ishlaydigan san’atdir."
   },
   {
     "id": "yulduzli-tunlar",
@@ -103,9 +238,36 @@
       "“Yulduzli tunlar” romanida Zahiriddin Muhammad Bobur hayoti, Andijon taxti, Movarounnahr va Hindiston yo‘lidagi sinovlar tasvirlanadi. Asar Boburning shaxs sifatida shakllanishi, saltanat mas’uliyati va vatanga bo‘lgan sog‘inchini badiiy ochib beradi.",
       "Qodirov tarixiy manbalarga tayanadi, lekin roman badiiy asar sifatida qahramonlarning ruhiy olamini ham ko‘rsatadi. “Boburnoma” an’anasi va tarixiy xotira asarning muhim qatlamlarini tashkil qiladi."
     ],
-    "themes": ["Vatan sog‘inchi", "Taxt va taqdir", "Jasorat", "Meros", "Adolat va mas’uliyat"],
+    "themes": [
+      "Vatan sog‘inchi",
+      "Taxt va taqdir",
+      "Jasorat",
+      "Meros",
+      "Adolat va mas’uliyat"
+    ],
     "why": "Bobur siymosi orqali tarixni jonli va ta’sirli tarzda o‘rganish mumkin. Roman tarixiy janr, hujjat va badiiy to‘qima munosabatini tushunish uchun boy material beradi.",
-    "cover": { "from": "#3b3a72", "to": "#0e0e24", "accent": "#e2def6", "emblem": "Y" }
+    "cover": {
+      "from": "#3b3a72",
+      "to": "#0e0e24",
+      "accent": "#e2def6",
+      "emblem": "Y"
+    },
+    "context": "Roman 1978-yilda nashr etilgan. Unda Zahiriddin Muhammad Bobur hayoti, Andijon taxti, Movarounnahr va Hindiston yo‘lidagi sinovlar tasvirlanadi. Pirimqul Qodirov tarixiy manbalar, xususan «Boburnoma»ga tayangan.",
+    "style": "Asar tarixiy voqealar bilan qahramonlarning ruhiy olamini uyg‘unlashtiradi. Bobur obrazida shoh, shoir va inson xususiyatlari birga ochiladi. Muallif vatan sog‘inchi va taxt mas’uliyatini kuchli badiiy detallar orqali ko‘rsatadi.",
+    "legacy": "«Yulduzli tunlar» o‘zbek tarixiy romanining yirik yutug‘i hisoblanadi. U Bobur siymosini milliy adabiyotda yangi badiiy saviyada gavdalantirdi. Asar tarix va adabiyot o‘rtasidagi jonli muloqotni namoyish etadi.",
+    "facts": [
+      "1978-yilda nashr etilgan.",
+      "Bobur hayotiga bag‘ishlangan.",
+      "«Boburnoma» asosiy manbalardan biri.",
+      "Pirimqul Qodirovning mashhur romani."
+    ],
+    "questions": [
+      "Bobur obrazida qanday xususiyatlar uyg‘unlashgan?",
+      "Vatan sog‘inchi romanda qanday ifodalangan?",
+      "Tarixiy manba va badiiy to‘qima munosabatini tahlil qiling.",
+      "Roman nima uchun tarixiy roman hisoblanadi?"
+    ],
+    "quote": "Tarixni bilgan xalq o‘z kelajagini ongli quradi."
   },
   {
     "id": "ikki-eshik-orasi",
@@ -121,9 +283,36 @@
       "“Ikki eshik orasi” romanida urush davri avlodining taqdiri, oila va ona mehri markaziy o‘rinda turadi. Asar qahramonlarining xotiralari, yo‘qotishlari va umid orqali inson hayotining qadri ochiladi.",
       "Hoshimovning uslubi samimiy, ba’zan hazil-mutoyiba bilan, ba’zan chuqur dramatik. U kundalik hayot detallari orqali katta tarixiy voqealarning inson qalbiga qanday ta’sir qilishini ko‘rsatadi."
     ],
-    "themes": ["Ona mehri", "Urush davri", "Oila", "Xotira", "Inson qadri"],
+    "themes": [
+      "Ona mehri",
+      "Urush davri",
+      "Oila",
+      "Xotira",
+      "Inson qadri"
+    ],
     "why": "Roman o‘tmishni xotirlash, qadriyatlarni anglash va inson taqdiriga hamdard bo‘lishga o‘rgatadi. Unda tarix va shaxsiy hayotning kesishuvi mahorat bilan tasvirlangan.",
-    "cover": { "from": "#6a2f50", "to": "#210b19", "accent": "#f0d7e4", "emblem": "I" }
+    "cover": {
+      "from": "#6a2f50",
+      "to": "#210b19",
+      "accent": "#f0d7e4",
+      "emblem": "I"
+    },
+    "context": "Roman 1986-yilda chop etilgan. Unda urush davri avlodi, front va front ortidagi hayot, oila va ona mehri tasvirlanadi. Hoshimov o‘z avlodining xotiralari va kechinmalariga tayangan.",
+    "style": "Asar samimiy, dramatik va bir vaqtning o‘zida yumorga boy. Voqealar xotira, dialog va ichki monolog orqali ochiladi. Muallif kundalik detallar orqali katta tarixiy voqealarning inson qalbiga ta’sirini ko‘rsatadi.",
+    "legacy": "Roman o‘zbek nasrida urush mavzusini yangicha, insoniy nuqtai nazardan yoritdi. U xotira, oila va qadriyatlar haqidagi eng ta’sirli asarlardan biriga aylandi. Asar bugun ham o‘quvchilarni o‘ylashga chorlaydi.",
+    "facts": [
+      "1986-yilda chop etilgan.",
+      "Urush davri avlodi taqdiri markazda.",
+      "Ona mehri va xotira mavzulari yetakchi.",
+      "O‘tkir Hoshimovning mashhur romani."
+    ],
+    "questions": [
+      "Urush davri avlodi qanday sinovlardan o‘tadi?",
+      "Ona obrazi romanda qanday ahamiyatga ega?",
+      "Xotira va o‘tmish mavzulari qanday ifodalangan?",
+      "Asarning samimiy uslubi nimada ko‘rinadi?"
+    ],
+    "quote": "Ona — insonning eng birinchi va eng buyuk muallimi."
   },
   {
     "id": "ruhlar-isyoni",
@@ -139,8 +328,403 @@
       "“Ruhlar isyoni” — she’riy til va falsafiy fikr uyg‘unlashgan doston. Asarda inson ruhining erkinlikka intilishi, adolatsizlikka qarshi ichki isyon va ma’naviy tanlov mavzulari ko‘tariladi.",
       "Vohidov obrazlar va ramzlar orqali chuqur savollar beradi: inson qanday sharoitda o‘z qadrini saqlaydi? Erk nima uchun zarur? Doston o‘quvchini shunchaki voqea bilan emas, fikr va his bilan suhbatga chorlaydi."
     ],
-    "themes": ["Erk", "Adolat", "Ruhiy ozodlik", "Inson qadri", "Isyon"],
+    "themes": [
+      "Erk",
+      "Adolat",
+      "Ruhiy ozodlik",
+      "Inson qadri",
+      "Isyon"
+    ],
     "why": "Doston she’riy til va falsafiy fikr uyg‘unligini ko‘rsatadi. U orqali zamonaviy o‘zbek she’riyatining ruhini, obraz va ramz bilan ishlash usullarini tushunish mumkin.",
-    "cover": { "from": "#3c443c", "to": "#0d120d", "accent": "#e8d9b0", "emblem": "R" }
+    "cover": {
+      "from": "#3c443c",
+      "to": "#0d120d",
+      "accent": "#e8d9b0",
+      "emblem": "R"
+    },
+    "context": "Doston 1979-yilda yozilgan. Erkin Vohidov zamonaviy o‘zbek she’riyatida falsafiy-psixologik yo‘nalishning yirik vakili sifatida tanilgan. Asar inson ruhi, erk va adolat haqidagi savollarni ko‘taradi.",
+    "style": "Doston she’riy til, ramz va falsafiy fikr uyg‘unligiga asoslanadi. Unda an’anaviy syujetdan ko‘ra ichki isyon, ruhiy kurash va ma’naviy tanlov yetakchi o‘rin tutadi. Vohidovning obrazli tili asarni musiqiy ohang bilan sug‘oradi.",
+    "legacy": "«Ruhlar isyoni» o‘zbek she’riyatida erk va inson qadri mavzusini yangicha ko‘targan asarlardan biridir. U zamonaviy doston janrining imkoniyatlarini kengaytirdi. Asar bugun ham o‘z falsafiy dolzarbligini saqlab qolgan.",
+    "facts": [
+      "1979-yilda yozilgan.",
+      "Falsafiy-psixologik doston.",
+      "Erkin Vohidovning mashhur asari.",
+      "Erk va adolat mavzulari markazda."
+    ],
+    "questions": [
+      "Dostonda «ruh isyoni» nimani anglatadi?",
+      "Asardagi ramzlar qanday vazifa bajaradi?",
+      "Inson erki va adolat qanday bog‘lanadi?",
+      "Dostonning she’riy til xususiyatlarini tahlil qiling."
+    ],
+    "quote": "Ona tilini sevish — o‘zligini sevish demakdir."
+  },
+  {
+    "id": "boburnoma",
+    "title": "Boburnoma",
+    "author": "Zahiriddin Muhammad Bobur",
+    "authorYears": "1483–1530",
+    "authorRole": "Shoh, shoir, memuarist",
+    "authorBio": "Boburiylar sulolasining asoschisi, “Boburnoma” muallifi. She’riyat va tarixiy memuar janrida o‘chmas iz qoldirgan.",
+    "year": "1530",
+    "genre": "Memuar",
+    "annotation": "Boburning hayoti, yurishlari, Movarounnahr va Hindiston tabiati haqidagi memuar asar.",
+    "note": "Bobur hayoti, yurishlari va Hindiston tabiati haqidagi jahon miqyosidagi memuar.",
+    "about": [
+      "«Boburnoma» — Zahiriddin Muhammad Boburning o‘z hayoti va davri haqidagi memuar asari. Unda Andijon taxti, Movarounnahr uchun kurash, Kobul va Hindistonga yurishlar, Panipat jangi va Boburiylar sulolasining barpo etilishi tasvirlanadi.",
+      "Asar nafaqat tarixiy manba, balki badiiy memuar sifatida ham qimmatli. Bobur tabiat, hayvonlar, o‘simliklar, shaharlar, urf-odatlar va odamlar haqida kuzatuvchanlik bilan yozadi. Samimiy tili va detallarga boyligi uni jahon memuaristikasining nodir namunalaridan biriga aylantirgan."
+    ],
+    "themes": [
+      "Vatan sog‘inchi",
+      "Tarix va xotira",
+      "Jasorat",
+      "Tabiat va inson",
+      "Davlat mas’uliyati"
+    ],
+    "why": "«Boburnoma» orqali XV–XVI asrlar tarixi, geografiyasi va madaniyatini jonli tasavvur qilish mumkin. Asar memuar janri, tarixiy manba va badiiy matn uyg‘unligini o‘rganish uchun boy material beradi.",
+    "context": "Asar XVI asr boshlarida yozilgan. Bobur Movarounnahrda taxt uchun kurash olib borgan, keyin Kobul va Hindistonda o‘z davlatini barpo etgan. «Boburnoma» ana shu kechinmalar, g‘alaba va mag‘lubiyatlar mahsulidir.",
+    "style": "Bobur voqealarni birinchi shaxs nomidan hikoya qiladi. Tili sodda, obrazli va kuzatuvchan; unda tarixiy xronika, sayohatnoma va avtobiografiya xususiyatlari uyg‘unlashgan. Muallif o‘z kamchiliklarini ham yashirmaydi.",
+    "legacy": "«Boburnoma» o‘zbek memuaristikasining ilk yirik namunasi va jahon adabiyotida tarixiy memuarning nodir namunasidir. U Bobur sulolasi tarixi, Hindiston va Movarounnahr madaniyati bo‘yicha muhim manba bo‘lib xizmat qiladi.",
+    "facts": [
+      "XVI asrda yozilgan.",
+      "Bobur hayoti va yurishlarini qamraydi.",
+      "O‘zbek memuaristikasining ilk yirik asari.",
+      "Jahon memuaristikasida alohida o‘rin tutadi."
+    ],
+    "questions": [
+      "Bobur qanday tarixiy sharoitda asar yozgan?",
+      "«Boburnoma»da tabiat tasviri qanday o‘rin tutadi?",
+      "Asar nima uchun memuar janriga mansub?",
+      "Bobur o‘z shaxsiyatini qanday ochib beradi?"
+    ],
+    "quote": "Vatan — insonning izzati, xotirasi va kelajagi.",
+    "cover": {
+      "from": "#155d45",
+      "to": "#06130e",
+      "accent": "#e2bd76",
+      "emblem": "B"
+    }
+  },
+  {
+    "id": "mehrobdan-chayon",
+    "title": "Mehrobdan chayon",
+    "author": "Abdulla Qodiriy",
+    "authorYears": "1894–1938",
+    "authorRole": "Yozuvchi, dramaturg, jurnalist",
+    "authorBio": "O‘zbek romanchiligining asoschisi. “O‘tkan kunlar” va “Mehrobdan chayon” romanlari bilan milliy nasrga yangi yo‘nalish bergan.",
+    "year": "1929",
+    "genre": "Roman",
+    "annotation": "Qodiriyning ikkinchi romani — eski jamiyat illatlari, sevgi va xiyonat haqidagi psixologik asar.",
+    "note": "Sevgi, xiyonat va eski jamiyat illatlari haqidagi psixologik roman.",
+    "about": [
+      "«Mehrobdan chayon» 1929-yilda nashr etilgan. Asar markazida Anvar va Ra’no taqdiri, ularning sevgisi va eski jamiyatning zulmli qonunlari o‘rtasidagi ziddiyat turadi.",
+      "Qodiriy bu romanda o‘zbek jamiyatining eski qatlamlarini, diniy va ijtimoiy illatlarni tanqidiy tasvirlaydi. Sevgi, xiyonat, hasad va adolat mavzulari psixologik chuqurlikda ochiladi. Asar «O‘tkan kunlar»dan keyin yozilgan bo‘lsa-da, muallifning badiiy mahorati yanada sayqallanganini ko‘rsatadi."
+    ],
+    "themes": [
+      "Sevgi va xiyonat",
+      "Eski jamiyat",
+      "Diniy riyokorlik",
+      "Adolat",
+      "Inson qadri"
+    ],
+    "why": "Roman orqali Qodiriyning romanchilik mahorati, psixologik tahlil uslubi va jamiyat tanqidi bilan tanishish mumkin. U o‘zbek nasrida sevgi va axloq mavzularining chuqur talqinini beradi.",
+    "context": "Roman 1929-yilda chop etilgan. Qodiriy «O‘tkan kunlar»dan keyin o‘zbek jamiyatining eski va yangi qatlamlarini yanada chuqurroq tasvirlashga intilgan. Asar o‘z davrida yangicha fikrlash va adolatli jamiyat g‘oyalarini ilgari surgan.",
+    "style": "Qodiriy voqealarni keskin syujet, ichki monolog va psixologik detallar orqali ochadi. Satira va tragikomik holatlar jamiyat illatlarini fosh etishga xizmat qiladi. Qahramonlar xarakteri dialog va xatti-harakatlarda namoyon bo‘ladi.",
+    "legacy": "«Mehrobdan chayon» o‘zbek romanchiligining ilk davridagi yirik asarlardan biridir. U Qodiriyning badiiy izlanishlarini va jamiyat haqidagi chuqur fikrlarini aks ettiradi. Roman bugun ham axloq, sevgi va xiyonat haqidagi savollarni ko‘taradi.",
+    "facts": [
+      "1929-yilda nashr etilgan.",
+      "Qodiriyning ikkinchi romanidir.",
+      "Anvar va Ra’no taqdiri markazda.",
+      "Eski jamiyat illatlari tanqid qilinadi."
+    ],
+    "questions": [
+      "Anvar va Ra’no sevgisi qanday sinovlardan o‘tadi?",
+      "Romanda eski jamiyat qanday tanqid qilinadi?",
+      "Xiyonat va hasad obrazlar qanday ochiladi?",
+      "Asar «O‘tkan kunlar»dan nimasi bilan farq qiladi?"
+    ],
+    "quote": "Sevgi — inson qalbining eng katta sinovi.",
+    "cover": {
+      "from": "#6b2a3a",
+      "to": "#1c0a10",
+      "accent": "#e8c9a8",
+      "emblem": "M"
+    }
+  },
+  {
+    "id": "qutlug-qon",
+    "title": "Qutlug‘ qon",
+    "author": "Oybek",
+    "authorYears": "1905–1968",
+    "authorRole": "Yozuvchi, shoir, olim",
+    "authorBio": "Falsafiy teranlik va badiiy yuksaklikni uyg‘unlashtirgan adib. “Navoiy” romani va “Qutlug‘ qon” asari bilan mashhur.",
+    "year": "1940",
+    "genre": "Roman",
+    "annotation": "Oybekning qishloq hayoti, mehnat va ijtimoiy o‘zgarishlar haqidagi keng qamrovli romani.",
+    "note": "Qishloq hayoti, mehnat va ijtimoiy o‘zgarishlar haqidagi epik roman.",
+    "about": [
+      "«Qutlug‘ qon» o‘zbek qishlog‘idagi hayotni, dehqonlar mehnati va ijtimoiy o‘zgarishlarni keng tasvirlaydi. Asar markazida Yormat va uning yaqinlari taqdiri turadi.",
+      "Oybek qishloq hayotining rang-barang manzaralarini, urf-odatlar va insoniy munosabatlarni realistik usulda ko‘rsatadi. Roman mehnat, adolat, sevgi va yangi hayot qurish g‘oyalarini o‘z davri nuqtai nazaridan talqin etadi. Asar o‘zbek nasrida katta epik shakl yaratish tajribasining muhim bosqichidir."
+    ],
+    "themes": [
+      "Qishloq hayoti",
+      "Mehnat",
+      "Ijtimoiy o‘zgarish",
+      "Sevgi va sadoqat",
+      "Adolat"
+    ],
+    "why": "Roman o‘zbek qishlog‘i hayoti, mehnat an’analari va XX asr ijtimoiy o‘zgarishlarini badiiy hujjat sifatida o‘rganish imkonini beradi. Unda katta epik syujet va ko‘p qatlamli obrazlar tizimi bilan tanishish mumkin.",
+    "context": "Roman 1940-yilda nashr etilgan. Oybek XX asr boshlaridagi qishloq hayoti, dehqonlar turmushi va jamiyatdagi o‘zgarishlarni tasvirlashga intilgan. Asar o‘z davri adabiy jarayonining yirik hodisalaridan biri bo‘lgan.",
+    "style": "Oybek keng qamrovli tasvir, ko‘p qahramonli syujet va realistik detallardan foydalanadi. Qishloq tabiati, mehnat manzaralari va xalq tili asarga jonli nafas bag‘ishlaydi. Muallif psixologik tahlilga ham katta e’tibor beradi.",
+    "legacy": "«Qutlug‘ qon» o‘zbek sovet davri romanining yirik namunalaridan biri sifatida o‘rganiladi. U qishloq mavzusini epik kenglikda yoritgan asarlar qatorida turadi. Roman bugungi o‘quvchi uchun o‘tgan davr hayotini anglashga yordam beradi.",
+    "facts": [
+      "1940-yilda nashr etilgan.",
+      "Qishloq hayoti va mehnat tasvirlanadi.",
+      "Yormat obrazi markaziy qahramonlardan biri.",
+      "Oybekning eng yirik romanlaridan biri."
+    ],
+    "questions": [
+      "Romanda qishloq hayoti qanday tasvirlangan?",
+      "Yormat obrazi orqali qanday g‘oyalar ifodalangan?",
+      "Mehnat va adolat mavzulari qanday bog‘langan?",
+      "Asarning epik xususiyatlarini tahlil qiling."
+    ],
+    "quote": "Mehnat — insonning eng ishonchli tayanchi.",
+    "cover": {
+      "from": "#3c5a2d",
+      "to": "#111c0a",
+      "accent": "#e4d39a",
+      "emblem": "Q"
+    }
+  },
+  {
+    "id": "sarob",
+    "title": "Sarob",
+    "author": "Abdulla Qahhor",
+    "authorYears": "1907–1968",
+    "authorRole": "Yozuvchi, dramaturg",
+    "authorBio": "O‘zbek nasrining yirik ustasi. “Sarob”, “Sinchalak” va “O‘tmishdan ertaklar” asarlari bilan tanilgan.",
+    "year": "1937",
+    "genre": "Roman",
+    "annotation": "Abdulla Qahhorning romani — orzu va haqiqat, qishloq hayoti va inson taqdiri haqida.",
+    "note": "Orzu va haqiqat o‘rtasidagi ziddiyat haqidagi realistik roman.",
+    "about": [
+      "«Sarob» — Abdulla Qahhorning yirik romanlaridan biri. Asarda qishloq hayoti, inson orzulari va real voqelik o‘rtasidagi ziddiyat tasvirlanadi. Bosh qahramonning izlanishlari orqali jamiyatdagi muammolar ochiladi.",
+      "Qahhor voqealarni psixologik chuqurlik va o‘tkir kuzatuvchanlik bilan hikoya qiladi. Romanning nomi — «sarob» — xayoliy orzular va haqiqat o‘rtasidagi farqni ramziy ifodalaydi. Asar o‘zbek nasrida realistik roman an’analarini davom ettiradi."
+    ],
+    "themes": [
+      "Orzu va haqiqat",
+      "Qishloq hayoti",
+      "Inson taqdiri",
+      "Ijtimoiy adolatsizlik",
+      "Ma’naviy izlanish"
+    ],
+    "why": "Roman orqali Qahhorning romanchilik mahorati, psixologik tahlil va ramziy obraz yaratish usullarini o‘rganish mumkin. Asar orzu va haqiqat o‘rtasidagi murakkab munosabatni tushunishga yordam beradi.",
+    "context": "Roman 1937-yilda nashr etilgan. Qahhor XX asr boshlaridagi qishloq hayoti, ijtimoiy o‘zgarishlar va inson taqdiri haqida yozgan. Asar o‘z davrida adabiy tanqidning diqqat markazida bo‘lgan.",
+    "style": "Qahhor tili sodda, aniq va obrazli. U voqealarni ortiqcha bezaksiz, hayotiy detallar orqali tasvirlaydi. Ichki monolog va psixologik tahlil qahramonlar olamini ochishga xizmat qiladi.",
+    "legacy": "«Sarob» o‘zbek romanchiligida realistik an’analarni mustahkamlagan asarlardan biridir. U Qahhorning badiiy evolyutsiyasini va jamiyat haqidagi fikrlarini aks ettiradi. Roman bugun ham inson orzulari va mas’uliyati haqida o‘ylashga chorlaydi.",
+    "facts": [
+      "1937-yilda nashr etilgan.",
+      "Abdulla Qahhorning yirik romani.",
+      "Orzu va haqiqat ziddiyati markazda.",
+      "Qishloq hayoti keng tasvirlangan."
+    ],
+    "questions": [
+      "Roman nima uchun «Sarob» deb nomlangan?",
+      "Bosh qahramonning orzulari nimaga qaratilgan?",
+      "Qahhor qishloq hayotini qanday tasvirlaydi?",
+      "Asardagi ramziy ma’nolarni tushuntiring."
+    ],
+    "quote": "Orzu — yo‘l, haqiqat — sinov.",
+    "cover": {
+      "from": "#5b4a2a",
+      "to": "#1c160b",
+      "accent": "#e7d3a2",
+      "emblem": "S"
+    }
+  },
+  {
+    "id": "ufq",
+    "title": "Ufq",
+    "author": "Said Ahmad",
+    "authorYears": "1920–2007",
+    "authorRole": "Yozuvchi, dramaturg",
+    "authorBio": "O‘zbek nasrining yirik namoyandasi. “Ufq” trilogiyasi va “Kelinlar fotihasi” asarlari bilan tanilgan.",
+    "year": "1964–1974",
+    "genre": "Trilogiya",
+    "annotation": "Said Ahmadning urush yillari va undan keyingi avlod taqdiri haqidagi uch kitobli epik asari.",
+    "note": "Urush yillari va urushdan keyingi avlod taqdiri haqidagi uch kitobli epik asar.",
+    "about": [
+      "«Ufq» trilogiyasi o‘zbek xalqining urush yillaridagi jasorati, front ortidagi mehnat va urushdan keyingi hayotni keng tasvirlaydi. Asar markazida Yo‘ldosh va uning yaqinlarining taqdiri turadi.",
+      "Said Ahmad katta tarixiy voqealarni oila va inson taqdiri orqali ko‘rsatadi. Trilogiya o‘z davri adabiyotining eng ko‘p o‘qilgan epik asarlaridan biriga aylandi. Unda mehnat, vatanparvarlik, sevgi va insoniy matonat mavzulari yetakchi o‘rin tutadi."
+    ],
+    "themes": [
+      "Urush davri",
+      "Vatan himoyasi",
+      "Oila va sadoqat",
+      "Mehnat",
+      "Inson matonati"
+    ],
+    "why": "Trilogiya orqali urush davri avlodi qanday sinovlardan o‘tganini, front va front ortidagi hayotni tasavvur qilish mumkin. Asar epik syujet, ko‘p qahramonli tuzilish va tarixiy voqealarni badiiy talqin qilish namunasini beradi.",
+    "context": "Trilogiya 1960–1970-yillarda yaratilgan. Said Ahmad urush va urushdan keyingi avlod hayotini keng qamrovda tasvirlashga intilgan. Asar o‘zbek sovet adabiyotida epik roman an’anasini davom ettirgan.",
+    "style": "Said Ahmad keng panorama, ko‘p qahramonli syujet va hayotiy dialoglardan foydalanadi. Urush manzaralari bilan birga oilaviy va maishiy hayot nozik tasvirlanadi. Muallif yumor va dramatik holatlarni uyg‘unlashtiradi.",
+    "legacy": "«Ufq» trilogiyasi o‘zbek adabiyotida urush mavzusini keng epik shaklda yoritgan asarlar qatorida turadi. U Said Ahmadning badiiy mahoratini va davr haqidagi kuzatishlarini aks ettiradi. Asar bugungi o‘quvchi uchun tarixiy xotira manbai bo‘lib xizmat qiladi.",
+    "facts": [
+      "Uch kitobdan iborat trilogiya.",
+      "Urush va urushdan keyingi hayot tasvirlanadi.",
+      "Yo‘ldosh obrazi markazda.",
+      "Said Ahmadning eng yirik asari."
+    ],
+    "questions": [
+      "Urush davri avlodi qanday sinovlardan o‘tadi?",
+      "Yo‘ldosh obrazi orqali qanday g‘oyalar ifodalangan?",
+      "Trilogiyada front va front ortidagi hayot qanday qiyoslanadi?",
+      "Asarning epik xususiyatlarini tahlil qiling."
+    ],
+    "quote": "Ufq — umid va kelajak ramzi.",
+    "cover": {
+      "from": "#26506b",
+      "to": "#0a1722",
+      "accent": "#d7e6ef",
+      "emblem": "U"
+    }
+  },
+  {
+    "id": "dunyoning-ishlari",
+    "title": "Dunyoning ishlari",
+    "author": "O‘tkir Hoshimov",
+    "authorYears": "1941–2013",
+    "authorRole": "Yozuvchi, publitsist",
+    "authorBio": "Inson qalbi, oilaviy qadriyatlar va hayotiy haqiqatlarni ta’sirli tasvirlagan yozuvchi. “Dunyoning ishlari” asari keng ommalashgan.",
+    "year": "1982",
+    "genre": "Qissa",
+    "annotation": "O‘tkir Hoshimovning ona, bolalik va hayot haqidagi eng samimiy qissasi.",
+    "note": "Ona mehri, bolalik va hayot haqidagi eng samimiy qissa.",
+    "about": [
+      "«Dunyoning ishlari» — O‘tkir Hoshimovning ona haqidagi qissasi. Unda muallifning bolaligi, oilasi, qishlog‘i va urush yillari xotiralari samimiy hikoya qilinadi.",
+      "Asar katta tarixiy voqealarni kundalik hayot detallari orqali ko‘rsatadi. Ona mehri, mehnat, sabr va inson qadri mavzulari o‘quvchi qalbini larzaga soladigan darajada ta’sirli tasvirlangan. Qissa o‘zbek adabiyotida ona mavzusining eng yorqin namunalaridan biridir."
+    ],
+    "themes": [
+      "Ona mehri",
+      "Bolalik",
+      "Xotira",
+      "Mehnat va sabr",
+      "Inson qadri"
+    ],
+    "why": "Qissa orqali o‘zbek oilasi, qishloq hayoti va urush davri avlodi taqdirini his qilish mumkin. U ona mehri va insoniy qadriyatlar haqida chuqur o‘ylashga chorlaydi.",
+    "context": "Qissa 1982-yilda nashr etilgan. O‘tkir Hoshimov o‘z bolalik xotiralari va oilaviy tajribasiga tayangan. Asar yozuvchining yetuk davri va samimiy uslubini yorqin namoyish etadi.",
+    "style": "Hoshimov birinchi shaxs nomidan hikoya qiladi. Tili sodda, samimiy va yumorga boy; dramatizm bilan birga iliqlik seziladi. Kundalik detallar orqali katta hissiy ta’sir yaratiladi.",
+    "legacy": "«Dunyoning ishlari» o‘zbek adabiyotida ona haqidagi eng sevimli asarlardan biriga aylandi. U bir necha avlod o‘quvchilarining ma’naviy tarbiyasida muhim o‘rin tutadi. Qissa bugun ham o‘z ta’sir kuchini yo‘qotmagan.",
+    "facts": [
+      "1982-yilda nashr etilgan.",
+      "Ona va bolalik mavzulari markazda.",
+      "Muallifning xotiralari asosida yozilgan.",
+      "O‘tkir Hoshimovning eng mashhur qissasi."
+    ],
+    "questions": [
+      "Qissada ona obrazi qanday yaratilgan?",
+      "Bolalik xotiralari qanday ta’sir kuchiga ega?",
+      "Urush davri kundalik hayotda qanday ko‘rinadi?",
+      "Asarning samimiy uslubi nimada?"
+    ],
+    "quote": "Ona — insonning eng birinchi va eng buyuk muallimi.",
+    "cover": {
+      "from": "#6b4a2a",
+      "to": "#24160a",
+      "accent": "#f0d8b0",
+      "emblem": "D"
+    }
+  },
+  {
+    "id": "shaytanat",
+    "title": "Shaytanat",
+    "author": "Tohir Malik",
+    "authorYears": "1946–2013",
+    "authorRole": "Yozuvchi, detektiv janr ustasi",
+    "authorBio": "O‘zbek detektiv adabiyotining yorqin namoyandasi. “Shaytanat” romani bilan keng ommalashgan.",
+    "year": "1992–2001",
+    "genre": "Roman",
+    "annotation": "Tohir Malikning jinoyat, jazo va adolat haqidagi ko‘p kitobli detektiv romani.",
+    "note": "Jinoyat, jazo va adolat o‘rtasidagi kurash haqidagi mashhur detektiv roman.",
+    "about": [
+      "«Shaytanat» — Tohir Malikning eng mashhur asari. Roman jinoyat olami, tergov, jazo va adolat o‘rtasidagi kurashni keng tasvirlaydi. Voqealar zamonaviy shahar hayoti va jinoyat psixologiyasi bilan bog‘liq.",
+      "Asarda jinoyatchilar va tergovchilar taqdiri, axloqiy tanlov va inson ruhiyati ko‘rsatiladi. Muallif detektiv syujet orqali jamiyatdagi huquq, adolat va mas’uliyat masalalarini ko‘taradi. Roman o‘zbek detektiv adabiyotining eng ommalashgan namunalaridan biridir."
+    ],
+    "themes": [
+      "Jinoyat va jazo",
+      "Adolat",
+      "Inson ruhiyati",
+      "Axloqiy tanlov",
+      "Qonun va jamiyat"
+    ],
+    "why": "Roman detektiv janrning qonuniyatlari, syujet qurish va psixologik portret yaratishni o‘rganish uchun qiziqarli material beradi. Shu bilan birga, u adolat va mas’uliyat haqida jiddiy savollar ko‘taradi.",
+    "context": "Roman 1990-yillarda, jamiyatda jinoyatchilik keskin oshgan davrda yaratilgan. Tohir Malik huquq-tartibot organlari faoliyati va jinoyat olamini o‘rganib, asarni hayotiy detallar bilan boyitgan.",
+    "style": "Asar dinamik syujet, keskin to‘qnashuvlar va psixologik tahlilga asoslanadi. Muallif detektiv intrikani jamiyat va axloq haqidagi fikrlar bilan uyg‘unlashtiradi. Qahramonlar xarakteri xatti-harakat va dialoglarda ochiladi.",
+    "legacy": "«Shaytanat» o‘zbek detektiv adabiyotini keng o‘quvchilar ommasiga tanitdi. U Tohir Malikning badiiy mahoratini va jamiyat haqidagi kuzatishlarini aks ettiradi. Roman bugun ham janr muxlislari tomonidan sevib o‘qiladi.",
+    "facts": [
+      "1990-yillarda yaratilgan.",
+      "O‘zbek detektiv adabiyotining eng mashhur asari.",
+      "Jinoyat va jazo mavzulari markazda.",
+      "Tohir Malikning asosiy asari."
+    ],
+    "questions": [
+      "Romanda adolat va qonun qanday talqin qilinadi?",
+      "Jinoyatchi va tergovchi obrazlari qanday qiyoslanadi?",
+      "Detektiv syujet qanday qurilgan?",
+      "Asar qanday axloqiy savollar ko‘taradi?"
+    ],
+    "quote": "Adolat — jamiyatning tayanchi.",
+    "cover": {
+      "from": "#4a1c1c",
+      "to": "#130606",
+      "accent": "#e0b0a0",
+      "emblem": "Sh"
+    }
+  },
+  {
+    "id": "ozbegim",
+    "title": "O‘zbegim",
+    "author": "Erkin Vohidov",
+    "authorYears": "1936–2016",
+    "authorRole": "Shoir, dramaturg, tarjimon",
+    "authorBio": "Zamonaviy o‘zbek she’riyatining yirik ustasi. “Ruhlar isyoni” va “O‘zbegim” asarlari bilan o‘quvchilar qalbidan joy olgan.",
+    "year": "1968",
+    "genre": "She’riyat",
+    "annotation": "Erkin Vohidovning milliy o‘zlik, ona til va xalq tarixiga bag‘ishlangan mashhur she’riy asari.",
+    "note": "Milliy o‘zlik, ona til va xalq tarixini kuylagan mashhur she’r.",
+    "about": [
+      "«O‘zbegim» — Erkin Vohidovning milliy o‘zlik va vatan haqidagi eng mashhur she’rlaridan biri. Unda o‘zbek xalqining tarixi, tili, urf-odatlari va ma’naviy boyligi kuylanadi.",
+      "Asar sodda va ta’sirchan tili bilan keng ommalashgan, qo‘shiqqa aylangan. Shoir «o‘zbegim» so‘zi orqali milliy g‘urur, birlik va o‘zlikni anglash g‘oyalarini ifodalaydi. She’r bugun ham turli tadbirlarda yuksak ehtirom bilan o‘qiladi."
+    ],
+    "themes": [
+      "Vatan",
+      "Ona til",
+      "Milliy o‘zlik",
+      "Tarix va xotira",
+      "Xalq birligi"
+    ],
+    "why": "Asar orqali milliy o‘zlik, ona til va vatan tuyg‘usining badiiy ifodasini o‘rganish mumkin. She’r yosh avlodda milliy g‘urur va tarixiy xotira uyg‘otishda muhim tarbiyaviy ahamiyatga ega.",
+    "context": "She’r 1968-yilda yozilgan. Erkin Vohidov milliy tarix va madaniyatga qiziqish kuchaygan davrda ijod qilgan. «O‘zbegim» tezda xalq orasida mashhur bo‘lib, milliy o‘zlik timsoliga aylandi.",
+    "style": "She’r lirik va publitsistik ohanglarni uyg‘unlashtiradi. Unda xalqona til, takror, qiyos va ramzlar keng qo‘llanadi. Ritm va musiqiylik asarning qo‘shiq sifatida ommalashishiga yordam bergan.",
+    "legacy": "«O‘zbegim» zamonaviy o‘zbek she’riyatining eng tanilgan asarlaridan biridir. U milliy o‘zlik va vatanparvarlik tuyg‘usini ifodalovchi madaniy timsolga aylandi. She’r bugun ham keng ijro etiladi va o‘qiladi.",
+    "facts": [
+      "1968-yilda yozilgan.",
+      "Erkin Vohidovning mashhur she’ri.",
+      "Qo‘shiqqa aylangan.",
+      "Milliy o‘zlik mavzusini kuylaydi."
+    ],
+    "questions": [
+      "«O‘zbegim» so‘zi asarda qanday ma’no kasb etadi?",
+      "She’rda vatan va ona til qanday bog‘langan?",
+      "Asarning musiqiyligi nimaga asoslangan?",
+      "She’rning tarbiyaviy ahamiyatini tushuntiring."
+    ],
+    "quote": "Ona tilini sevish — o‘zligini sevish demakdir.",
+    "cover": {
+      "from": "#1e5a4a",
+      "to": "#07150f",
+      "accent": "#e8cf8e",
+      "emblem": "O‘"
+    }
   }
 ]

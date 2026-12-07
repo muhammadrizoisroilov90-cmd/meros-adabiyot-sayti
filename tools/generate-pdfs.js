@@ -4,6 +4,7 @@
    Natija: assets/pdf/*.pdf
    ========================================================================== */
 const fs = require("fs");
+const http = require("http");
 const path = require("path");
 const { spawn } = require("child_process");
 
@@ -45,6 +46,8 @@ function buildHtml(book) {
   const titleSize = book.title.length > 16 ? 37 : book.title.length > 12 ? 43 : 52;
   const themes = book.themes.map(t => `<span>${escapeHtml(t)}</span>`).join("");
   const paragraphs = book.about.map(p => `<p>${escapeHtml(p)}</p>`).join("");
+  const factItems = book.facts.map(f => `<li>${escapeHtml(f)}</li>`).join("");
+  const questionItems = book.questions.map(q => `<li>${escapeHtml(q)}</li>`).join("");
   const authorInitial = book.author.replace(/[“”‘’]/g, "").charAt(0).toUpperCase();
 
   return `<!DOCTYPE html>
@@ -299,8 +302,13 @@ function buildHtml(book) {
   }
   .sheet-author strong { display: block; color: #1a2a22; font-size: 9.4pt; }
 
-  .sheet-body { padding-top: 7mm; }
-  .block { margin-bottom: 7mm; }
+  .sheet-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-top: 8mm;
+  }
+  .block { margin-bottom: 8.5mm; }
   .block:last-child { margin-bottom: 0; }
   .block h2 {
     display: flex;
@@ -398,6 +406,202 @@ function buildHtml(book) {
   }
   .sheet-foot strong { color: #a97b2d; font-weight: 500; }
 
+  /* ---------- 3-bet: davr, uslub va meros ---------- */
+  .meta-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3mm;
+    margin-bottom: 8mm;
+  }
+  .meta-strip div {
+    padding: 3.4mm 4mm;
+    border: 0.3mm solid #e1d9c8;
+    border-radius: 2mm;
+    background: linear-gradient(145deg, #fcf8ee, #fffdf8);
+  }
+  .meta-strip span {
+    display: block;
+    color: #9a6f24;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 5.8pt;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .meta-strip strong {
+    display: block;
+    margin-top: 1.4mm;
+    color: #1a2a22;
+    font-size: 9.4pt;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .context-block {
+    position: relative;
+    padding-left: 7mm;
+  }
+  .context-block::before {
+    content: "";
+    position: absolute;
+    top: 1mm;
+    bottom: 1mm;
+    left: 0;
+    width: 0.8mm;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #e2bd76, rgba(226, 189, 118, 0.12));
+  }
+  .context-block h2 { font-size: 8.8pt; }
+  .context-block p { font-size: 10.2pt; line-height: 1.72; }
+  .context-block + .context-block { margin-top: 7mm; }
+
+  /* ---------- 4-bet: faktlar, savollar, iqtibos ---------- */
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.8mm;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .facts li {
+    position: relative;
+    padding: 3.8mm 4mm 3.8mm 11mm;
+    border: 0.3mm solid #e1d9c8;
+    border-radius: 2mm;
+    background: #fcf8ee;
+    color: #40534a;
+    font-size: 9.3pt;
+    line-height: 1.52;
+  }
+  .facts li::before {
+    content: "";
+    position: absolute;
+    top: 5mm;
+    left: 4mm;
+    width: 3mm;
+    height: 3mm;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #e2bd76, #b8873c);
+    box-shadow: 0 0 0 1.1mm #f7efdc;
+  }
+  .questions {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: question;
+  }
+  .questions li {
+    counter-increment: question;
+    position: relative;
+    padding: 3mm 0 3mm 10mm;
+    border-bottom: 0.3mm solid #ece4d4;
+    color: #40534a;
+    font-size: 9.7pt;
+    line-height: 1.54;
+  }
+  .questions li:last-child { border-bottom: 0; }
+  .questions li::before {
+    content: counter(question, decimal-leading-zero);
+    position: absolute;
+    top: 2.8mm;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 6.6mm;
+    height: 6.6mm;
+    border: 0.3mm solid #d8c69e;
+    border-radius: 50%;
+    background: #f7efdc;
+    color: #9a6f24;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 5.8pt;
+  }
+  .quote-block { margin-top: auto; }
+  .quote-card {
+    position: relative;
+    margin-top: 2mm;
+    padding: 9mm 10mm 9mm 14mm;
+    border-radius: 2.6mm;
+    background:
+      radial-gradient(circle at 90% 10%, rgba(226, 189, 118, 0.18), transparent 40%),
+      linear-gradient(145deg, #123f2f, #07150f);
+    color: #f8f2e5;
+    overflow: hidden;
+  }
+  .quote-card::before {
+    content: "”";
+    position: absolute;
+    right: 6mm;
+    bottom: -13mm;
+    color: #e2bd76;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 96pt;
+    line-height: 1;
+    opacity: 0.14;
+  }
+  .quote-card p {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: #f7eedb;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 19pt;
+    font-style: italic;
+    line-height: 1.45;
+  }
+  .quote-card p::first-letter { color: #f7eedb; font-weight: 400; }
+  .quote-card span {
+    position: relative;
+    z-index: 1;
+    display: block;
+    margin-top: 4mm;
+    color: #e2bd76;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 6.2pt;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+  .quote-card::after {
+    content: "";
+    position: absolute;
+    right: -14mm;
+    bottom: -20mm;
+    width: 58mm;
+    height: 58mm;
+    border: 0.3mm solid rgba(226, 189, 118, 0.24);
+    border-radius: 50%;
+  }
+  .page-next {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6mm;
+    margin-top: auto;
+    padding: 4.4mm 5mm;
+    border: 0.3mm solid #e1d9c8;
+    border-radius: 2mm;
+    background: linear-gradient(90deg, #fbf4e3, #fffdf8);
+  }
+  .page-next span {
+    color: #9a6f24;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 5.8pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .page-next strong {
+    color: #1a2a22;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 11pt;
+    font-weight: 500;
+  }
+  .page-next em {
+    color: #8a978f;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 6pt;
+    font-style: normal;
+    letter-spacing: 0.08em;
+  }
+
   @media screen {
     body { background: #ded8cb; padding: 16px; }
     .page { margin: 0 auto 18px; box-shadow: 0 18px 50px rgba(30, 40, 30, 0.22); }
@@ -428,7 +632,7 @@ function buildHtml(book) {
     <div class="cover-bottom">
       <p class="cover-annotation">${escapeHtml(book.annotation)}</p>
       <div class="cover-meta">
-        <span><strong>PDF</strong> · 2 bet</span>
+        <span><strong>PDF</strong> · 4 bet</span>
         <span>Meros · 2026</span>
         <span>Ta’limiy loyiha</span>
       </div>
@@ -473,10 +677,103 @@ function buildHtml(book) {
       </section>
     </div>
 
+    <div class="page-next">
+      <span>Keyingi bet</span>
+      <strong>Davr, uslub va adabiy meros</strong>
+      <em>03 / 04</em>
+    </div>
+
     <footer class="sheet-foot">
       <span><strong>Meros</strong> · O‘zbek tili va adabiyoti</span>
       <span>${escapeHtml(book.genre)} · ${escapeHtml(book.year)}</span>
-      <span>2 / 2</span>
+      <span>2 / 4</span>
+    </footer>
+  </section>
+
+  <section class="page sheet">
+    <header class="sheet-head">
+      <div>
+        <span class="sheet-kicker">Meros kutubxonasi · davr va uslub</span>
+        <h1>${escapeHtml(book.title)} <span>— tahlil</span></h1>
+      </div>
+      <div class="sheet-author">
+        <strong>${escapeHtml(book.author)}</strong>
+        ${escapeHtml(book.authorYears)} · ${escapeHtml(book.genre)}
+      </div>
+    </header>
+
+    <div class="sheet-body">
+      <div class="meta-strip">
+        <div><span>Muallif</span><strong>${escapeHtml(book.author)}</strong></div>
+        <div><span>Yaratilgan</span><strong>${escapeHtml(book.year)}</strong></div>
+        <div><span>Janr</span><strong>${escapeHtml(book.genre)}</strong></div>
+      </div>
+
+      <section class="block context-block">
+        <h2><span>04</span> Davr va muhit</h2>
+        <p>${escapeHtml(book.context)}</p>
+      </section>
+
+      <section class="block context-block">
+        <h2><span>05</span> Badiiy uslub</h2>
+        <p>${escapeHtml(book.style)}</p>
+      </section>
+
+      <section class="block context-block">
+        <h2><span>06</span> Adabiy meros</h2>
+        <p>${escapeHtml(book.legacy)}</p>
+      </section>
+    </div>
+
+    <div class="page-next">
+      <span>Keyingi bet</span>
+      <strong>Faktlar, savollar va iqtibos</strong>
+      <em>04 / 04</em>
+    </div>
+
+    <footer class="sheet-foot">
+      <span><strong>Meros</strong> · O‘zbek tili va adabiyoti</span>
+      <span>${escapeHtml(book.author)}</span>
+      <span>3 / 4</span>
+    </footer>
+  </section>
+
+  <section class="page sheet">
+    <header class="sheet-head">
+      <div>
+        <span class="sheet-kicker">Meros kutubxonasi · faktlar va savollar</span>
+        <h1>${escapeHtml(book.title)} <span>— esda saqlang</span></h1>
+      </div>
+      <div class="sheet-author">
+        <strong>${escapeHtml(book.author)}</strong>
+        ${escapeHtml(book.authorYears)} · ${escapeHtml(book.genre)}
+      </div>
+    </header>
+
+    <div class="sheet-body">
+      <section class="block">
+        <h2><span>07</span> Qisqa faktlar</h2>
+        <ul class="facts">${factItems}</ul>
+      </section>
+
+      <section class="block">
+        <h2><span>08</span> O‘ylab ko‘ring</h2>
+        <ol class="questions">${questionItems}</ol>
+      </section>
+
+      <section class="block quote-block">
+        <h2><span>09</span> Esda saqlang</h2>
+        <figure class="quote-card">
+          <p>${escapeHtml(book.quote)}</p>
+          <span>${escapeHtml(book.author)} · ${escapeHtml(book.title)}</span>
+        </figure>
+      </section>
+    </div>
+
+    <footer class="sheet-foot">
+      <span><strong>Meros</strong> · O‘zbek tili va adabiyoti</span>
+      <span>${escapeHtml(book.genre)} · ${escapeHtml(book.year)}</span>
+      <span>4 / 4</span>
     </footer>
   </section>
 </body>
@@ -511,7 +808,48 @@ async function getTarget() {
   throw new Error("Chrome CDP endpoint javob bermadi.");
 }
 
+/* PDF sahifalari uchun kichik statik server: tools/serve.js ga bog'liq emas. */
+function startServer() {
+  const types = {
+    ".html": "text/html; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".js": "text/javascript; charset=utf-8",
+    ".json": "application/json; charset=utf-8",
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+    ".woff2": "font/woff2",
+    ".woff": "font/woff",
+    ".ttf": "font/ttf"
+  };
+  const server = http.createServer((req, res) => {
+    const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
+    const filePath = path.join(root, urlPath);
+    if (!filePath.startsWith(root)) {
+      res.writeHead(403);
+      res.end("Forbidden");
+      return;
+    }
+    fs.readFile(filePath, (err, data) => {
+      if (err) {
+        res.writeHead(404);
+        res.end("Not found");
+        return;
+      }
+      res.writeHead(200, { "Content-Type": types[path.extname(filePath).toLowerCase()] || "application/octet-stream" });
+      res.end(data);
+    });
+  });
+  return new Promise(resolve => {
+    server.listen(0, "127.0.0.1", () => resolve(server));
+  });
+}
+
 (async () => {
+  const server = await startServer();
+  const serverPort = server.address().port;
   const target = await getTarget();
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   const pending = new Map();
@@ -568,7 +906,7 @@ async function getTarget() {
     const htmlPath = path.join(buildDir, book.id + ".html");
     fs.writeFileSync(htmlPath, buildHtml(book), "utf8");
 
-    const url = `http://127.0.0.1:5500/tools/pdf-build/${book.id}.html?v=${Date.now()}`;
+    const url = `http://127.0.0.1:${serverPort}/tools/pdf-build/${book.id}.html?v=${Date.now()}`;
     const loaded = waitFor("Page.loadEventFired");
     await send("Page.navigate", { url });
     await loaded;
@@ -602,22 +940,27 @@ async function getTarget() {
     const pageCount = (buffer.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length;
     console.log(`${book.id}.pdf — ${(buffer.length / 1024).toFixed(1)} KB, ${pageCount} bet`);
 
-    // Vizual tekshirish uchun print rejimidagi PNG nusxalar
+    // Vizual tekshirish uchun har bir betning print rejimidagi PNG nusxasi
     await send("Emulation.setEmulatedMedia", { media: "print" });
-    const shot1 = await send("Page.captureScreenshot", { format: "png", fromSurface: true });
-    fs.writeFileSync(path.join(buildDir, book.id + "-p1.png"), Buffer.from(shot1.data, "base64"));
-    await send("Runtime.evaluate", {
-      expression: "document.querySelector('.sheet').scrollIntoView({block:'start'})"
+    const pageTotal = await send("Runtime.evaluate", {
+      expression: "document.querySelectorAll('.page').length",
+      returnByValue: true
     });
-    await sleep(200);
-    const shot2 = await send("Page.captureScreenshot", { format: "png", fromSurface: true });
-    fs.writeFileSync(path.join(buildDir, book.id + "-p2.png"), Buffer.from(shot2.data, "base64"));
+    for (let p = 1; p <= pageTotal.result.value; p += 1) {
+      await send("Runtime.evaluate", {
+        expression: `document.querySelectorAll('.page')[${p - 1}].scrollIntoView({block:'start'})`
+      });
+      await sleep(160);
+      const shot = await send("Page.captureScreenshot", { format: "png", fromSurface: true });
+      fs.writeFileSync(path.join(buildDir, book.id + "-p" + p + ".png"), Buffer.from(shot.data, "base64"));
+    }
     await send("Emulation.setEmulatedMedia", { media: "screen" });
   }
 
   console.log("Tayyor: " + pdfDir);
   ws.close();
   chrome.kill();
+  server.close();
   setTimeout(() => process.exit(0), 300);
 })().catch(error => {
   console.error("PDF yaratishda xato:", error);

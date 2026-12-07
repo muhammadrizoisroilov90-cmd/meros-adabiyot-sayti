@@ -1,11 +1,11 @@
 # Meros — o‘zbek tili va adabiyoti ta’limiy platformasi
 
-**Meros** — o‘zbek adabiyotining 10 nafar yirik adibi, 8 ta tanlangan asari, interaktiv test, AJAX materiallari va VS Code uslubidagi kod oynasini bir joyda jamlagan ta’limiy sayt. Dizayn iPhone’ga xos shisha (glassmorphism), yumshoq blur, emerald-oltin ranglar va tungi/kunduzgi rejimga tayangan.
+**Meros** — o‘zbek adabiyotining 33 nafar yirik adibi, 16 ta tanlangan asari, interaktiv test, AJAX materiallari va VS Code uslubidagi kod oynasini bir joyda jamlagan ta’limiy sayt. Dizayn iPhone’ga xos shisha (glassmorphism), yumshoq blur, emerald-oltin ranglar va tungi/kunduzgi rejimga tayangan.
 
 ## Asosiy imkoniyatlar
 
-- 10 nafar adib kartasi; bosilganda JSON’dan to‘liq ma’lumot yuklanadigan modal oyna.
-- 8 ta kitob muqovasi, har biri uchun 2 betlik PDF ma’lumotnoma.
+- 33 nafar adib kartasi (10 mumtoz, 6 jadid, 9 sovet, 8 mustaqillik); bosilganda JSON’dan to‘liq ma’lumot yuklanadigan modal oyna.
+- 16 ta kitob muqovasi, har biri uchun 4 betlik PDF ma’lumotnoma.
 - Har bir kitobning **muqovasi** yoki ostidagi **“PDF yuklab olish”** tugmasi orqali mos PDF’ni yuklab olish.
 - Adiblarni davr bo‘yicha filtrlash va ism bo‘yicha qidirish.
 - 5 savolli interaktiv test, darhol izoh va natija.
@@ -67,7 +67,7 @@ Windows Firewall so‘rasa, Node.js uchun **Private networks** ruxsatini bering.
 │   │   └── lesson6.js
 │   ├── fonts
 │   ├── images
-│   ├── pdf                 # 8 ta tayyor PDF ma’lumotnoma
+│   ├── pdf                 # 16 ta tayyor 4 betlik PDF ma’lumotnoma
 │   └── vendor              # jQuery 3.7.1 va litsenziya
 ├── data
 │   ├── adiblar.json
@@ -89,14 +89,14 @@ Windows Firewall so‘rasa, Node.js uchun **Private networks** ruxsatini bering.
 | `assets/css/lesson6.css` | 7-amaliy ish uchun AJAX paneli, skelet yuklanish, holat qatori va material kartochkalari stillari. |
 | `assets/js/app.js` | Asosiy interfeys: mavzu, mobil menyu, scroll, reveal animatsiyalari, adib filtri/qidiruvi, adib modali, test, kod oynasi va PDF toast. |
 | `assets/js/lesson6.js` | jQuery + AJAX: `GET` so‘rovi, `.done()`, `.fail()`, `.always()`, JSON tekshiruvi, event delegation va `slideToggle`. |
-| `data/adiblar.json` | 10 nafar adib haqidagi ma’lumotlar; modal oyna shu fayldan yuklaydi. |
+| `data/adiblar.json` | 33 nafar adib haqidagi ma’lumotlar; modal oyna shu fayldan yuklaydi. |
 | `data/materiallar.json` | 6 ta qo‘shimcha o‘quv materiali; AJAX bo‘limi shu fayldan yuklaydi. |
 | `assets/vendor/jquery-3.7.1.min.js` | Loyiha ichida saqlangan jQuery 3.7.1 (CDN’siz ishlash uchun). |
 | `assets/fonts/` | Fraunces, Manrope va JetBrains Mono shriftlari hamda `fonts.css`. |
-| `assets/images/` | Adib portretlari va sayt favicon’i. |
-| `assets/pdf/` | Har bir kitob uchun 2 betlik tayyor PDF ma’lumotnomalar. |
+| `assets/images/` | 33 nafar adib portretlari (Wikimedia suratlari va Meros SVG talqinlari) hamda sayt favicon’i. |
+| `assets/pdf/` | Har bir kitob uchun 4 betlik tayyor PDF ma’lumotnomalar. |
 | `tools/serve.js` | Node.js statik server: MIME turlari, `0.0.0.0` tarmoq manzili va `/tools` papkasini yopish. |
-| `tools/generate-pdfs.js` | Chrome headless orqali PDF’larni qayta yaratish; har bir asar uchun 2 bet. |
+| `tools/generate-pdfs.js` | Chrome headless orqali PDF’larni qayta yaratish; har bir asar uchun 4 bet va ichki statik server. |
 | `tools/pdf-data.json` | PDF’lar uchun matn, muqova rangi va asar ma’lumotlari. |
 | `.vscode/settings.json` | VS Code Live Server portini 5501 qilib belgilash. |
 
@@ -140,8 +140,23 @@ Windows Firewall so‘rasa, Node.js uchun **Private networks** ruxsatini bering.
 | Yulduzli tunlar | `yulduzli-tunlar.pdf` |
 | Ikki eshik orasi | `ikki-eshik-orasi.pdf` |
 | Ruhlar isyoni | `ruhlar-isyoni.pdf` |
+| Boburnoma | `boburnoma.pdf` |
+| Mehrobdan chayon | `mehrobdan-chayon.pdf` |
+| Qutlug‘ qon | `qutlug-qon.pdf` |
+| Sarob | `sarob.pdf` |
+| Ufq | `ufq.pdf` |
+| Dunyoning ishlari | `dunyoning-ishlari.pdf` |
+| Shaytanat | `shaytanat.pdf` |
+| O‘zbegim | `ozbegim.pdf` |
 
-Har bir PDF 2 betdan iborat: muqova va asar haqidagi ma’lumot varaqasi. Yuklab olingan fayl nomi kitob nomiga mos bo‘ladi, masalan `Xamsa — Meros.pdf`.
+Har bir PDF 4 betdan iborat:
+
+1. **Muqova** — asar nomi, muallif, janr va qisqa annotatsiya.
+2. **Asar tahlili** — asar haqida, asosiy mavzular, nega o‘qish kerak va muallif portreti.
+3. **Davr va uslub** — yaratilish muhiti, badiiy uslub va adabiy meros.
+4. **Faktlar va savollar** — qisqa faktlar, tahliliy savollar va esda qoladigan iqtibos.
+
+Yuklab olingan fayl nomi kitob nomiga mos bo‘ladi, masalan `Xamsa — Meros.pdf`.
 
 PDF’larni qayta yaratish:
 
@@ -149,7 +164,7 @@ PDF’larni qayta yaratish:
 node tools/generate-pdfs.js
 ```
 
-Skript lokal serverga ulanishi va Chrome’ning headless rejimida ishlashi kerak.
+Skript o‘zining ichki statik serverini ishga tushiradi, shuning uchun alohida `serve.js` kerak emas. Chrome headless rejimda ishlashi yetarli.
 
 ## 7-amaliy ish bo‘yicha texnik eslatma
 
@@ -188,7 +203,7 @@ So‘ng brauzerda `http://127.0.0.1:5500/index.html` manzilini oching.
 
 ## Qisqa tushuntirish (5 gap)
 
-Meros — o‘zbek tili va adabiyotini zamonaviy interfeys orqali o‘rganish uchun yaratilgan ta’limiy sayt. Saytda 10 nafar adib, 8 ta mashhur asar, interaktiv test va qo‘shimcha materiallar bir joyda jamlangan. Har bir asar muqovasi ustiga bosilganda yoki “PDF yuklab olish” tugmasi tanlanganda kitob nomiga mos 2 betlik PDF ma’lumotnoma yuklanadi. Texnik qism HTML, CSS, JavaScript, jQuery, JSON va AJAX texnologiyalariga asoslangan bo‘lib, 7-amaliy ish talablarini qamrab oladi. Dizayn shisha effektlari, yumshoq animatsiyalar va mobil qurilmalarga moslashuv orqali foydalanuvchiga qulay mutolaa muhitini yaratadi.
+Meros — o‘zbek tili va adabiyotini zamonaviy interfeys orqali o‘rganish uchun yaratilgan ta’limiy sayt. Saytda 33 nafar adib, 16 ta mashhur asar, interaktiv test va qo‘shimcha materiallar bir joyda jamlangan. Har bir asar muqovasi ustiga bosilganda yoki “PDF yuklab olish” tugmasi tanlanganda kitob nomiga mos 4 betlik PDF ma’lumotnoma yuklanadi. Texnik qism HTML, CSS, JavaScript, jQuery, JSON va AJAX texnologiyalariga asoslangan bo‘lib, 7-amaliy ish talablarini qamrab oladi. Dizayn shisha effektlari, yumshoq animatsiyalar va mobil qurilmalarga moslashuv orqali foydalanuvchiga qulay mutolaa muhitini yaratadi.
 
 ## Manbalar
 
