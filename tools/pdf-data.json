@@ -1,0 +1,146 @@
+[
+  {
+    "id": "xamsa",
+    "title": "Xamsa",
+    "author": "Alisher Navoiy",
+    "authorYears": "1441–1501",
+    "authorRole": "Shoir, mutafakkir, davlat arbobi",
+    "authorBio": "Alisher Navoiy Hirotda tug‘ilgan, Husayn Boyqaro saroyida davlat arbobi sifatida xizmat qilgan. U turkiy tilni she’riyat va ilm tili darajasiga ko‘targan, “Muhokamat ul-lug‘atayn” asarida ona tilining boyligini ilmiy asoslagan.",
+    "year": "1483–1485",
+    "genre": "Doston",
+    "annotation": "Alisher Navoiyning besh dostondan iborat ulkan badiiy olami. “Xamsa” inson kamoloti, sevgi, adolat va ma’rifat haqidagi umumiy g‘oya atrofida birlashadi.",
+    "about": [
+      "“Xamsa” — “Hayrat ul-abror”, “Farhod va Shirin”, “Layli va Majnun”, “Sab’ai sayyor” va “Saddi Iskandariy” dostonlaridan iborat. Navoiy bu asarni 1483–1485-yillarda yozib tugatgan. Har bir doston mustaqil syujetga ega bo‘lsa-da, ular insonning ma’naviy kamoloti, adolat va sevgi haqidagi yaxlit falsafiy fikr bilan bog‘lanadi.",
+      "“Xamsa” sharq xamsachilik an’anasining yorqin namunasi bo‘lib, Navoiy turkiy tilning badiiy imkoniyatlarini butun dunyoga ko‘rsatgan. Asarda ramz, tamsil, hikmat va hayotiy kuzatishlar uyg‘unlashgan. Shuning uchun uni nafaqat badiiy asar, balki axloqiy-ma’rifiy qo‘llanma sifatida ham o‘qish mumkin."
+    ],
+    "themes": ["Inson kamoloti", "Sevgi va vafo", "Adolatli hukmdor", "Ilm va ma’rifat", "Vatan va xalq g‘ami"],
+    "why": "“Xamsa” orqali mumtoz adabiyotning obrazlar tizimi, ramziy tili va axloqiy ideallarini o‘rganish mumkin. Har bir doston o‘quvchiga o‘z savolini beradi: inson qanday kamolga yetadi, adolat nima, sevgi qayerda sinovdan o‘tadi?",
+    "cover": { "from": "#155d45", "to": "#06130e", "accent": "#e2bd76", "emblem": "X" }
+  },
+  {
+    "id": "otkan-kunlar",
+    "title": "O‘tkan kunlar",
+    "author": "Abdulla Qodiriy",
+    "authorYears": "1894–1938",
+    "authorRole": "Yozuvchi, dramaturg, jurnalist",
+    "authorBio": "Abdulla Qodiriy Toshkentda tug‘ilgan, jadidchilik harakati ta’sirida ma’rifatparvarlik g‘oyalari bilan yaqinlashgan. “O‘tkan kunlar” va “Mehrobdan chayon” romanlari bilan o‘zbek nasriga yangi yo‘nalish bergan. 1938-yilda repressiya qurboni bo‘lgan.",
+    "year": "1925",
+    "genre": "Roman",
+    "annotation": "O‘zbek romanchiligining tamal toshi. Otabek va Kumush taqdiri orqali XIX asr Toshkent hayoti, sevgi va ijtimoiy ziddiyatlar tasvirlanadi.",
+    "about": [
+      "“O‘tkan kunlar” 1925-yilda chop etilgan va o‘zbek tilidagi birinchi to‘laqonli roman hisoblanadi. Asarda Otabek va Kumush o‘rtasidagi muhabbat, oilaviy odatlar va jamiyatdagi eski-yangi qarashlar to‘qnashuvi markaziy o‘rin tutadi. Qodiriy voqealarni tarixiy muhit bilan chambarchas bog‘lab tasvirlaydi.",
+      "Romanning kuchi — hayotiy detallar, qahramonlar ruhiyati va xalq tilining boyligida. Muallif XIX asr Toshkentining urf-odatlari, bozorlari, uylari va kishilari portretini yaratadi. Shu bilan birga, asar inson erki, sevgi va taqdir haqidagi umuminsoniy savollarni ko‘taradi."
+    ],
+    "themes": ["Sevgi va taqdir", "Eski va yangi jamiyat", "Oila va urf-odat", "Milliy o‘zlik", "Ayol taqdiri"],
+    "why": "“O‘tkan kunlar”ni o‘qish orqali roman janrining qonuniyatlari, tarixiy muhit va badiiy detalni tahlil qilishni o‘rganish mumkin. Asar o‘zbek adabiyotining keyingi taraqqiyotiga yo‘l ochgan.",
+    "cover": { "from": "#7a2f2a", "to": "#240c0b", "accent": "#f0d5b4", "emblem": "O‘" }
+  },
+  {
+    "id": "kecha-va-kunduz",
+    "title": "Kecha va kunduz",
+    "author": "Cho‘lpon",
+    "authorYears": "1897–1938",
+    "authorRole": "Shoir, yozuvchi, dramaturg",
+    "authorBio": "Cho‘lpon — Abdulhamid Sulaymon o‘g‘li Yunusov Andijonda tug‘ilgan. U jadid maktablarida tahsil olib, she’riyat, nasr va dramaturgiya sohalarida ijod qilgan. 1938-yilda repressiya qurboni bo‘lgan.",
+    "year": "1936",
+    "genre": "Roman",
+    "annotation": "Cho‘lponning psixologik romani — eskilik va yangilik to‘qnashuvida ayol taqdiri, muhabbat va jamiyat bosimi haqida.",
+    "about": [
+      "“Kecha va kunduz” o‘zbek adabiyotida psixologik tasvirning yorqin namunalaridan biridir. Roman markazida Zebi taqdiri turadi: u eski dunyo qoliplari va yangi hayot talablari o‘rtasida qoladi. Muhabbat, oila va jamiyat munosabatlari orqali davrning ziddiyatlari ochiladi.",
+      "Cho‘lpon qahramonning ichki kechinmalarini nozik tasvirlaydi, voqealarni shunchaki bayon qilmaydi, balki ularning ruhiy oqibatlarini ko‘rsatadi. Asar tili obrazli va musiqiy bo‘lib, shoirning she’riy mahorati nasrda ham seziladi."
+    ],
+    "themes": ["Ayol erkinligi", "Eskilik va yangilik", "Muhabbat", "Jamiyat bosimi", "Ruhiy iztirob"],
+    "why": "Roman ayol taqdiri orqali jamiyatdagi o‘zgarishlarni ko‘rsatadi. U psixologik tahlil, ichki monolog va badiiy detal bilan ishlashni o‘rganish uchun qimmatli material beradi.",
+    "cover": { "from": "#2b4a78", "to": "#0a1424", "accent": "#d9e4f2", "emblem": "K" }
+  },
+  {
+    "id": "shum-bola",
+    "title": "Shum bola",
+    "author": "G‘afur G‘ulom",
+    "authorYears": "1903–1966",
+    "authorRole": "Shoir, yozuvchi, jamoat arbobi",
+    "authorBio": "G‘afur G‘ulom Toshkentda tug‘ilgan. U xalq hayoti, mehnat va insoniylikni samimiy tasvirlagan. “Shum bola”, “Yodgor” va ko‘plab she’rlari bilan o‘zbek adabiyotining sevimli adiblaridan biriga aylangan.",
+    "year": "1936",
+    "genre": "Qissa",
+    "annotation": "G‘afur G‘ulomning bolalik, sarguzasht va hayot saboqlari haqidagi samimiy qissasi. Qoravoy obrazi orqali hazil va jiddiy hayot haqiqatlari uyg‘unlashadi.",
+    "about": [
+      "“Shum bola” qissasining bosh qahramoni Qoravoy — sho‘x, topqir va sarguzashtga chanqoq bola. Uning kundalik hayoti, turli kishilar bilan uchrashuvlari va kutilmagan vaziyatlardan chiqish yo‘llari asarning asosiy voqea chizig‘ini tashkil qiladi.",
+      "Asar faqat bolalar uchun emas: unda o‘zbek xalqining tili, hazili, mehnati va hayot falsafasi katta mahorat bilan ko‘rsatilgan. G‘afur G‘ulom kulgili vaziyatlar orqali halollik, jasorat va inson qadri haqida jiddiy fikrlar aytadi."
+    ],
+    "themes": ["Bolalik", "Sarguzasht", "Halollik va jasorat", "Mehnat", "Oila va mehr"],
+    "why": "Qissa o‘zbek xalqining kundalik hayoti, tili va hazilini his qilishga yordam beradi. Yosh o‘quvchilar uchun mutolaa ko‘nikmasini shakllantirish, kattalar uchun esa bolalik va insoniylik haqida o‘ylash imkonini beradi.",
+    "cover": { "from": "#8a6426", "to": "#2b1d09", "accent": "#f6e6bf", "emblem": "Sh" }
+  },
+  {
+    "id": "navoiy",
+    "title": "Navoiy",
+    "author": "Oybek",
+    "authorYears": "1905–1968",
+    "authorRole": "Yozuvchi, shoir, akademik",
+    "authorBio": "Oybek — Musa Toshmuhammad o‘g‘li. U o‘zbek romanchiligining yirik namoyandasi bo‘lib, “Qutlug‘ qon”, “Navoiy” romanlari va she’riy asarlari bilan tanilgan. Asarlarida tarix, falsafa va inson ruhiyati uyg‘unlashadi.",
+    "year": "1944",
+    "genre": "Tarixiy roman",
+    "annotation": "Oybekning tarixiy romani — buyuk shoir Alisher Navoiy hayoti va ijodiy yo‘lining badiiy talqini.",
+    "about": [
+      "Roman Alisher Navoiy shaxsiyati, uning bolaligi, Hirotdagi hayoti va Husayn Boyqaro davridagi faoliyati atrofida qurilgan. Oybek tarixiy voqealarni badiiy to‘qima bilan uyg‘unlashtirib, Navoiyning shoir va davlat arbobi sifatidagi qiyofasini yaratadi.",
+      "Asarda ijod, adolat, do‘stlik va vatan mas’uliyati haqidagi fikrlar markaziy o‘rin tutadi. Muallif tarixiy shaxsni ideallashtiribgina qolmay, uning ichki kechinmalari va tanlovlarini ham ko‘rsatishga intiladi."
+    ],
+    "themes": ["Ijod va ma’rifat", "Adolat", "Davlat arbobi mas’uliyati", "Do‘stlik va sadoqat", "Vatan"],
+    "why": "Roman tarixiy shaxsni badiiy obraz sifatida tushunish, tarix va adabiyot o‘rtasidagi chegarani his qilish imkonini beradi. Navoiy merosini o‘rganish uchun badiiy kirish eshigi vazifasini o‘taydi.",
+    "cover": { "from": "#206a55", "to": "#071f18", "accent": "#e8d6a4", "emblem": "N" }
+  },
+  {
+    "id": "yulduzli-tunlar",
+    "title": "Yulduzli tunlar",
+    "author": "Pirimqul Qodirov",
+    "authorYears": "1928–2010",
+    "authorRole": "Yozuvchi, romanchi",
+    "authorBio": "Pirimqul Qodirov o‘zbek tarixiy romanining yirik ustalaridan biri. “Yulduzli tunlar”, “Avlodlar dovoni”, “Olmos kamar” asarlarida tarix, taqdir va inson mas’uliyatini badiiy tadqiq etgan.",
+    "year": "1978",
+    "genre": "Tarixiy roman",
+    "annotation": "Pirimqul Qodirovning Bobur siymosi haqidagi tarixiy romani — taxt, vatan sog‘inchi va buyuk meros haqida.",
+    "about": [
+      "“Yulduzli tunlar” romanida Zahiriddin Muhammad Bobur hayoti, Andijon taxti, Movarounnahr va Hindiston yo‘lidagi sinovlar tasvirlanadi. Asar Boburning shaxs sifatida shakllanishi, saltanat mas’uliyati va vatanga bo‘lgan sog‘inchini badiiy ochib beradi.",
+      "Qodirov tarixiy manbalarga tayanadi, lekin roman badiiy asar sifatida qahramonlarning ruhiy olamini ham ko‘rsatadi. “Boburnoma” an’anasi va tarixiy xotira asarning muhim qatlamlarini tashkil qiladi."
+    ],
+    "themes": ["Vatan sog‘inchi", "Taxt va taqdir", "Jasorat", "Meros", "Adolat va mas’uliyat"],
+    "why": "Bobur siymosi orqali tarixni jonli va ta’sirli tarzda o‘rganish mumkin. Roman tarixiy janr, hujjat va badiiy to‘qima munosabatini tushunish uchun boy material beradi.",
+    "cover": { "from": "#3b3a72", "to": "#0e0e24", "accent": "#e2def6", "emblem": "Y" }
+  },
+  {
+    "id": "ikki-eshik-orasi",
+    "title": "Ikki eshik orasi",
+    "author": "O‘tkir Hoshimov",
+    "authorYears": "1941–2013",
+    "authorRole": "Yozuvchi, publitsist",
+    "authorBio": "O‘tkir Hoshimov inson qalbi, oilaviy qadriyatlar va hayotiy haqiqatlarni ta’sirli tasvirlagan yozuvchi. “Dunyoning ishlari”, “Ikki eshik orasi” va boshqa asarlari keng ommalashgan.",
+    "year": "1986",
+    "genre": "Roman",
+    "annotation": "O‘tkir Hoshimovning urush davri avlodi, ona mehri va inson umri haqidagi romani. Ikki eshik — o‘tmish va bugunning ramziy chegarasi.",
+    "about": [
+      "“Ikki eshik orasi” romanida urush davri avlodining taqdiri, oila va ona mehri markaziy o‘rinda turadi. Asar qahramonlarining xotiralari, yo‘qotishlari va umid orqali inson hayotining qadri ochiladi.",
+      "Hoshimovning uslubi samimiy, ba’zan hazil-mutoyiba bilan, ba’zan chuqur dramatik. U kundalik hayot detallari orqali katta tarixiy voqealarning inson qalbiga qanday ta’sir qilishini ko‘rsatadi."
+    ],
+    "themes": ["Ona mehri", "Urush davri", "Oila", "Xotira", "Inson qadri"],
+    "why": "Roman o‘tmishni xotirlash, qadriyatlarni anglash va inson taqdiriga hamdard bo‘lishga o‘rgatadi. Unda tarix va shaxsiy hayotning kesishuvi mahorat bilan tasvirlangan.",
+    "cover": { "from": "#6a2f50", "to": "#210b19", "accent": "#f0d7e4", "emblem": "I" }
+  },
+  {
+    "id": "ruhlar-isyoni",
+    "title": "Ruhlar isyoni",
+    "author": "Erkin Vohidov",
+    "authorYears": "1936–2016",
+    "authorRole": "Shoir, dramaturg",
+    "authorBio": "Erkin Vohidov zamonaviy o‘zbek she’riyatining yirik ustalaridan biri. “Ruhlar isyoni”, “O‘zbegim”, “Tong nafasi” kabi asarlarida erk, inson qadri va milliy o‘zlikni kuylagan.",
+    "year": "1979",
+    "genre": "Doston",
+    "annotation": "Erkin Vohidovning erk, adolat va inson ruhi haqidagi falsafiy-psixologik dostoni.",
+    "about": [
+      "“Ruhlar isyoni” — she’riy til va falsafiy fikr uyg‘unlashgan doston. Asarda inson ruhining erkinlikka intilishi, adolatsizlikka qarshi ichki isyon va ma’naviy tanlov mavzulari ko‘tariladi.",
+      "Vohidov obrazlar va ramzlar orqali chuqur savollar beradi: inson qanday sharoitda o‘z qadrini saqlaydi? Erk nima uchun zarur? Doston o‘quvchini shunchaki voqea bilan emas, fikr va his bilan suhbatga chorlaydi."
+    ],
+    "themes": ["Erk", "Adolat", "Ruhiy ozodlik", "Inson qadri", "Isyon"],
+    "why": "Doston she’riy til va falsafiy fikr uyg‘unligini ko‘rsatadi. U orqali zamonaviy o‘zbek she’riyatining ruhini, obraz va ramz bilan ishlash usullarini tushunish mumkin.",
+    "cover": { "from": "#3c443c", "to": "#0d120d", "accent": "#e8d9b0", "emblem": "R" }
+  }
+]

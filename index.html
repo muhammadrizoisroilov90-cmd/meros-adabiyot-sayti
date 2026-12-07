@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meros — O‘zbek tili va adabiyotiga oid zamonaviy ta’limiy platforma. Top 10 adib, asarlar kutubxonasi, interaktiv testlar, AJAX materiallari va kod namunasi.">
+  <meta name="theme-color" content="#07110e">
+  <title>Meros — O‘zbek tili va adabiyoti</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces-normal-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/lesson6.css">
+  <!-- Mavzuni birinchi renderdan oldin qo'llash: sahifa miltillashini oldini oladi. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var saved = localStorage.getItem("meros-theme");
+        if (!saved) {
+          saved = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        root.setAttribute("data-theme", saved);
+      } catch (err) { /* localStorage mavjud emas */ }
+    })();
+  </script>
+  <!-- jQuery 3.7.1 → asosiy interfeys → 7-amaliy ishning AJAX qismi. -->
+  <script src="assets/vendor/jquery-3.7.1.min.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/lesson6.js" defer></script>
+</head>
+<body>
+  <!--
+    MEROS — SAHIFA TUZILISHI
+    01. header        — logo, navigatsiya, mavzu almashtirish va mobil menyu
+    02. hero          — birinchi ekran va asosiy chaqiruvlar
+    03. #adiblar      — 10 nafar adib, davr filtri, qidiruv va modal oyna
+    04. #asarlar      — 8 ta kitob muqovasi va PDF yuklab olish
+    05. #test         — 5 savolli interaktiv bilim sinovi
+    06. #materiallar  — jQuery AJAX orqali JSON materiallarini yuklash
+    07. #kod          — VS Code uslubidagi kod oynasi
+    08. #afzalliklar  — platforma imkoniyatlari
+    09. footer        — yakuniy havolalar va mualliflik
+    10. modal/toast   — adib ma'lumotlari oynasi va bildirishnomalar
+  -->
+  <a class="skip-link" href="#asosiy">Asosiy mazmunga o‘tish</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+    <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.2 3.8a5.5 5.5 0 0 0-7.8 0L5 11.2V19h7.8l7.4-7.4a5.5 5.5 0 0 0 0-7.8Z"/><path d="M16 8 3 21"/><path d="M15 9H9"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3c.7 4.8 3.2 7.3 8 8-4.8.7-7.3 3.2-8 8-.7-4.8-3.2-7.3-8-8 4.8-.7 7.3-3.2 8-8Z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M6.1 9A7 7 0 0 1 18.5 7M17.9 15A7 7 0 0 1 5.5 17"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 11h6v7H4zM4 11c0-4 2-6 6-7M14 11h6v7h-6zM14 11c0-4 2-6 6-7"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13H11l-1 9 9.5-11H13l0-9Z"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z"/></symbol>
+  </svg>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <header class="site-header" id="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="Meros — bosh sahifa">
+        <span class="brand-seal">M</span>
+        <span class="brand-type"><strong>Meros</strong><small>adabiyot · til</small></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Asosiy navigatsiya">
+        <a href="#adiblar">Adiblar</a>
+        <a href="#asarlar">Kutubxona</a>
+        <a href="#test">Test</a>
+        <a href="#materiallar">Materiallar</a>
+        <a href="#kod">Kod</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Kunduzgi rejimga o‘tish" aria-pressed="false">
+          <span class="theme-toggle__track" aria-hidden="true">
+            <svg class="icon icon-sun"><use href="#i-sun"></use></svg>
+            <svg class="icon icon-moon"><use href="#i-moon"></use></svg>
+            <span class="theme-toggle__thumb"></span>
+          </span>
+        </button>
+        <a class="nav-cta" href="#test">Bilimni sinash <svg class="icon"><use href="#i-arrow-up-right"></use></svg></a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menyuni ochish">
+          <svg class="icon menu-toggle__open"><use href="#i-menu"></use></svg>
+          <svg class="icon menu-toggle__close"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <nav aria-label="Mobil navigatsiya">
+        <a href="#adiblar"><span>01</span>Adiblar</a>
+        <a href="#asarlar"><span>02</span>Kutubxona</a>
+        <a href="#test"><span>03</span>Bilim testi</a>
+        <a href="#materiallar"><span>04</span>Materiallar</a>
+        <a href="#kod"><span>05</span>Kod</a>
+      </nav>
+      <a class="btn btn-gold mobile-menu__cta" href="#test">Bilimni sinash <svg class="icon"><use href="#i-arrow"></use></svg></a>
+      <p class="mobile-menu__note">O‘zbek tili va adabiyoti · Meros platformasi</p>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-aurora" aria-hidden="true">
+        <span class="orb orb--1"></span>
+        <span class="orb orb--2"></span>
+        <span class="orb orb--3"></span>
+        <span class="hero-grid-lines"></span>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="kicker reveal"><span class="kicker-dot"></span> O‘zbek tili va adabiyoti · interaktiv platforma</div>
+          <h1 class="reveal" id="hero-title">So‘zda yashagan <em>millat</em>.</h1>
+          <p class="hero-lead reveal">Buyuk adiblarimiz merosini o‘qing, asarlarini kashf eting va bilimingizni interaktiv testlar bilan sinang — barchasi bir joyda, zamonaviy va qulay shaklda.</p>
+
+          <div class="hero-actions reveal">
+            <a class="btn btn-gold" href="#adiblar">Adiblarni kashf etish <svg class="icon"><use href="#i-arrow"></use></svg></a>
+            <a class="btn btn-glass" href="#asarlar"><svg class="icon"><use href="#i-book"></use></svg> Kutubxonaga kirish</a>
+          </div>
+
+          <div class="hero-proof reveal">
+            <div class="proof-avatars" aria-hidden="true">
+              <img src="assets/images/adiblar/navoiy.jpg" alt="" width="64" height="64" loading="eager">
+              <img src="assets/images/adiblar/qodiriy.jpg" alt="" width="64" height="64" loading="eager">
+              <img src="assets/images/adiblar/cholpon.jpg" alt="" width="64" height="64" loading="eager">
+              <span>+7</span>
+            </div>
+            <div class="proof-copy">
+              <strong>10 buyuk adib</strong>
+              <span>bir platformada</span>
+            </div>
+            <span class="proof-divider" aria-hidden="true"></span>
+            <div class="proof-copy">
+              <strong>6 ta material</strong>
+              <span>AJAX orqali yuklanadi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage" id="hero-stage">
+          <div class="hero-stage-glow" aria-hidden="true"></div>
+          <div class="dynamic-island" aria-hidden="true">
+            <span class="island-dot"></span>
+            <span>jonli kutubxona</span>
+            <span class="island-time">2026</span>
+          </div>
+
+          <article class="hero-portrait glass">
+            <div class="portrait-frame">
+              <img src="assets/images/adiblar/navoiy.jpg" alt="Alisher Navoiy portreti" width="800" height="1000" loading="eager">
+              <span class="portrait-index">01 / 10</span>
+              <span class="portrait-seal" aria-hidden="true">M</span>
+            </div>
+            <div class="portrait-copy">
+              <span class="portrait-era">Mumtoz adabiyot · 1441–1501</span>
+              <h2>Alisher Navoiy</h2>
+              <p>Shoir, mutafakkir, turkiy so‘zning sultoni.</p>
+              <div class="portrait-tags"><span>Xamsa</span><span>Lison ut-tayr</span></div>
+            </div>
+            <blockquote class="portrait-quote">“Odami ersang, demagil odami, onikim, yo‘q xalq g‘amidin g‘ami.”</blockquote>
+          </article>
+
+          <div class="float-card float-card--stat" aria-hidden="true">
+            <span class="float-icon"><svg class="icon"><use href="#i-sparkle"></use></svg></span>
+            <strong>10</strong>
+            <span>asrlar osha<br>yashagan ovoz</span>
+          </div>
+
+          <div class="float-card float-card--book" aria-hidden="true">
+            <div class="mini-cover">X</div>
+            <div><strong>Xamsa</strong><span>besh doston</span></div>
+          </div>
+
+          <div class="float-card float-card--rating" aria-hidden="true">
+            <span class="stars">★★★★★</span>
+            <small>mutolaa uchun</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Alisher Navoiy</span><i>✦</i>
+          <span>Abdulla Qodiriy</span><i>✦</i>
+          <span>Cho‘lpon</span><i>✦</i>
+          <span>Abdurauf Fitrat</span><i>✦</i>
+          <span>G‘afur G‘ulom</span><i>✦</i>
+          <span>Oybek</span><i>✦</i>
+          <span>Abdulla Oripov</span><i>✦</i>
+          <span>Erkin Vohidov</span><i>✦</i>
+          <span>O‘tkir Hoshimov</span><i>✦</i>
+          <span>Pirimqul Qodirov</span><i>✦</i>
+          <span>Alisher Navoiy</span><i>✦</i>
+          <span>Abdulla Qodiriy</span><i>✦</i>
+          <span>Cho‘lpon</span><i>✦</i>
+          <span>Abdurauf Fitrat</span><i>✦</i>
+          <span>G‘afur G‘ulom</span><i>✦</i>
+          <span>Oybek</span><i>✦</i>
+          <span>Abdulla Oripov</span><i>✦</i>
+          <span>Erkin Vohidov</span><i>✦</i>
+          <span>O‘tkir Hoshimov</span><i>✦</i>
+          <span>Pirimqul Qodirov</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <section class="section writers" id="adiblar" aria-labelledby="writers-title">
+      <div class="container">
+        <header class="section-head section-head--split">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-line"></span>Top 10 · adabiy meros</span>
+            <h2 id="writers-title">Asrlar osha yashagan <em>ovozlar</em></h2>
+          </div>
+          <p class="section-lead">Mumtoz davrdan mustaqillik davrigacha — o‘zbek adabiyotining yo‘nalishini belgilagan o‘n buyuk ijodkor. Kartochkani bosib, hayoti, asarlari va merosi bilan batafsil tanishing.</p>
+        </header>
+
+        <div class="writers-toolbar glass">
+          <div class="filter-chips" role="group" aria-label="Davr bo‘yicha filtr">
+            <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Barchasi <span>10</span></button>
+            <button class="chip" type="button" data-filter="mumtoz" aria-pressed="false">Mumtoz <span>1</span></button>
+            <button class="chip" type="button" data-filter="jadid" aria-pressed="false">Jadid <span>3</span></button>
+            <button class="chip" type="button" data-filter="sovet" aria-pressed="false">Sovet <span>2</span></button>
+            <button class="chip" type="button" data-filter="mustaqillik" aria-pressed="false">Mustaqillik <span>4</span></button>
+          </div>
+          <label class="search-field" for="writer-search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input id="writer-search" type="search" placeholder="Adib yoki asar izlang..." autocomplete="off">
+            <kbd>⌘ K</kbd>
+          </label>
+        </div>
+
+        <div class="writers-grid" id="writers-grid">
+          <article class="writer-card" data-writer="navoiy" data-period="mumtoz" data-search="alisher navoiy xamsa lison ut-tayr mahbub ul-qulub shoir mutafakkir mumtoz">
+            <a class="writer-link" href="#writer-modal" data-writer="navoiy" data-name="Alisher Navoiy" data-years="1441–1501" data-role="Shoir · mutafakkir" data-period-label="Mumtoz adabiyot" data-excerpt="Turkiy adabiyotning buyuk namoyandasi. “Xamsa” va “Lison ut-tayr” asarlari bilan o‘zbek adabiy tilini yuksak cho‘qqiga olib chiqqan." data-image="assets/images/adiblar/navoiy.jpg" aria-label="Alisher Navoiy haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/navoiy.jpg" alt="Alisher Navoiy portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">01</span>
+                <span class="writer-period">Mumtoz</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Alisher Navoiy</h3><span>1441–1501</span></div>
+                <p class="writer-role">Shoir · mutafakkir</p>
+                <p class="writer-excerpt">Turkiy adabiyotning buyuk namoyandasi, “Xamsa” muallifi.</p>
+                <div class="writer-tags"><span>Xamsa</span><span>Lison ut-tayr</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="qodiriy" data-period="jadid" data-search="abdulla qodiriy o‘tkan kunlar mehrobdan chayon roman yozuvchi jadid">
+            <a class="writer-link" href="#writer-modal" data-writer="qodiriy" data-name="Abdulla Qodiriy" data-years="1894–1938" data-role="Yozuvchi · dramaturg" data-period-label="Jadid adabiyoti" data-excerpt="O‘zbek romanchiligining asoschisi. “O‘tkan kunlar” va “Mehrobdan chayon” romanlari bilan milliy nasrga yangi yo‘nalish bergan." data-image="assets/images/adiblar/qodiriy.jpg" aria-label="Abdulla Qodiriy haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/qodiriy.jpg" alt="Abdulla Qodiriy portreti" width="600" height="750" loading="lazy" decoding="async">
+                <span class="writer-index">02</span>
+                <span class="writer-period">Jadid</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Abdulla Qodiriy</h3><span>1894–1938</span></div>
+                <p class="writer-role">Yozuvchi · dramaturg</p>
+                <p class="writer-excerpt">O‘zbek romanchiligining asoschisi, “O‘tkan kunlar” muallifi.</p>
+                <div class="writer-tags"><span>O‘tkan kunlar</span><span>Mehrobdan chayon</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="cholpon" data-period="jadid" data-search="cho‘lpon cholpon kecha va kunduz buloqlar shoir jadid">
+            <a class="writer-link" href="#writer-modal" data-writer="cholpon" data-name="Cho‘lpon" data-years="1897–1938" data-role="Shoir · yozuvchi" data-period-label="Jadid adabiyoti" data-excerpt="Milliy uyg‘onish davrining yorqin shoiri. “Kecha va kunduz” romani va erkinlik ruhidagi she’rlari bilan tanilgan." data-image="assets/images/adiblar/cholpon.jpg" aria-label="Cho‘lpon haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/cholpon.jpg" alt="Cho‘lpon portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">03</span>
+                <span class="writer-period">Jadid</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Cho‘lpon</h3><span>1897–1938</span></div>
+                <p class="writer-role">Shoir · yozuvchi</p>
+                <p class="writer-excerpt">Erkinlik va milliy uyg‘onish g‘oyalarining yorqin kuychisi.</p>
+                <div class="writer-tags"><span>Kecha va kunduz</span><span>Buloqlar</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="fitrat" data-period="jadid" data-search="abdurauf fitrat abulfayzxon oila chin sevish olim dramaturg jadid">
+            <a class="writer-link" href="#writer-modal" data-writer="fitrat" data-name="Abdurauf Fitrat" data-years="1886–1938" data-role="Olim · dramaturg" data-period-label="Jadid adabiyoti" data-excerpt="Jadidchilik harakatining yirik namoyandasi. Adabiyot, tilshunoslik va tarix sohalarida chuqur iz qoldirgan ma’rifatparvar." data-image="assets/images/adiblar/fitrat.jpg" aria-label="Abdurauf Fitrat haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/fitrat.jpg" alt="Abdurauf Fitrat portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">04</span>
+                <span class="writer-period">Jadid</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Abdurauf Fitrat</h3><span>1886–1938</span></div>
+                <p class="writer-role">Olim · dramaturg</p>
+                <p class="writer-excerpt">Ma’rifatparvar adib, jadidchilik harakatining yirik namoyandasi.</p>
+                <div class="writer-tags"><span>Abulfayzxon</span><span>Oila</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="gafur" data-period="sovet" data-search="g‘afur g‘ulom gafur gulom shum bola yodgor netay shoir yozuvchi sovet">
+            <a class="writer-link" href="#writer-modal" data-writer="gafur" data-name="G‘afur G‘ulom" data-years="1903–1966" data-role="Shoir · yozuvchi" data-period-label="Sovet davri adabiyoti" data-excerpt="Xalqona, samimiy va hayotbaxsh ijodi bilan sevilgan adib. “Shum bola” qissasi o‘quvchilar qalbidan chuqur joy olgan." data-image="assets/images/adiblar/gafur.jpg" aria-label="G‘afur G‘ulom haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/gafur.jpg" alt="G‘afur G‘ulom portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">05</span>
+                <span class="writer-period">Sovet</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>G‘afur G‘ulom</h3><span>1903–1966</span></div>
+                <p class="writer-role">Shoir · yozuvchi</p>
+                <p class="writer-excerpt">Xalq hayoti va insoniylikni samimiy tasvirlagan sevimli adib.</p>
+                <div class="writer-tags"><span>Shum bola</span><span>Yodgor</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="oybek" data-period="sovet" data-search="oybek qutlug‘ qon navoiy quyosh qoraymas yozuvchi shoir sovet">
+            <a class="writer-link" href="#writer-modal" data-writer="oybek" data-name="Oybek" data-years="1905–1968" data-role="Yozuvchi · shoir" data-period-label="Sovet davri adabiyoti" data-excerpt="Falsafiy teranlik va badiiy yuksaklikni uyg‘unlashtirgan adib. “Navoiy” romani va “Qutlug‘ qon” asari bilan mashhur." data-image="assets/images/adiblar/oybek.jpg" aria-label="Oybek haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/oybek.jpg" alt="Oybek portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">06</span>
+                <span class="writer-period">Sovet</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Oybek</h3><span>1905–1968</span></div>
+                <p class="writer-role">Yozuvchi · shoir</p>
+                <p class="writer-excerpt">“Navoiy” va “Qutlug‘ qon” romanlari muallifi, teran mutafakkir.</p>
+                <div class="writer-tags"><span>Qutlug‘ qon</span><span>Navoiy</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="oripov" data-period="mustaqillik" data-search="abdulla oripov yillar armoni jannatga yo‘l ruhim shoir madhiya mustaqillik">
+            <a class="writer-link" href="#writer-modal" data-writer="oripov" data-name="Abdulla Oripov" data-years="1941–2016" data-role="Shoir · jamoat arbobi" data-period-label="Mustaqillik davri" data-excerpt="O‘zbekiston xalq shoiri, mustaqillik davri she’riyatining yorqin yulduzi. Milliy madhiya matni muallifi." data-image="assets/images/adiblar/oripov.jpg" aria-label="Abdulla Oripov haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/oripov.jpg" alt="Abdulla Oripov portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">07</span>
+                <span class="writer-period">Mustaqillik</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Abdulla Oripov</h3><span>1941–2016</span></div>
+                <p class="writer-role">Shoir · jamoat arbobi</p>
+                <p class="writer-excerpt">Vatan va inson qadrini kuylagan xalq shoiri, madhiya muallifi.</p>
+                <div class="writer-tags"><span>Yillar armoni</span><span>Jannatga yo‘l</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="vohidov" data-period="mustaqillik" data-search="erkin vohidov ruhlar isyoni o‘zbegim tong nafasi shoir dramaturg mustaqillik">
+            <a class="writer-link" href="#writer-modal" data-writer="vohidov" data-name="Erkin Vohidov" data-years="1936–2016" data-role="Shoir · dramaturg" data-period-label="Mustaqillik davri" data-excerpt="Zamonaviy o‘zbek she’riyatining yirik ustasi. “Ruhlar isyoni” va “O‘zbegim” asarlari bilan o‘quvchilar qalbidan joy olgan." data-image="assets/images/adiblar/vohidov.jpg" aria-label="Erkin Vohidov haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/vohidov.jpg" alt="Erkin Vohidov portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">08</span>
+                <span class="writer-period">Mustaqillik</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Erkin Vohidov</h3><span>1936–2016</span></div>
+                <p class="writer-role">Shoir · dramaturg</p>
+                <p class="writer-excerpt">“Ruhlar isyoni” va “O‘zbegim” bilan milliy she’riyatni yuksaltirgan usta.</p>
+                <div class="writer-tags"><span>Ruhlar isyoni</span><span>O‘zbegim</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="hoshimov" data-period="mustaqillik" data-search="o‘tkir hoshimov otkir hoshimov ikki eshik orasi dunyoning ishlari tushda kechgan umrlar yozuvchi mustaqillik">
+            <a class="writer-link" href="#writer-modal" data-writer="hoshimov" data-name="O‘tkir Hoshimov" data-years="1941–2013" data-role="Yozuvchi · publitsist" data-period-label="Mustaqillik davri" data-excerpt="Inson qalbi, oilaviy qadriyatlar va hayotiy haqiqatlarni ta’sirli tasvirlagan yozuvchi. “Dunyoning ishlari” asari keng ommalashgan." data-image="assets/images/adiblar/hoshimov.jpg" aria-label="O‘tkir Hoshimov haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/hoshimov.jpg" alt="O‘tkir Hoshimov portreti" width="800" height="1000" loading="lazy" decoding="async">
+                <span class="writer-index">09</span>
+                <span class="writer-period">Mustaqillik</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>O‘tkir Hoshimov</h3><span>1941–2013</span></div>
+                <p class="writer-role">Yozuvchi · publitsist</p>
+                <p class="writer-excerpt">Ona, oila va inson qalbi haqida unutilmas asarlar yaratgan adib.</p>
+                <div class="writer-tags"><span>Ikki eshik orasi</span><span>Dunyoning ishlari</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="writer-card" data-writer="qodirov" data-period="mustaqillik" data-search="pirimqul qodirov yulduzli tunlar avlodlar dovoni humoyun va akbar olmos kamar yozuvchi roman mustaqillik">
+            <a class="writer-link" href="#writer-modal" data-writer="qodirov" data-name="Pirimqul Qodirov" data-years="1928–2010" data-role="Yozuvchi · romanchi" data-period-label="Mustaqillik davri" data-excerpt="Tarixiy roman janrida salmoqli asarlar yaratgan mohir yozuvchi. “Yulduzli tunlar” romani bilan Bobur siymosini gavdalantirgan." data-image="assets/images/adiblar/qodirov.jpg" aria-label="Pirimqul Qodirov haqida batafsil ma’lumot">
+              <div class="writer-media">
+                <img src="assets/images/adiblar/qodirov.jpg" alt="Pirimqul Qodirov portreti" width="600" height="750" loading="lazy" decoding="async">
+                <span class="writer-index">10</span>
+                <span class="writer-period">Mustaqillik</span>
+                <span class="writer-arrow"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </div>
+              <div class="writer-body">
+                <div class="writer-heading"><h3>Pirimqul Qodirov</h3><span>1928–2010</span></div>
+                <p class="writer-role">Yozuvchi · romanchi</p>
+                <p class="writer-excerpt">Tarixiy roman ustasi, “Yulduzli tunlar” muallifi.</p>
+                <div class="writer-tags"><span>Yulduzli tunlar</span><span>Avlodlar dovoni</span></div>
+              </div>
+            </a>
+          </article>
+
+          <article class="quote-tile" data-quote-tile>
+            <span class="quote-tile__mark" aria-hidden="true">“</span>
+            <p>Kitob — aql qozoni,<br>bilim — boylikning kaliti.</p>
+            <span class="quote-tile__author">O‘zbek xalq maqoli</span>
+            <a href="#test" class="text-link">Bilimingizni sinang <svg class="icon"><use href="#i-arrow"></use></svg></a>
+            <span class="quote-tile__ornament" aria-hidden="true">✦</span>
+          </article>
+        </div>
+
+        <p class="empty-state" id="writers-empty" hidden>Bu filtr bo‘yicha adib topilmadi. Boshqa davrni tanlab ko‘ring yoki qidiruvni tozalang.</p>
+      </div>
+    </section>
+
+    <section class="section library" id="asarlar" aria-labelledby="library-title">
+      <div class="container">
+        <header class="section-head section-head--split">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-line"></span>Kutubxona · tanlangan asarlar</span>
+            <h2 id="library-title">Har bir muqovada — <em>bir dunyo</em></h2>
+          </div>
+          <p class="section-lead">O‘zbek adabiyotining eng muhim sakkiz asari. Muqovalar — Meros talqini; har bir asar uchun 2 betlik PDF ma’lumotnoma tayyor. Muqova ustiga bosing yoki PDF tugmasini tanlang.</p>
+        </header>
+
+        <div class="library-meta">
+          <span><strong>08</strong> asar</span>
+          <span><strong>07</strong> muallif</span>
+          <span><strong>04</strong> janr</span>
+          <span class="library-meta__note"><svg class="icon"><use href="#i-book"></use></svg> Mutolaa uchun saralangan</span>
+        </div>
+
+        <div class="books-grid">
+          <article class="book-card">
+            <a class="book-object book-object--xamsa" href="assets/pdf/xamsa.pdf" download="Xamsa — Meros.pdf" data-book-download="Xamsa" aria-label="“Xamsa” asari haqidagi PDF ma’lumotnomani yuklab olish">
+              <div class="book-face">
+                <span class="book-series">MEROS · 01</span>
+                <span class="book-emblem">X</span>
+                <h3>Xamsa</h3>
+                <p>Alisher Navoiy</p>
+                <span class="book-year">1483–1485</span>
+              </div>
+              <span class="book-spine"></span><span class="book-pages"></span>
+              <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF yuklab olish</span>
+            </a>
+            <div class="book-info"><div><h3>Xamsa</h3><p>Alisher Navoiy</p></div><span class="book-genre">Doston</span></div>
+            <p class="book-note">Besh doston: “Hayrat ul-abror”dan “Saddi Iskandariy”gacha bo‘lgan ulkan badiiy olam.</p>
+            <a class="book-download" href="assets/pdf/xamsa.pdf" download="Xamsa — Meros.pdf" data-book-download="Xamsa" aria-label="“Xamsa” PDF ma’lumotnomasini yuklab olish">
+              <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+              <span>PDF yuklab olish</span>
+              <span class="book-download__meta">2 bet</span>
+            </a>
+          </article>
+
+          <article class="book-card">
+            <a class="book-object book-object--otkan" href="assets/pdf/otkan-kunlar.pdf" download="O‘tkan kunlar — Meros.pdf" data-book-download="O‘tkan kunlar" aria-label="“O‘tkan kunlar” asari haqidagi PDF ma’lumotnomani yuklab olish">
+              <div class="book-face">
+                <span class="book-series">MEROS · 02</span>
+                <span class="book-emblem">O‘</span>
+                <h3>O‘tkan kunlar</h3>
+                <p>Abdulla Qodiriy</p>
+                <span class="book-year">1925</span>
+              </div>
+              <span class="book-spine"></span><span class="book-pages"></span>
+              <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF yuklab olish</span>
+            </a>
+            <div class="book-info"><div><h3>O‘tkan kunlar</h3><p>Abdulla Qodiriy</p></div><span class="book-genre">Roman</span></div>
+            <p class="book-note">O‘zbek romanchiligining tamal toshi — sevgi, taqdir va XIX asr Toshkent hayoti.</p>
+            <a class="book-download" href="assets/pdf/otkan-kunlar.pdf" download="O‘tkan kunlar — Meros.pdf" data-book-download="O‘tkan kunlar" aria-label="“O‘tkan kunlar” PDF ma’lumotnomasini yuklab olish">
+              <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+              <span>PDF yuklab olish</span>
+              <span class="book-download__meta">2 bet</span>
+            </a>
+          </article>
+
+          <article class="book-card">
+            <a class="book-object book-object--kecha" href="assets/pdf/kecha-va-kunduz.pdf" download="Kecha va kunduz — Meros.pdf" data-book-download="Kecha va kunduz" aria-label="“Kecha va kunduz” asari haqidagi PDF ma’lumotnomani yuklab olish">
+              <div class="book-face">
+                <span class="book-series">MEROS · 03</span>
+                <span class="book-emblem">K</span>
+                <h3>Kecha va kunduz</h3>
+                <p>Cho‘lpon</p>
+                <span class="book-year">1936</span>
+              </div>
+              <span class="book-spine"></span><span class="book-pages"></span>
+              <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF yuklab olish</span>
+            </a>
+            <div class="book-info"><div><h3>Kecha va kunduz</h3><p>Cho‘lpon</p></div><span class="book-genre">Roman</span></div>
+            <p class="book-note">Jamiyat va inson taqdiri, eskilik va yangilik to‘qnashuvi haqidagi psixologik roman.</p>
+            <a class="book-download" href="assets/pdf/kecha-va-kunduz.pdf" download="Kecha va kunduz — Meros.pdf" data-book-download="Kecha va kunduz" aria-label="“Kecha va kunduz” PDF ma’lumotnomasini yuklab olish">
+              <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+              <span>PDF yuklab olish</span>
+              <span class="book-download__meta">2 bet</span>
+            </a>
+          </article>
+
+          <article class="book-card">
+            <a class="book-object book-object--shum" href="assets/pdf/shum-bola.pdf" download="Shum bola — Meros.pdf" data-book-download="Shum bola" aria-label="“Shum bola” asari haqidagi PDF ma’lumotnomani yuklab olish">
+              <div class="book-face">
+                <span class="book-series">MEROS · 04</span>
+                <span class="book-emblem">Sh</span>
+                <h3>Shum bola</h3>
+                <p>G‘afur G‘ulom</p>
+                <span class="book-year">1936</span>
+              </div>
+              <span class="book-spine"></span><span class="book-pages"></span>
+              <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF yuklab olish</span>
+            </a>
+            <div class="book-info"><div><h3>Shum bola</h3><p>G‘afur G‘ulom</p></div><span class="book-genre">Qissa</span></div>
+            <p class="book-note">Bolalik, sarguzasht va hayot saboqlari — Qoravoy obrazi orqali samimiy hikoya.</p>
+            <a class="book-download" href="assets/pdf/shum-bola.pdf" download="Shum bola — Meros.pdf" data-book-download="Shum bola" aria-label="“Shum bola” PDF ma’lumotnomasini yuklab olish">
+              <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+              <span>PDF yuklab olish</span>
+              <span class="book-download__meta">2 bet</span>
+            </a>
+          </article>
+
+          <article class="book-card">
+            <a class="book-object book-object--navoiy" href="assets/pdf/navoiy.pdf" download="Navoiy — Meros.pdf" data-book-download="Navoiy" aria-label="“Navoiy” asari haqidagi PDF ma’lumotnomani yuklab olish">
+              <div class="book-face">
+                <span class="book-series">MEROS · 05</span>
+                <span class="book-emblem">N</span>
+                <h3>Navoiy</h3>
+                <p>Oybek</p>
+                <span class="book-year">1944</span>
+              </div>
+              <span class="book-spine"></span><span class="book-pages"></span>
+              <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF yuklab olish</span>
+            </a>
+            <div class="book-info"><div><h3>Navoiy</h3><p>Oybek</p></div><span class="book-genre">Tarixiy roman</span></div>
+            <p class="book-note">Buyuk shoir hayoti va ijodiy yo‘lining badiiy talqini — tarix va san’at uyg‘unligi.</p>
+            <a class="book-download" href="assets/pdf/navoiy.pdf" download="Navoiy — Meros.pdf" data-book-download="Navoiy" aria-label="“Navoiy” PDF ma’lumotnomasini yuklab olish">
+              <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+              <span>PDF yuklab olish</span>
+              <span class="book-download__meta">2 bet</span>
+            </a>
+          </article>
+
+          <article class="book-card">
+            <a class="book-object book-object--yulduzli" href="assets/pdf/yulduzli-tunlar.pdf" download="Yulduzli tunlar — Meros.pdf" data-book-download="Yulduzli tunlar" aria-label="“Yulduzli tunlar” asari haqidagi PDF ma’lumotnomani yuklab olish">
+              <div class="book-face">
+                <span class="book-series">MEROS · 06</span>
+                <span class="book-emblem">Y</span>
+                <h3>Yulduzli tunlar</h3>
+                <p>Pirimqul Qodirov</p>
+                <span class="book-year">1978</span>
+              </div>
+              <span class="book-spine"></span><span class="book-pages"></span>
+              <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF yuklab olish</span>
+            </a>
+            <div class="book-info"><div><h3>Yulduzli tunlar</h3><p>Pirimqul Qodirov</p></div><span class="book-genre">Tarixiy roman</span></div>
+            <p class="book-note">Zahiriddin Muhammad Bobur siymosi, vatan sog‘inchi va boburiylar sulolasi tarixi.</p>
+            <a class="book-download" href="assets/pdf/yulduzli-tunlar.pdf" download="Yulduzli tunlar — Meros.pdf" data-book-download="Yulduzli tunlar" aria-label="“Yulduzli tunlar” PDF ma’lumotnomasini yuklab olish">
+              <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+              <span>PDF yuklab olish</span>
+              <span class="book-download__meta">2 bet</span>
+            </a>
+          </article>
+
+          <article class="book-card">
+            <a class="book-object book-object--ikki" href="assets/pdf/ikki-eshik-orasi.pdf" download="Ikki eshik orasi — Meros.pdf" data-book-download="Ikki eshik orasi" aria-label="“Ikki eshik orasi” asari haqidagi PDF ma’lumotnomani yuklab olish">
+              <div class="book-face">
+                <span class="book-series">MEROS · 07</span>
+                <span class="book-emblem">I</span>
+                <h3>Ikki eshik orasi</h3>
+                <p>O‘tkir Hoshimov</p>
+                <span class="book-year">1986</span>
+              </div>
+              <span class="book-spine"></span><span class="book-pages"></span>
+              <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF yuklab olish</span>
+            </a>
+            <div class="book-info"><div><h3>Ikki eshik orasi</h3><p>O‘tkir Hoshimov</p></div><span class="book-genre">Roman</span></div>
+            <p class="book-note">Urush davri avlodi taqdiri, ona mehri va inson umrining qadri haqida roman.</p>
+            <a class="book-download" href="assets/pdf/ikki-eshik-orasi.pdf" download="Ikki eshik orasi — Meros.pdf" data-book-download="Ikki eshik orasi" aria-label="“Ikki eshik orasi” PDF ma’lumotnomasini yuklab olish">
+              <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+              <span>PDF yuklab olish</span>
+              <span class="book-download__meta">2 bet</span>
+            </a>
+          </article>
+
+          <article class="book-card">
+            <a class="book-object book-object--ruhlar" href="assets/pdf/ruhlar-isyoni.pdf" download="Ruhlar isyoni — Meros.pdf" data-book-download="Ruhlar isyoni" aria-label="“Ruhlar isyoni” asari haqidagi PDF ma’lumotnomani yuklab olish">
+              <div class="book-face">
+                <span class="book-series">MEROS · 08</span>
+                <span class="book-emblem">R</span>
+                <h3>Ruhlar isyoni</h3>
+                <p>Erkin Vohidov</p>
+                <span class="book-year">1979</span>
+              </div>
+              <span class="book-spine"></span><span class="book-pages"></span>
+              <span class="book-pdf-badge" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF</span>
+              <span class="book-download-hint" aria-hidden="true"><svg class="icon"><use href="#i-download"></use></svg>PDF yuklab olish</span>
+            </a>
+            <div class="book-info"><div><h3>Ruhlar isyoni</h3><p>Erkin Vohidov</p></div><span class="book-genre">Doston</span></div>
+            <p class="book-note">Falsafiy-psixologik doston: inson ruhi, erk va adolat haqidagi kuchli savollar.</p>
+            <a class="book-download" href="assets/pdf/ruhlar-isyoni.pdf" download="Ruhlar isyoni — Meros.pdf" data-book-download="Ruhlar isyoni" aria-label="“Ruhlar isyoni” PDF ma’lumotnomasini yuklab olish">
+              <span class="book-download__icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+              <span>PDF yuklab olish</span>
+              <span class="book-download__meta">2 bet</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quiz-section" id="test" aria-labelledby="quiz-title">
+      <div class="container quiz-layout">
+        <div class="quiz-intro">
+          <span class="eyebrow"><span class="eyebrow-line"></span>Interaktiv test · 5 savol</span>
+          <h2 id="quiz-title">Bilimingizni <em>sinab ko‘ring</em></h2>
+          <p>Adiblar, asarlar va adabiy davrlar haqidagi bilimingizni besh savol orqali sinang. Har bir javobdan so‘ng qisqa izoh chiqadi — xato qilsangiz ham o‘rganishda davom etasiz.</p>
+          <ul class="quiz-perks">
+            <li><span><svg class="icon"><use href="#i-clock"></use></svg></span><div><strong>2 daqiqa</strong><small>qisqa va maroqli</small></div></li>
+            <li><span><svg class="icon"><use href="#i-sparkle"></use></svg></span><div><strong>Darhol natija</strong><small>har bir javobga izoh</small></div></li>
+            <li><span><svg class="icon"><use href="#i-refresh"></use></svg></span><div><strong>Qayta urinish</strong><small>cheksiz imkoniyat</small></div></li>
+          </ul>
+          <blockquote class="quiz-quote">“Bilim — yagona boylikki, uni o‘g‘irlab bo‘lmaydi.”<span>O‘zbek hikmati</span></blockquote>
+        </div>
+
+        <div class="quiz-card glass" id="quiz">
+          <div class="quiz-top">
+            <span class="quiz-step" id="quiz-step">Savol 01 / 05</span>
+            <div class="quiz-progress" role="progressbar" aria-label="Test jarayoni" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="quiz-progress-bar"></span></div>
+            <span class="quiz-score" id="quiz-score">0 ball</span>
+          </div>
+
+          <div class="quiz-body" id="quiz-body">
+            <h3 id="quiz-question">Savol yuklanmoqda...</h3>
+            <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+            <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+            <button class="btn btn-gold quiz-next" id="quiz-next" type="button" disabled>Keyingi savol <svg class="icon"><use href="#i-arrow"></use></svg></button>
+          </div>
+
+          <div class="quiz-result" id="quiz-result" hidden>
+            <div class="quiz-ring" id="quiz-ring" style="--score: 0">
+              <div class="quiz-ring__inner"><strong id="quiz-final-score">0</strong><span>/ 5</span></div>
+            </div>
+            <span class="eyebrow">Yakuniy natija</span>
+            <h3 id="quiz-result-title">Ajoyib!</h3>
+            <p id="quiz-result-text">Siz adabiyot olamini yaxshi bilasiz.</p>
+            <button class="btn btn-gold" id="quiz-restart" type="button"><svg class="icon"><use href="#i-refresh"></use></svg> Qayta boshlash</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section materials" id="materiallar" aria-labelledby="ajax-sarlavha">
+      <div class="container">
+        <header class="section-head section-head--split">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-line"></span>AJAX · jonli ma’lumot</span>
+            <h2 id="ajax-sarlavha">Qo‘shimcha <em>o‘quv materiallari</em></h2>
+          </div>
+          <p class="section-lead">Tugmani bosing — sahifa yangilanmaydi. Brauzer <code>data/materiallar.json</code> fayliga GET so‘rov yuboradi, javob kelgach kartochkalar shu yerda paydo bo‘ladi. Bu bo‘lim 7-amaliy ish talablariga to‘liq mos yozilgan.</p>
+        </header>
+
+        <div class="materials-layout">
+          <div class="ajax-panel glass" id="ajax-materiallar" aria-busy="false">
+            <div class="ajax-toolbar">
+              <div class="ajax-endpoint" aria-label="So‘rov manzili">
+                <span class="method">GET</span>
+                <code>data/materiallar.json</code>
+                <span class="endpoint-dot" aria-hidden="true"></span>
+              </div>
+              <div class="ajax-controls">
+                <button class="btn btn-ghost" id="yordam-tugmasi" type="button" aria-expanded="false" aria-controls="jquery-yordam">Qanday ishlaydi?</button>
+                <button class="btn btn-gold" id="material-yuklash" type="button"><svg class="icon"><use href="#i-bolt"></use></svg> Materiallarni yuklash</button>
+              </div>
+            </div>
+
+            <div class="jquery-help" id="jquery-yordam">
+              <p><strong>So‘rov yo‘li:</strong> tugma bosilganda brauzer <code>data/materiallar.json</code> manziliga <code>GET</code> so‘rov yuboradi. <code>dataType: 'json'</code> javobni JSON sifatida o‘qiydi, <code>timeout: 5000</code> esa 5 soniyalik kutish chegarasini belgilaydi.</p>
+              <p><strong>Holatlar:</strong> muvaffaqiyatli javob <code>.done()</code>da, xato <code>.fail()</code>da, tugmani qayta yoqish esa <code>.always()</code>da bajariladi. Kartochkalar soni har safar yangilanadi — takroriy yuklashda ko‘payib ketmaydi.</p>
+            </div>
+
+            <div class="ajax-statusbar">
+              <p class="ajax-status" id="ajax-holat" role="status" aria-live="polite"><span class="status-dot"></span> Materiallar hali yuklanmagan.</p>
+              <span class="ajax-count" id="ajax-count">0 / 6</span>
+            </div>
+
+            <div class="ajax-list" id="ajax-royxat"></div>
+
+            <div class="ajax-empty" id="ajax-empty" hidden>
+              <span class="ajax-empty__icon"><svg class="icon"><use href="#i-book"></use></svg></span>
+              <strong>Hozircha material yo‘q</strong>
+              <p>JSON fayl bo‘sh massiv qaytardi. Bu ham to‘g‘ri ishlangan holat: foydalanuvchiga tushunarli xabar ko‘rsatildi.</p>
+            </div>
+          </div>
+
+          <aside class="ajax-aside glass">
+            <span class="eyebrow">Ostida nima ishlaydi?</span>
+            <h3>JSON → AJAX → sahifa</h3>
+            <ol class="ajax-steps">
+              <li><span>01</span><div><strong>So‘rov</strong><p><code>$.ajax({ url, method, dataType })</code> GET so‘rovini yuboradi.</p></div></li>
+              <li><span>02</span><div><strong>Tekshiruv</strong><p>Javob massivmi va har bir elementda uchta matn xossasi bormi?</p></div></li>
+              <li><span>03</span><div><strong>Chizish</strong><p><code>.text()</code> bilan xavfsiz matn, <code>.append()</code> bilan yangi kartochka yaratiladi.</p></div></li>
+              <li><span>04</span><div><strong>Tugatish</strong><p><code>.always()</code> tugmani qayta yoqadi, <code>aria-busy</code> yangilanadi.</p></div></li>
+            </ol>
+            <div class="ajax-code-note">
+              <span class="code-note__dot"></span>
+              <code>lesson6.js · 06-blok</code>
+            </div>
+            <p class="ajax-note"><svg class="icon"><use href="#i-alert"></use></svg> AJAX ishlashi uchun saytni <strong>Live Server</strong> orqali oching. <code>file://</code> manzilida brauzer so‘rovni bloklaydi.</p>
+            <div class="ajax-test-list">
+              <span>Sinov uchun:</span>
+              <button type="button" class="test-pill" data-test-hint="404">404</button>
+              <button type="button" class="test-pill" data-test-hint="empty">Bo‘sh javob</button>
+              <button type="button" class="test-pill" data-test-hint="parser">Buzilgan JSON</button>
+            </div>
+            <p class="ajax-hint" id="ajax-test-hint">Faylni vaqtincha boshqa nomga o‘zgartirib, 404 holatini tekshirishingiz mumkin.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section code-section" id="kod" aria-labelledby="code-title">
+      <div class="container">
+        <header class="section-head section-head--split">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-line"></span>Kod · texnologiyalar</span>
+            <h2 id="code-title">Sayt qanday <em>qurilgan?</em></h2>
+          </div>
+          <p class="section-lead">HTML, CSS, JavaScript, jQuery, JSON va AJAX — har biri o‘z faylida. Quyidagi oynada loyihaning haqiqiy tuzilmasi va asosiy kod bo‘laklarini ko‘rishingiz mumkin. Fayl nomini bosib, kodni almashtiring.</p>
+        </header>
+
+        <div class="tech-strip" aria-label="Ishlatilgan texnologiyalar">
+          <span class="tech-pill"><i class="tech-dot tech-dot--html"></i>HTML5</span>
+          <span class="tech-pill"><i class="tech-dot tech-dot--css"></i>CSS3</span>
+          <span class="tech-pill"><i class="tech-dot tech-dot--js"></i>JavaScript</span>
+          <span class="tech-pill"><i class="tech-dot tech-dot--jquery"></i>jQuery 3.7.1</span>
+          <span class="tech-pill"><i class="tech-dot tech-dot--json"></i>JSON</span>
+          <span class="tech-pill"><i class="tech-dot tech-dot--ajax"></i>AJAX</span>
+        </div>
+
+        <div class="code-window" id="code-window">
+          <div class="code-titlebar">
+            <div class="traffic-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="code-title">meros — Visual Studio Code</span>
+            <span class="code-live"><i></i>Live Server</span>
+          </div>
+
+          <div class="code-tabs" role="tablist" aria-label="Loyiha fayllari">
+            <button class="code-tab is-active" type="button" role="tab" aria-selected="true" data-file="index.html"><i class="file-icon file-icon--html">H</i>index.html</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-file="style.css"><i class="file-icon file-icon--css">C</i>style.css</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-file="app.js"><i class="file-icon file-icon--js">J</i>app.js</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-file="lesson6.js"><i class="file-icon file-icon--js">J</i>lesson6.js</button>
+            <button class="code-tab" type="button" role="tab" aria-selected="false" data-file="materiallar.json"><i class="file-icon file-icon--json">{ }</i>materiallar.json</button>
+          </div>
+
+          <div class="code-main">
+            <aside class="code-sidebar" aria-label="Fayl daraxti">
+              <div class="explorer-title">EXPLORER <span>···</span></div>
+              <div class="explorer-root"><svg class="icon"><use href="#i-folder"></use></svg> MEROS-UZ</div>
+              <div class="explorer-tree">
+                <div class="tree-folder"><svg class="icon"><use href="#i-folder"></use></svg> assets</div>
+                <div class="tree-folder tree-folder--nested"><svg class="icon"><use href="#i-folder"></use></svg> css</div>
+                <button class="tree-file tree-file--nested" type="button" data-file="style.css"><i class="file-icon file-icon--css">C</i>style.css</button>
+                <div class="tree-folder tree-folder--nested"><svg class="icon"><use href="#i-folder"></use></svg> js</div>
+                <button class="tree-file tree-file--nested" type="button" data-file="app.js"><i class="file-icon file-icon--js">J</i>app.js</button>
+                <button class="tree-file tree-file--nested" type="button" data-file="lesson6.js"><i class="file-icon file-icon--js">J</i>lesson6.js</button>
+                <div class="tree-folder"><svg class="icon"><use href="#i-folder"></use></svg> data</div>
+                <button class="tree-file tree-file--nested" type="button" data-file="materiallar.json"><i class="file-icon file-icon--json">{ }</i>materiallar.json</button>
+                <button class="tree-file" type="button" data-file="index.html"><i class="file-icon file-icon--html">H</i>index.html</button>
+                <span class="tree-file tree-file--muted"><i class="file-icon file-icon--txt">T</i>README.md</span>
+              </div>
+            </aside>
+
+            <div class="code-editor">
+              <div class="editor-breadcrumb" id="editor-breadcrumb">meros-uz <span>›</span> index.html</div>
+              <div class="code-scroll">
+                <pre class="code-block" aria-label="Tanlangan fayl kodi"><code id="code-content"></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-statusbar">
+            <span><svg class="icon"><use href="#i-check"></use></svg> 0 xato</span>
+            <span>UTF-8</span>
+            <span id="code-language">HTML</span>
+            <span class="statusbar-right">Spaces: 2 · LF · <span id="code-line-count">0</span> qator</span>
+          </div>
+        </div>
+
+        <div class="code-cards">
+          <article class="code-card glass">
+            <span class="code-card__icon"><svg class="icon"><use href="#i-layers"></use></svg></span>
+            <h3>Semantik HTML</h3>
+            <p>Sahifa tuzilmasi <code>header</code>, <code>main</code>, <code>section</code>, <code>article</code> va <code>footer</code> elementlariga asoslangan. Har bir bo‘lim o‘z sarlavhasi va ARIA tavsifiga ega.</p>
+          </article>
+          <article class="code-card glass">
+            <span class="code-card__icon"><svg class="icon"><use href="#i-sparkle"></use></svg></span>
+            <h3>Glassmorphism</h3>
+            <p>iPhone uslubidagi shisha panellar <code>backdrop-filter: blur()</code>, nozik chegaralar va yumshoq soyalar bilan yaratilgan. Harakat kamaytirilganda animatsiyalar o‘chadi.</p>
+          </article>
+          <article class="code-card glass">
+            <span class="code-card__icon"><svg class="icon"><use href="#i-database"></use></svg></span>
+            <h3>jQuery + AJAX</h3>
+            <p>Ma’lumotlar JSON fayldan <code>$.ajax()</code> orqali olinadi. <code>.done()</code>, <code>.fail()</code>, <code>.always()</code> va delegatsiya — 7-amaliy ishning asosiy talablari.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="afzalliklar" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <span class="eyebrow"><span class="eyebrow-line"></span>Nega Meros?</span>
+          <h2 id="features-title">Bilim olish uchun <em>qulay muhit</em></h2>
+          <p class="section-lead">Dizayn, tezlik va qulaylik — har bir detal o‘quvchi uchun o‘ylangan. Sayt telefonda ham, katta ekranda ham bir xil nafas oladi.</p>
+        </header>
+
+        <div class="features-grid">
+          <article class="feature-card glass">
+            <span class="feature-num">01</span>
+            <span class="feature-icon"><svg class="icon"><use href="#i-book"></use></svg></span>
+            <h3>Jonli kutubxona</h3>
+            <p>Adiblar va asarlar haqidagi ma’lumotlar tartibli, ishonchli va o‘qishga qulay formatda jamlangan.</p>
+          </article>
+          <article class="feature-card glass">
+            <span class="feature-num">02</span>
+            <span class="feature-icon"><svg class="icon"><use href="#i-sparkle"></use></svg></span>
+            <h3>Interaktiv testlar</h3>
+            <p>Besh savollik test har bir javobni izohlaydi — bilimni mustahkamlash uchun darhol qayta aloqa.</p>
+          </article>
+          <article class="feature-card glass">
+            <span class="feature-num">03</span>
+            <span class="feature-icon"><svg class="icon"><use href="#i-bolt"></use></svg></span>
+            <h3>Tezkor AJAX</h3>
+            <p>Qo‘shimcha materiallar sahifani yangilamasdan yuklanadi. Yuklanish, bo‘sh javob va xato holatlari ajratilgan.</p>
+          </article>
+          <article class="feature-card glass">
+            <span class="feature-num">04</span>
+            <span class="feature-icon"><svg class="icon"><use href="#i-mobile"></use></svg></span>
+            <h3>Har qanday ekranda</h3>
+            <p>320px dan 4K gacha moslashuvchan tuzilma, klaviatura bilan boshqaruv va tungi/kunduzgi rejim.</p>
+          </article>
+        </div>
+
+        <div class="cta-band glass">
+          <div class="cta-band__copy">
+            <span class="eyebrow">Bugungi qadam</span>
+            <h3>Har bir katta yo‘l — <em>bir sahifadan</em> boshlanadi.</h3>
+            <p>Adibni tanlang, asarini o‘qing yoki bilimingizni sinang. Meros sizni kutmoqda.</p>
+          </div>
+          <div class="cta-band__actions">
+            <a class="btn btn-gold" href="#adiblar">Adiblar bilan tanishish <svg class="icon"><use href="#i-arrow"></use></svg></a>
+            <a class="btn btn-ghost" href="#materiallar">Materiallarni ko‘rish</a>
+          </div>
+          <span class="cta-band__ornament" aria-hidden="true">✦</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Meros — bosh sahifa">
+            <span class="brand-seal">M</span>
+            <span class="brand-type"><strong>Meros</strong><small>adabiyot · til</small></span>
+          </a>
+          <p>O‘zbek tili va adabiyotini zamonaviy, qulay va ilhomlantiruvchi shaklda o‘rganish uchun yaratilgan ta’limiy platforma.</p>
+          <span class="footer-badge"><span></span> 2026 · ta’limiy loyiha</span>
+        </div>
+        <div class="footer-col">
+          <h3>Sahifalar</h3>
+          <a href="#adiblar">Top 10 adib</a>
+          <a href="#asarlar">Kutubxona</a>
+          <a href="#test">Bilim testi</a>
+          <a href="#materiallar">AJAX materiallari</a>
+        </div>
+        <div class="footer-col">
+          <h3>Texnologiyalar</h3>
+          <span>HTML5 · CSS3</span>
+          <span>JavaScript · jQuery 3.7.1</span>
+          <span>JSON · AJAX</span>
+          <a href="#kod">Kodni ko‘rish</a>
+        </div>
+        <div class="footer-col">
+          <h3>Manbalar</h3>
+          <span>Portretlar: Wikimedia Commons</span>
+          <span>Wikipedia va ochiq manbalar</span>
+          <span>jQuery 3.7.1 · MIT litsenziyasi</span>
+          <a href="assets/vendor/JQUERY-LICENSE.txt" target="_blank" rel="noopener">Litsenziyani ochish <svg class="icon"><use href="#i-arrow-up-right"></use></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">MEROS</div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Meros. Ta’limiy maqsadlarda tayyorlangan.</p>
+        <p>O‘zbek tili va adabiyoti · 7-amaliy ish</p>
+        <a href="#top" class="footer-up">Yuqoriga <svg class="icon"><use href="#i-arrow-up"></use></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="writer-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-dialog glass" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" data-modal-close aria-label="Oynani yopish"><svg class="icon"><use href="#i-close"></use></svg></button>
+      <div class="modal-media">
+        <img id="modal-image" src="assets/images/adiblar/navoiy.jpg" alt="" width="800" height="1000">
+        <span class="modal-media__shade" aria-hidden="true"></span>
+        <span class="modal-number" id="modal-number">01 / 10</span>
+        <span class="modal-period" id="modal-period">Mumtoz adabiyot</span>
+      </div>
+      <div class="modal-content">
+        <span class="eyebrow" id="modal-era">Mumtoz adabiyot · 1441–1501</span>
+        <h2 id="modal-title">Alisher Navoiy</h2>
+        <p class="modal-role" id="modal-role">Shoir · mutafakkir</p>
+        <div class="modal-loading" id="modal-loading" aria-live="polite"><span></span><span></span><span></span> Ma’lumot yuklanmoqda...</div>
+        <div id="modal-details">
+          <p class="modal-bio" id="modal-bio"></p>
+          <blockquote class="modal-quote" id="modal-quote"></blockquote>
+          <div class="modal-works">
+            <h3>Asarlari</h3>
+            <div class="modal-tags" id="modal-works"></div>
+          </div>
+          <ul class="modal-facts" id="modal-facts"></ul>
+          <p class="modal-source" id="modal-source"></p>
+        </div>
+        <p class="modal-error" id="modal-error" hidden>To‘liq ma’lumotni yuklab bo‘lmadi. Saytni Live Server orqali oching yoki keyinroq qayta urinib ko‘ring.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Yuqoriga qaytish">
+    <svg class="icon"><use href="#i-arrow-up"></use></svg>
+  </button>
+
+  <noscript>
+    <div class="noscript">Saytning interaktiv qismlari uchun JavaScript kerak. Iltimos, brauzerda JavaScriptni yoqing.</div>
+  </noscript>
+</body>
+</html>

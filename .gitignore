@@ -1,0 +1,14 @@
+# PDF generator vaqtinchalik fayllari
+tools/pdf-build/
+tools/pdf-chrome-profile/
+
+# Node.js
+node_modules/
+
+# Loglar va arxivlar
+*.log
+*.zip
+
+# Operatsion tizim fayllari
+.DS_Store
+Thumbs.db

@@ -1,0 +1,192 @@
+[
+  {
+    "id": "navoiy",
+    "ism": "Alisher Navoiy",
+    "yillar": "1441–1501",
+    "davr": "Mumtoz",
+    "kasb": "Shoir, mutafakkir, davlat arbobi",
+    "qisqa": "Turkiy adabiyotning buyuk namoyandasi. “Xamsa” va “Lison ut-tayr” asarlari bilan o‘zbek adabiy tilini yuksak cho‘qqiga olib chiqqan.",
+    "batafsil": "Alisher Navoiy 1441-yilda Hirotda tug‘ilgan. U bolaligidan she’rga, ilmga va xattotlikka qiziqqan, Husayn Boyqaro saroyida davlat arbobi sifatida ham xizmat qilgan. Navoiy turkiy tilni she’riyat va ilm tili darajasiga ko‘targan, “Muhokamat ul-lug‘atayn” asarida turkiy va forsiy tillarni qiyoslab, ona tilining boyligini asoslagan.\n\nUning “Xamsa”si besh doston — “Hayrat ul-abror”, “Farhod va Shirin”, “Layli va Majnun”, “Sab’ai sayyor” va “Saddi Iskandariy”dan iborat. Navoiy merosi nafaqat badiiy, balki ma’naviy-ma’rifiy jihatdan ham o‘zbek xalqining eng qimmatli boyliklaridan biridir.",
+    "iqtibos": "Odami ersang, demagil odami, onikim, yo‘q xalq g‘amidin g‘ami.",
+    "iqtibosManba": "Alisher Navoiy",
+    "asarlar": ["Xamsa", "Lison ut-tayr", "Mahbub ul-qulub", "Muhokamat ul-lug‘atayn"],
+    "faktlar": [
+      "“Xamsa”ni 1483–1485-yillarda yozib tugatgan.",
+      "Turkiy tilning adabiy imkoniyatlarini ilmiy asoslagan.",
+      "Hirotda kutubxona va madrasa qurilishiga homiylik qilgan."
+    ],
+    "rasm": "assets/images/adiblar/navoiy.jpg",
+    "manba": "Wikimedia Commons"
+  },
+  {
+    "id": "qodiriy",
+    "ism": "Abdulla Qodiriy",
+    "yillar": "1894–1938",
+    "davr": "Jadid",
+    "kasb": "Yozuvchi, dramaturg, jurnalist",
+    "qisqa": "O‘zbek romanchiligining asoschisi. “O‘tkan kunlar” va “Mehrobdan chayon” romanlari bilan milliy nasrga yangi yo‘nalish bergan.",
+    "batafsil": "Abdulla Qodiriy 1894-yilda Toshkentda tug‘ilgan. Jadidchilik harakati ta’sirida ma’rifatparvarlik g‘oyalari bilan yaqinlashgan, “Sadoi Turkiston” gazetasida faoliyat yuritgan. U o‘zbek adabiyotida ilk bor katta hajmli realistik roman yaratishga muvaffaq bo‘ldi.\n\n1925-yilda chop etilgan “O‘tkan kunlar” o‘zbek romanchiligining tamal toshi hisoblanadi. Asarda XIX asr Toshkent hayoti, sevgi va ijtimoiy ziddiyatlar mahorat bilan tasvirlangan. “Mehrobdan chayon” romani esa o‘z davri jamiyatining ruhiy va axloqiy muammolarini ochib beradi. Qodiriy 1938-yilda repressiya qurboni bo‘lgan, ammo uning merosi bugun ham milliy adabiyotning yorqin sahifasi bo‘lib qolmoqda.",
+    "iqtibos": "Roman — davr oynasi: unda xalqning ruhi, orzusi va iztiroblari aks etadi.",
+    "iqtibosManba": "Meros izohi",
+    "asarlar": ["O‘tkan kunlar", "Mehrobdan chayon", "Obid ketmon", "Uloqda"],
+    "faktlar": [
+      "“O‘tkan kunlar” 1925-yilda nashr etilgan.",
+      "O‘zbek tilidagi birinchi to‘laqonli roman muallifi.",
+      "1938-yilda “xalq dushmani” tamg‘asi bilan qatl etilgan."
+    ],
+    "rasm": "assets/images/adiblar/qodiriy.jpg",
+    "manba": "Wikimedia Commons (2004-yil pochta markasi)"
+  },
+  {
+    "id": "cholpon",
+    "ism": "Cho‘lpon",
+    "yillar": "1897–1938",
+    "davr": "Jadid",
+    "kasb": "Shoir, yozuvchi, dramaturg",
+    "qisqa": "Milliy uyg‘onish davrining yorqin shoiri. “Kecha va kunduz” romani va erkinlik ruhidagi she’rlari bilan tanilgan.",
+    "batafsil": "Cho‘lpon — Abdulhamid Sulaymon o‘g‘li Yunusov 1897-yilda Andijonda tug‘ilgan. U jadid maktablarida tahsil olib, she’riyat, nasr va dramaturgiya sohalarida ijod qilgan. Cho‘lponning she’rlari milliy uyg‘onish, erkinlik va inson qadri g‘oyalari bilan sug‘orilgan.\n\n“Kecha va kunduz” romani o‘zbek adabiyotida psixologik tasvirning yorqin namunasidir. Unda jamiyatdagi eskilik va yangilik to‘qnashuvi, ayol taqdiri va muhabbat mavzulari chuqur yoritilgan. Shoir 1938-yilda repressiya qurboni bo‘lgan. Bugun Cho‘lpon nomi o‘zbek adabiyotining erksevarlik ramzlaridan biri sifatida yodga olinadi.",
+    "iqtibos": "So‘z — qudrat; u zulmatni yoritadi, qalblarni uyg‘otadi.",
+    "iqtibosManba": "Meros izohi",
+    "asarlar": ["Kecha va kunduz", "Buloqlar", "Go‘zal Turkiston", "Yorqinoy"],
+    "faktlar": [
+      "“Kecha va kunduz” 1936-yilda nashr etilgan.",
+      "She’rlarida milliy istiqlol g‘oyalarini kuylagan.",
+      "1938-yilda repressiya qurboni bo‘lgan."
+    ],
+    "rasm": "assets/images/adiblar/cholpon.jpg",
+    "manba": "Wikimedia Commons"
+  },
+  {
+    "id": "fitrat",
+    "ism": "Abdurauf Fitrat",
+    "yillar": "1886–1938",
+    "davr": "Jadid",
+    "kasb": "Olim, yozuvchi, dramaturg",
+    "qisqa": "Jadidchilik harakatining yirik namoyandasi. Adabiyot, tilshunoslik va tarix sohalarida chuqur iz qoldirgan ma’rifatparvar.",
+    "batafsil": "Abdurauf Fitrat 1886-yilda Buxoroda tug‘ilgan. U Istanbulda tahsil olib, jadidchilik g‘oyalari bilan yaqindan tanishgan. Fitrat Buxoroda yangi usul maktablari ochish, matbuot va teatrni rivojlantirish ishlarida faol qatnashgan.\n\n“Abulfayzxon” dramasi, “Oila” va “Chin sevish” asarlari orqali u jamiyatdagi axloqiy va ijtimoiy masalalarni ko‘targan. Fitrat “O‘zbek klassik musiqasi va uning tarixi” kabi ilmiy ishlari bilan ham milliy madaniyat tarixini o‘rgangan. U 1938-yilda repressiya qurboni bo‘lgan, ammo ilmiy va badiiy merosi bugun ham dolzarb.",
+    "iqtibos": "Ma’rifat — millatning eng mustahkam poydevori.",
+    "iqtibosManba": "Meros izohi",
+    "asarlar": ["Abulfayzxon", "Oila", "Chin sevish", "Bedil"],
+    "faktlar": [
+      "Buxorodagi jadid harakatining yetakchilaridan biri.",
+      "Dramaturgiya va adabiyotshunoslik bilan birga shug‘ullangan.",
+      "1938-yilda repressiya qurboni bo‘lgan."
+    ],
+    "rasm": "assets/images/adiblar/fitrat.jpg",
+    "manba": "Wikimedia Commons (1996-yil pochta markasi)"
+  },
+  {
+    "id": "gafur",
+    "ism": "G‘afur G‘ulom",
+    "yillar": "1903–1966",
+    "davr": "Sovet",
+    "kasb": "Shoir, yozuvchi, akademik",
+    "qisqa": "Xalqona, samimiy va hayotbaxsh ijodi bilan sevilgan adib. “Shum bola” qissasi o‘quvchilar qalbidan chuqur joy olgan.",
+    "batafsil": "G‘afur G‘ulom 1903-yilda Toshkentda tug‘ilgan. U o‘qituvchi bo‘lib ishlagan, keyinchalik adabiyot va publitsistika bilan shug‘ullangan. She’rlarida mehnatkash xalq hayoti, mehr-oqibat va insoniylik mavzulari markaziy o‘rin tutadi.\n\n“Shum bola” qissasi bolalik xotiralari asosida yozilgan bo‘lib, unda Qoravoy obrazi orqali hayotning achchiq-chuchugini ko‘rgan bolaning taqdiri tasvirlanadi. “Yodgor”, “Netay”, “Mening o‘g‘rigina bolam” kabi asarlari ham o‘zbek adabiyotining sevimli namunalaridandir. G‘afur G‘ulom o‘zbek tilining jonli va xalqona ifoda imkoniyatlarini yorqin namoyish etgan.",
+    "iqtibos": "Bolalik — inson umrining eng pokiza va eng katta boyligi.",
+    "iqtibosManba": "Meros izohi",
+    "asarlar": ["Shum bola", "Yodgor", "Netay", "Mening o‘g‘rigina bolam"],
+    "faktlar": [
+      "“Shum bola” 1936-yilda yozilgan.",
+      "O‘zbekiston Fanlar akademiyasining akademigi bo‘lgan.",
+      "Asarlari ko‘plab tillarga tarjima qilingan."
+    ],
+    "rasm": "assets/images/adiblar/gafur.jpg",
+    "manba": "Wikimedia Commons"
+  },
+  {
+    "id": "oybek",
+    "ism": "Oybek",
+    "yillar": "1905–1968",
+    "davr": "Sovet",
+    "kasb": "Yozuvchi, shoir, olim",
+    "qisqa": "Falsafiy teranlik va badiiy yuksaklikni uyg‘unlashtirgan adib. “Navoiy” romani va “Qutlug‘ qon” asari bilan mashhur.",
+    "batafsil": "Oybek — Musa Toshmuhammad o‘g‘li 1905-yilda Toshkentda tug‘ilgan. U pedagogika va adabiyot sohasida tahsil olib, o‘qituvchilik va ilmiy faoliyat bilan shug‘ullangan. Oybekning ijodi o‘zbek adabiyotida realistik romanning yuksak namunalarini yaratdi.\n\n“Qutlug‘ qon” romani o‘zbek qishlog‘i hayoti, mehnat va ijtimoiy o‘zgarishlarni keng tasvirlaydi. “Navoiy” tarixiy romani esa buyuk shoirning hayoti va ijodiy yo‘lini badiiy talqin etadi. Oybek she’riyati ham obrazlar boyligi, til nafosati va falsafiy teranligi bilan ajralib turadi.",
+    "iqtibos": "Adabiyot insonni yuksaltiradigan, unga umid va kuch bag‘ishlaydigan san’atdir.",
+    "iqtibosManba": "Meros izohi",
+    "asarlar": ["Qutlug‘ qon", "Navoiy", "Quyosh qoraymas", "Bolalik"],
+    "faktlar": [
+      "“Navoiy” romani 1944-yilda yozilgan.",
+      "O‘zbekiston Fanlar akademiyasining akademigi.",
+      "She’riyat va tarjima sohasida ham samarali ijod qilgan."
+    ],
+    "rasm": "assets/images/adiblar/oybek.jpg",
+    "manba": "Wikimedia Commons"
+  },
+  {
+    "id": "oripov",
+    "ism": "Abdulla Oripov",
+    "yillar": "1941–2016",
+    "davr": "Mustaqillik",
+    "kasb": "Shoir, tarjimon, jamoat arbobi",
+    "qisqa": "O‘zbekiston xalq shoiri, mustaqillik davri she’riyatining yorqin yulduzi. Milliy madhiya matni muallifi.",
+    "batafsil": "Abdulla Oripov 1941-yilda Qashqadaryo viloyatida tug‘ilgan. U Toshkent davlat universitetida tahsil olib, adabiyot va matbuot sohasida faoliyat yuritgan. She’rlarida vatan, ona tili, inson va hayot falsafasi chuqur ifodalangan.\n\n“Yillar armoni”, “Jannatga yo‘l”, “Ruhim” kabi to‘plamlari bilan u zamonaviy o‘zbek she’riyatiga yangi nafas olib kirdi. Abdulla Oripov O‘zbekiston Respublikasi Davlat madhiyasi matnining muallifi sifatida ham tanilgan. Uning ijodi vatanparvarlik va insoniy qadriyatlarni yuksak badiiy saviyada kuylashi bilan qadrlanadi.",
+    "iqtibos": "Serquyosh, hur o‘lkam, elga baxt, najot.",
+    "iqtibosManba": "O‘zbekiston Respublikasi Davlat madhiyasi",
+    "asarlar": ["Yillar armoni", "Jannatga yo‘l", "Ruhim", "Saylanma"],
+    "faktlar": [
+      "O‘zbekiston Qahramoni unvoniga sazovor bo‘lgan.",
+      "Davlat madhiyasi matnining muallifi.",
+      "She’rlari ko‘plab tillarga tarjima qilingan."
+    ],
+    "rasm": "assets/images/adiblar/oripov.jpg",
+    "manba": "Wikimedia Commons (2021-yil pochta markasi)"
+  },
+  {
+    "id": "vohidov",
+    "ism": "Erkin Vohidov",
+    "yillar": "1936–2016",
+    "davr": "Mustaqillik",
+    "kasb": "Shoir, dramaturg, tarjimon",
+    "qisqa": "Zamonaviy o‘zbek she’riyatining yirik ustasi. “Ruhlar isyoni” va “O‘zbegim” asarlari bilan o‘quvchilar qalbidan joy olgan.",
+    "batafsil": "Erkin Vohidov 1936-yilda Farg‘ona viloyatida tug‘ilgan. U Toshkent davlat universitetini tamomlab, adabiyot va matbuot sohasida ishlagan. She’rlarida vatan, til, tarix va inson qadri mavzulari markaziy o‘rinni egallaydi.\n\n“Ruhlar isyoni” dostoni o‘zbek she’riyatida falsafiy-psixologik yo‘nalishning yorqin namunasi bo‘ldi. “O‘zbegim” asarida esa milliy o‘zlik, ona tiliga muhabbat va xalq tarixiga chuqur hurmat ifodalangan. Erkin Vohidov dramaturgiya va tarjima sohasida ham samarali ijod qilgan, uning asarlari bugun ham sahnalashtirilmoqda.",
+    "iqtibos": "Ona tilini sevish — o‘zligini sevish demakdir.",
+    "iqtibosManba": "Meros izohi",
+    "asarlar": ["Ruhlar isyoni", "O‘zbegim", "Tong nafasi", "Sharqiy qirg‘oq"],
+    "faktlar": [
+      "O‘zbekiston Qahramoni unvoniga sazovor bo‘lgan.",
+      "“Ruhlar isyoni” dostoni 1979-yilda yozilgan.",
+      "She’rlari qo‘shiqlarga aylangan."
+    ],
+    "rasm": "assets/images/adiblar/vohidov.jpg",
+    "manba": "Wikimedia Commons"
+  },
+  {
+    "id": "hoshimov",
+    "ism": "O‘tkir Hoshimov",
+    "yillar": "1941–2013",
+    "davr": "Mustaqillik",
+    "kasb": "Yozuvchi, publitsist",
+    "qisqa": "Inson qalbi, oilaviy qadriyatlar va hayotiy haqiqatlarni ta’sirli tasvirlagan yozuvchi. “Dunyoning ishlari” asari keng ommalashgan.",
+    "batafsil": "O‘tkir Hoshimov 1941-yilda Toshkentda tug‘ilgan. U Toshkent davlat universitetida tahsil olib, jurnalistika va adabiyot sohasida faoliyat yuritgan. Qissalari va romanlarida oddiy insonlar hayoti, orzu-umidlari va mashaqqatlari samimiy yoritilgan.\n\n“Dunyoning ishlari” qissasi ona haqidagi eng ta’sirli asarlardan biri sifatida tanilgan. “Ikki eshik orasi” romanida urush davri avlodi taqdiri, “Tushda kechgan umrlar”da esa inson xotirasi va o‘tgan umr mazmuni haqida so‘z yuritiladi. O‘tkir Hoshimovning publitsistik asarlari ham o‘zbek jamiyatining dolzarb masalalariga bag‘ishlangan.",
+    "iqtibos": "Ona — insonning eng birinchi va eng buyuk muallimi.",
+    "iqtibosManba": "Meros izohi",
+    "asarlar": ["Ikki eshik orasi", "Dunyoning ishlari", "Tushda kechgan umrlar", "Bahor qaytmaydi"],
+    "faktlar": [
+      "“Dunyoning ishlari” 1982-yilda nashr etilgan.",
+      "“Ikki eshik orasi” romani 1986-yilda chop etilgan.",
+      "O‘zbekiston xalq yozuvchisi."
+    ],
+    "rasm": "assets/images/adiblar/hoshimov.jpg",
+    "manba": "Wikimedia Commons"
+  },
+  {
+    "id": "qodirov",
+    "ism": "Pirimqul Qodirov",
+    "yillar": "1928–2010",
+    "davr": "Mustaqillik",
+    "kasb": "Yozuvchi, tarixiy roman ustasi",
+    "qisqa": "Tarixiy roman janrida salmoqli asarlar yaratgan mohir yozuvchi. “Yulduzli tunlar” romani bilan Bobur siymosini gavdalantirgan.",
+    "batafsil": "Pirimqul Qodirov 1928-yilda Toshkent viloyatida tug‘ilgan. U O‘zbekiston davlat universitetida tahsil olib, adabiyot va ilmiy faoliyat bilan shug‘ullangan. Tarixiy roman janridagi asarlari bilan o‘zbek adabiyotida alohida o‘rin egallagan.\n\n“Yulduzli tunlar” romanida Zahiriddin Muhammad Bobur hayoti, uning vataniga bo‘lgan sog‘inchi va boburiylar sulolasi tarixi badiiy yuksaklikda tasvirlangan. “Avlodlar dovoni”, “Humoyun va Akbar”, “Olmos kamar” kabi asarlarida esa tarix va inson taqdiri uyg‘unlashadi. Pirimqul Qodirov O‘zbekiston Qahramoni unvoniga sazovor bo‘lgan.",
+    "iqtibos": "Tarixni bilgan xalq o‘z kelajagini ongli quradi.",
+    "iqtibosManba": "Meros izohi",
+    "asarlar": ["Yulduzli tunlar", "Avlodlar dovoni", "Humoyun va Akbar", "Olmos kamar"],
+    "faktlar": [
+      "“Yulduzli tunlar” 1978-yilda nashr etilgan.",
+      "O‘zbekiston Qahramoni unvoniga sazovor bo‘lgan.",
+      "Asarlari tarixiy roman janrining yuksak namunalaridir."
+    ],
+    "rasm": "assets/images/adiblar/qodirov.jpg",
+    "manba": "Wikipedia (erkin foydalanish asosida)"
+  }
+]
