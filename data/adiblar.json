@@ -92,7 +92,7 @@
       "Xalq og‘zaki ijodidan unumli foydalangan."
     ],
     "manba": "Meros tomonidan tayyorlangan portret",
-    "rasm": "assets/images/adiblar/gulxaniy.svg"
+    "rasm": "assets/images/adiblar/gulxaniy.jpg"
   },
   {
     "id": "uvaysiy",
@@ -115,7 +115,7 @@
       "Xattotlik san’atini ham egallagan."
     ],
     "manba": "Meros tomonidan tayyorlangan portret",
-    "rasm": "assets/images/adiblar/uvaysiy.svg"
+    "rasm": "assets/images/adiblar/uvaysiy.jpg"
   },
   {
     "id": "nodira",
@@ -162,7 +162,7 @@
       "Xiva adabiy maktabining yirik vakili."
     ],
     "manba": "Meros tomonidan tayyorlangan portret",
-    "rasm": "assets/images/adiblar/ogahiy.svg"
+    "rasm": "assets/images/adiblar/ogahiy.jpg"
   },
   {
     "id": "muqimiy",
@@ -186,7 +186,7 @@
       "She’rlari musiqaga solingan."
     ],
     "manba": "Wikimedia Commons",
-    "rasm": "assets/images/adiblar/muqimiy.svg"
+    "rasm": "assets/images/adiblar/muqimiy.jpg"
   },
   {
     "id": "zavqiy",
@@ -209,7 +209,7 @@
       "Xalq tiliga yaqin uslubda ijod qilgan."
     ],
     "manba": "Meros tomonidan tayyorlangan portret",
-    "rasm": "assets/images/adiblar/zavqiy.svg"
+    "rasm": "assets/images/adiblar/zavqiy.jpg"
   },
   {
     "id": "furqat",
@@ -233,7 +233,7 @@
       "Umrining ko‘p qismini chet elda o‘tkazgan."
     ],
     "manba": "Meros tomonidan tayyorlangan portret",
-    "rasm": "assets/images/adiblar/furqat.svg"
+    "rasm": "assets/images/adiblar/furqat.jpg"
   },
   {
     "id": "behbudiy",
@@ -256,7 +256,7 @@
       "1919-yilda fojiali halok bo‘lgan."
     ],
     "manba": "Wikimedia Commons",
-    "rasm": "assets/images/adiblar/behbudiy.svg"
+    "rasm": "assets/images/adiblar/behbudiy.jpg"
   },
   {
     "id": "avloniy",
@@ -302,7 +302,7 @@
       "1929-yilda fojiali halok bo‘lgan."
     ],
     "manba": "Meros tomonidan tayyorlangan portret",
-    "rasm": "assets/images/adiblar/hamza.svg"
+    "rasm": "assets/images/adiblar/hamza.jpg"
   },
   {
     "id": "fitrat",
@@ -470,7 +470,7 @@
       "1944-yilda fojiali halok bo‘lgan."
     ],
     "manba": "Meros tomonidan tayyorlangan portret",
-    "rasm": "assets/images/adiblar/hamid-olimjon.svg"
+    "rasm": "assets/images/adiblar/hamid-olimjon.jpg"
   },
   {
     "id": "shayxzoda",
@@ -494,7 +494,7 @@
       "“Jaloliddin Manguberdi” dramasi muallifi."
     ],
     "manba": "Meros tomonidan tayyorlangan portret",
-    "rasm": "assets/images/adiblar/shayxzoda.svg"
+    "rasm": "assets/images/adiblar/shayxzoda.jpg"
   },
   {
     "id": "zulfiya",
@@ -518,7 +518,7 @@
       "She’rlari ko‘plab tillarga tarjima qilingan."
     ],
     "manba": "Meros tomonidan tayyorlangan portret",
-    "rasm": "assets/images/adiblar/zulfiya.svg"
+    "rasm": "assets/images/adiblar/zulfiya.jpg"
   },
   {
     "id": "said-ahmad",
@@ -542,7 +542,7 @@
       "O‘zbekiston xalq yozuvchisi."
     ],
     "manba": "Meros tomonidan tayyorlangan portret",
-    "rasm": "assets/images/adiblar/said-ahmad.svg"
+    "rasm": "assets/images/adiblar/said-ahmad.jpg"
   },
   {
     "id": "askad-muxtor",
@@ -565,7 +565,7 @@
       "Dramaturgiya sohasida ham ijod qilgan."
     ],
     "manba": "Meros tomonidan tayyorlangan portret",
-    "rasm": "assets/images/adiblar/askad-muxtor.svg"
+    "rasm": "assets/images/adiblar/askad-muxtor.jpg"
   },
   {
     "id": "odil-yoqubov",
@@ -589,7 +589,7 @@
       "O‘zbekiston Qahramoni unvoniga sazovor bo‘lgan."
     ],
     "manba": "Meros tomonidan tayyorlangan portret",
-    "rasm": "assets/images/adiblar/odil-yoqubov.svg"
+    "rasm": "assets/images/adiblar/odil-yoqubov.jpg"
   },
   {
     "id": "qodirov",
@@ -709,7 +709,7 @@
       "“Shaytanat” romani muallifi."
     ],
     "manba": "Meros tomonidan tayyorlangan portret",
-    "rasm": "assets/images/adiblar/tohirmalik.svg"
+    "rasm": "assets/images/adiblar/tohirmalik.jpg"
   },
   {
     "id": "xurshid-davron",
@@ -733,7 +733,7 @@
       "Jahon adabiyotidan tarjimalar qilgan."
     ],
     "manba": "Meros tomonidan tayyorlangan portret",
-    "rasm": "assets/images/adiblar/xurshid-davron.svg"
+    "rasm": "assets/images/adiblar/xurshid-davron.jpg"
   },
   {
     "id": "muhammad-yusuf",
@@ -757,7 +757,7 @@
       "2001-yilda vafot etgan."
     ],
     "manba": "Meros tomonidan tayyorlangan portret",
-    "rasm": "assets/images/adiblar/muhammad-yusuf.svg"
+    "rasm": "assets/images/adiblar/muhammad-yusuf.jpg"
   },
   {
     "id": "isajon-sulton",
@@ -781,6 +781,6 @@
       "Badiiy tarjima bilan ham shug‘ullangan."
     ],
     "manba": "Meros tomonidan tayyorlangan portret",
-    "rasm": "assets/images/adiblar/isajon-sulton.svg"
+    "rasm": "assets/images/adiblar/isajon-sulton.jpg"
   }
 ]

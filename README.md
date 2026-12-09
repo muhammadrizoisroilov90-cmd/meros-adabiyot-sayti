@@ -4,8 +4,8 @@
 
 ## Asosiy imkoniyatlar
 
-- 33 nafar adib kartasi (10 mumtoz, 6 jadid, 9 sovet, 8 mustaqillik); bosilganda JSON’dan to‘liq ma’lumot yuklanadigan modal oyna.
-- 16 ta kitob muqovasi, har biri uchun 4 betlik PDF ma’lumotnoma.
+- 33 nafar adib kartasi (10 mumtoz, 6 jadid, 9 sovet, 8 mustaqillik); bosilganda JSON’dan to‘liq ma’lumot yuklanadigan modal oyna. Har bir portret 800×1000 px JPG formatida.
+- 16 ta kitob muqovasi, har biri uchun 4 betlik PDF ma’lumotnoma. Har bir kartada asar davri, asosiy mavzular va “nega o‘qish kerak” izohi ko‘rsatilgan.
 - Har bir kitobning **muqovasi** yoki ostidagi **“PDF yuklab olish”** tugmasi orqali mos PDF’ni yuklab olish.
 - Adiblarni davr bo‘yicha filtrlash va ism bo‘yicha qidirish.
 - 5 savolli interaktiv test, darhol izoh va natija.
@@ -93,7 +93,7 @@ Windows Firewall so‘rasa, Node.js uchun **Private networks** ruxsatini bering.
 | `data/materiallar.json` | 6 ta qo‘shimcha o‘quv materiali; AJAX bo‘limi shu fayldan yuklaydi. |
 | `assets/vendor/jquery-3.7.1.min.js` | Loyiha ichida saqlangan jQuery 3.7.1 (CDN’siz ishlash uchun). |
 | `assets/fonts/` | Fraunces, Manrope va JetBrains Mono shriftlari hamda `fonts.css`. |
-| `assets/images/` | 33 nafar adib portretlari (Wikimedia suratlari va Meros SVG talqinlari) hamda sayt favicon’i. |
+| `assets/images/` | 33 nafar adibning 800×1000 px JPG portretlari (Wikimedia Commons va ziyouz.uz manbalaridan) hamda sayt favicon’i. |
 | `assets/pdf/` | Har bir kitob uchun 4 betlik tayyor PDF ma’lumotnomalar. |
 | `tools/serve.js` | Node.js statik server: MIME turlari, `0.0.0.0` tarmoq manzili va `/tools` papkasini yopish. |
 | `tools/generate-pdfs.js` | Chrome headless orqali PDF’larni qayta yaratish; har bir asar uchun 4 bet va ichki statik server. |
@@ -207,6 +207,16 @@ Meros — o‘zbek tili va adabiyotini zamonaviy interfeys orqali o‘rganish uc
 
 ## Manbalar
 
-- Adib portretlari: Wikimedia Commons va ochiq ensiklopedik manbalar.
+- Adib portretlari: Wikimedia Commons, Wikipedia va ziyouz.uz ochiq ta’limiy galereyalari.
 - jQuery 3.7.1 — MIT litsenziyasi (`assets/vendor/JQUERY-LICENSE.txt`).
 - Sayt ta’limiy maqsadda yaratilgan; 2026.
+
+### Adib portretlari: manba va litsenziya izohi
+
+Barcha 33 portret `assets/images/adiblar/` papkasida bir xil **800×1000 px JPG** formatida saqlanadi. Rasmlar Wikimedia Commons/Wikipedia hamda ziyouz.uz saytidan olindi; ayrim suratlar keraksiz hoshiya, logotip va yozuvlardan tozalanib, yagona nisbatga keltirildi.
+
+- Wikimedia Commons’dan olingan suratlar o‘z fayl sahifasida ko‘rsatilgan litsenziya (public domain, CC BY yoki CC BY-SA) ostida ishlatiladi.
+- ziyouz.uz’dan olingan portretlar ta’limiy, notijorat maqsadda saytda joylashtirildi.
+- Portretlar faqat adibni tanishtirish uchun ishlatilgan; tijorat maqsadida qayta tarqatishdan oldin asl manba va litsenziyani tekshiring.
+
+Asosiy manba sifatida ishlatilgan portretlar: Alisher Navoiy, Zahiriddin Muhammad Bobur, Abdulla Qodiriy, Cho‘lpon, G‘afur G‘ulom, Oybek, Abdulla Qahhor, O‘tkir Hoshimov, Erkin Vohidov, Abdulla Oripov, Pirimqul Qodirov (Wikimedia Commons); Mashrab, Nodira, Muqimiy, Furqat, Zavqiy, Gulxaniy, Uvaysiy, Ogahiy, Behbudiy, Avloniy, Hamza, Fitrat, Hamid Olimjon, Maqsud Shayxzoda, Zulfiya, Said Ahmad, Odil Yoqubov, Tohir Malik, Xurshid Davron, Muhammad Yusuf, Isajon Sulton, Asqad Muxtor (ziyouz.uz va Wikipedia).

@@ -1170,7 +1170,7 @@ button:focus:not(:focus-visible) { outline: none; }
 
 .writer-media {
   position: relative;
-  aspect-ratio: 4 / 4.45;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--bg-soft);
 }
@@ -1618,6 +1618,28 @@ button:focus:not(:focus-visible) { outline: none; }
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+.book-facts {
+  display: grid;
+  gap: 5px;
+  margin: 0 0 11px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  list-style: none;
+}
+.book-facts li { display: flex; gap: 7px; font-size: 0.6rem; line-height: 1.5; color: var(--muted); }
+.book-facts b {
+  flex: none;
+  min-width: 72px;
+  padding-top: 1px;
+  color: var(--gold);
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.book-facts span { min-width: 0; }
 
 .book-pdf-badge {
   position: absolute;
@@ -2892,7 +2914,7 @@ body.modal-open { overflow: hidden; }
   .hero-proof { margin-top: 28px; }
 
   .writers-grid { grid-template-columns: 1fr; }
-  .writer-media { aspect-ratio: 4 / 4.1; }
+  .writer-media { aspect-ratio: 4 / 5; }
   .writer-tags { display: flex; }
   .quote-tile { min-height: 280px; }
 
@@ -2906,6 +2928,7 @@ body.modal-open { overflow: hidden; }
   .book-info { flex-direction: column; gap: 6px; }
   .book-info h3 { font-size: 0.86rem; }
   .book-note { display: none; }
+  .book-facts { display: none; }
   .book-download { gap: 7px; padding: 8px 9px; border-radius: 10px; font-size: 0.6rem; }
   .book-download__icon { width: 24px; height: 24px; border-radius: 7px; }
   .book-download__icon .icon { width: 12px; height: 12px; }
@@ -2941,6 +2964,7 @@ body.modal-open { overflow: hidden; }
   .books-grid { grid-template-columns: 1fr; }
   .book-object { aspect-ratio: 3 / 3.7; }
   .book-note { display: block; }
+  .book-facts { display: grid; }
 }
 
 /* ---------- 18. Yorug' rejim nozikliklari ---------- */
