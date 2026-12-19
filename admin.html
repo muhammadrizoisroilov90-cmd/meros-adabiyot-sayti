@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Meros — Admin panel</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/admin.css?v=20261219">
+</head>
+<body>
+  <header class="admin-top">
+    <a class="admin-brand" href="index.html" aria-label="Meros bosh sahifasiga o‘tish">
+      <span class="admin-brand__mark">M</span>
+      <span class="admin-brand__text">Meros <em>Admin</em></span>
+    </a>
+    <div class="admin-top__right">
+      <a class="admin-link" href="index.html">Saytga qaytish</a>
+      <button class="btn btn--ghost" id="logout-btn" type="button" hidden>Chiqish</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <!-- 01. Kirish -->
+    <section class="login-card" id="login-view" aria-labelledby="login-title">
+      <span class="eyebrow">PHP OOP · MySQL backend</span>
+      <h1 id="login-title">Admin panelga kirish</h1>
+      <p class="login-lead">Adiblar, asarlar va test savollarini boshqarish hamda test natijalarini ko‘rish uchun admin tokenini kiriting.</p>
+
+      <form id="login-form" autocomplete="off" novalidate>
+        <label for="login-token">Admin token</label>
+        <div class="login-row">
+          <input id="login-token" name="token" type="password" required autocomplete="current-password" placeholder="Admin token">
+          <button class="btn btn--gold" id="login-submit" type="submit">Kirish</button>
+        </div>
+      </form>
+
+      <p class="login-status" id="login-status" role="status" aria-live="polite"></p>
+      <p class="login-note">Token <code>MEROS_ADMIN_TOKEN</code> muhit o‘zgaruvchisiga (standart: <code>meros-admin-2026</code>) teng bo‘lishi kerak. Productionda uni albatta o‘zgartiring.</p>
+    </section>
+
+    <!-- 02. Boshqaruv paneli -->
+    <section class="app-view" id="app-view" hidden aria-label="Boshqaruv paneli">
+      <div class="app-head">
+        <div>
+          <span class="eyebrow">Ma’lumotlar bazasi</span>
+          <h1>Boshqaruv paneli</h1>
+        </div>
+        <p class="app-head__note" id="api-status">Ulanish tekshirilmoqda...</p>
+      </div>
+
+      <nav class="tabs" id="admin-tabs" aria-label="Bo‘limlar">
+        <button class="tab is-active" type="button" data-tab="adiblar">Adiblar <span class="tab__count" data-count="adiblar"></span></button>
+        <button class="tab" type="button" data-tab="asarlar">Asarlar <span class="tab__count" data-count="asarlar"></span></button>
+        <button class="tab" type="button" data-tab="test-savollari">Test savollari <span class="tab__count" data-count="test-savollari"></span></button>
+        <button class="tab" type="button" data-tab="test-natijalari">Natijalar <span class="tab__count" data-count="test-natijalari"></span></button>
+      </nav>
+
+      <section class="panel" aria-live="polite">
+        <div class="panel__toolbar">
+          <div class="search">
+            <label class="sr-only" for="admin-search">Qidirish</label>
+            <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+            <input id="admin-search" type="search" placeholder="Qidirish...">
+          </div>
+          <button class="btn btn--gold" id="add-btn" type="button">+ Yangi qo‘shish</button>
+          <button class="btn btn--ghost" id="refresh-btn" type="button">Yangilash</button>
+        </div>
+
+        <div class="stats" id="stats-cards" hidden></div>
+        <div class="leaders" id="stats-extra" hidden></div>
+
+        <p class="panel__status" id="panel-status" role="status"></p>
+
+        <div class="table-wrap">
+          <table class="data-table" id="data-table">
+            <thead id="table-head"></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- 03. Tahrirlash oynasi -->
+  <dialog class="editor" id="editor-dialog" aria-labelledby="editor-title">
+    <form id="editor-form" novalidate>
+      <header class="editor__head">
+        <div>
+          <span class="editor__eyebrow" id="editor-eyebrow">Yangi yozuv</span>
+          <h2 id="editor-title">Qo‘shish</h2>
+        </div>
+        <button class="icon-btn" id="editor-close" type="button" aria-label="Oynani yopish">×</button>
+      </header>
+
+      <div class="editor__body" id="editor-fields"></div>
+
+      <p class="editor__error" id="editor-error" role="alert" hidden></p>
+
+      <footer class="editor__foot">
+        <button class="btn btn--ghost" id="editor-cancel" type="button">Bekor qilish</button>
+        <button class="btn btn--gold" id="editor-submit" type="submit">Saqlash</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="assets/vendor/jquery-3.7.1.min.js" defer></script>
+  <script src="assets/js/api.js?v=20261219" defer></script>
+  <script src="assets/js/admin.js?v=20261219" defer></script>
+</body>
+</html>

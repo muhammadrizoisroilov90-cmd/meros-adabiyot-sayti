@@ -215,20 +215,37 @@
     return $modal.hasClass("is-open");
   }
 
+  function fetchWritersJson() {
+    return $.ajax({
+      url: "data/adiblar.json",
+      method: "GET",
+      dataType: "json",
+      cache: false,
+      timeout: 8000
+    });
+  }
+
+  function fetchWritersApi() {
+    return window.MerosApi.writers().then(function (items) {
+      if (!$.isArray(items) || !items.length) {
+        return fetchWritersJson();
+      }
+      return items;
+    }, fetchWritersJson);
+  }
+
   function loadWriters() {
     if (writersCache) {
       return $.Deferred().resolve(writersCache).promise();
     }
     if (writersRequest) return writersRequest;
 
-    writersRequest = $.ajax({
-      url: "data/adiblar.json",
-      method: "GET",
-      dataType: "json",
-      cache: false,
-      timeout: 8000
-    }).done(function (data) {
-      if ($.isArray(data)) writersCache = data;
+    var source = window.MerosApi && window.MerosApi.enabled
+      ? fetchWritersApi()
+      : fetchWritersJson();
+
+    writersRequest = source.done(function (data) {
+      if ($.isArray(data) && data.length) writersCache = data;
     }).always(function () {
       writersRequest = null;
     });
@@ -301,7 +318,7 @@
       }
       if (!item) {
         $modalLoading.prop("hidden", true);
-        $modalError.text("Bu adib haqidagi ma’lumot JSON fayldan topilmadi.").prop("hidden", false);
+        $modalError.text("Bu adib haqidagi ma’lumot topilmadi.").prop("hidden", false);
         return;
       }
       fillWriterModal(item, $link);
@@ -311,9 +328,9 @@
       if (!modalIsOpen()) return;
       $modalLoading.prop("hidden", true);
       var message = "To‘liq ma’lumotni yuklab bo‘lmadi. Keyinroq qayta urinib ko‘ring.";
-      if (status === "parsererror") message = "JSON faylida xatolik bor. Ma’lumotni o‘qib bo‘lmadi.";
+      if (status === "parsererror") message = "Ma’lumot faylida xatolik bor. Ma’lumotni o‘qib bo‘lmadi.";
       if (status === "timeout") message = "So‘rov vaqti tugadi. Qayta urinib ko‘ring.";
-      if (xhr.status === 404) message = "Ma’lumot fayli topilmadi (404).";
+      if (xhr.status === 404) message = "Ma’lumot manbasi topilmadi (404).";
       $modalError.text(message).prop("hidden", false);
     });
   }
@@ -356,7 +373,7 @@
   });
 
   /* ---------- 09. Bilim testi ---------- */
-  var quizQuestions = [
+  var quizFallbackQuestions = [
     {
       question: "O‘zbek romanchiligining asoschisi kim?",
       options: ["Abdulla Qodiriy", "Cho‘lpon", "G‘afur G‘ulom", "Oybek"],
@@ -389,6 +406,9 @@
     }
   ];
 
+  var quizQuestions = quizFallbackQuestions.slice();
+  var quizAnswers = [];
+  var quizStartedAt = 0;
   var quizIndex = 0;
   var quizScore = 0;
   var quizAnswered = false;
@@ -398,14 +418,77 @@
   var $quizNext = $("#quiz-next");
   var $quizFeedback = $("#quiz-feedback");
 
+  function normalizeQuizQuestions(items) {
+    if (!$.isArray(items)) return [];
+    var normalized = [];
+
+    items.forEach(function (item) {
+      var options = item.variantlar || item.options || [];
+      var answer = item.togri_javob !== undefined ? item.togri_javob : item.answer;
+      var question = item.savol || item.question;
+
+      if (!question || !$.isArray(options) || options.length < 2) return;
+      if (answer === null || answer === undefined || isNaN(Number(answer))) return;
+
+      var answerIndex = Number(answer);
+      if (answerIndex < 0 || answerIndex >= options.length) return;
+
+      normalized.push({
+        id: item.id !== undefined && item.id !== null ? item.id : null,
+        question: String(question),
+        options: options.map(function (option) { return String(option); }),
+        answer: answerIndex,
+        note: String(item.izoh || item.note || "")
+      });
+    });
+
+    return normalized;
+  }
+
+  function fetchQuizJson() {
+    return $.ajax({
+      url: "data/test-savollari.json",
+      method: "GET",
+      dataType: "json",
+      cache: false,
+      timeout: 8000
+    }).then(function (items) {
+      var normalized = normalizeQuizQuestions(items);
+      return normalized.length ? normalized : quizFallbackQuestions.slice();
+    }, function () {
+      return quizFallbackQuestions.slice();
+    });
+  }
+
+  function loadQuizQuestions() {
+    if (!(window.MerosApi && window.MerosApi.enabled)) {
+      return fetchQuizJson();
+    }
+
+    return window.MerosApi.quiz().then(function (items) {
+      var normalized = normalizeQuizQuestions(items);
+      return normalized.length ? normalized : fetchQuizJson();
+    }, fetchQuizJson);
+  }
+
+  function updateQuizLabels() {
+    var total = quizQuestions.length || 1;
+    $("#quiz-total").text("/ " + total);
+    $("#quiz-count").text(total + " savol");
+    $(".quiz-progress").attr("aria-valuemax", total);
+  }
+
   function renderQuiz() {
+    if (!quizQuestions.length) return;
+
     var item = quizQuestions[quizIndex];
+    var total = quizQuestions.length;
     quizAnswered = false;
 
-    $("#quiz-step").text("Savol " + pad(quizIndex + 1) + " / " + pad(quizQuestions.length));
+    $("#quiz-step").text("Savol " + pad(quizIndex + 1) + " / " + pad(total));
     $("#quiz-score").text(quizScore + " ball");
     $("#quiz-question").text(item.question);
-    $("#quiz-progress-bar").css("width", (quizIndex / quizQuestions.length) * 100 + "%");
+    $("#quiz-progress-bar").css("width", (quizIndex / total) * 100 + "%");
     $(".quiz-progress").attr("aria-valuenow", quizIndex);
 
     $quizOptions.empty();
@@ -421,7 +504,7 @@
 
     $quizFeedback.empty();
     $quizNext.prop("disabled", true).html('Keyingi savol <svg class="icon"><use href="#i-arrow"></use></svg>');
-    if (quizIndex === quizQuestions.length - 1) {
+    if (quizIndex === total - 1) {
       $quizNext.html('Natijani ko‘rish <svg class="icon"><use href="#i-sparkle"></use></svg>');
     }
   }
@@ -433,6 +516,8 @@
     var pickedIndex = Number($picked.data("index"));
     var item = quizQuestions[quizIndex];
     var isCorrect = pickedIndex === item.answer;
+
+    quizAnswers.push({ id: item.id, tanlov: pickedIndex });
 
     $quizOptions.find(".quiz-option").each(function () {
       var $option = $(this);
@@ -446,9 +531,15 @@
     if (isCorrect) {
       quizScore += 1;
       $("#quiz-score").text(quizScore + " ball");
-      $quizFeedback.html("<strong>To‘g‘ri javob!</strong> " + item.note);
+      $quizFeedback.empty().append(
+        $("<strong>").text("To‘g‘ri javob!"),
+        document.createTextNode(item.note ? " " + item.note : "")
+      );
     } else {
-      $quizFeedback.html("<strong>To‘g‘ri javob: " + item.options[item.answer] + ".</strong> " + item.note);
+      $quizFeedback.empty().append(
+        $("<strong>").text("To‘g‘ri javob: " + item.options[item.answer] + "."),
+        document.createTextNode(item.note ? " " + item.note : "")
+      );
     }
 
     $quizNext.prop("disabled", false);
@@ -467,42 +558,138 @@
   });
 
   function showQuizResult() {
+    var total = quizQuestions.length;
+    var percent = total ? Math.round((quizScore / total) * 100) : 0;
+
     $quizBody.prop("hidden", true);
     $quizResult.prop("hidden", false);
-    $("#quiz-ring").css("--score", quizScore);
+    $("#quiz-ring").css("--score", percent);
     $("#quiz-final-score").text(quizScore);
+    $("#quiz-total").text("/ " + total);
     $("#quiz-progress-bar").css("width", "100%");
 
     var title = "Ajoyib natija!";
     var text = "Siz o‘zbek adabiyotini chuqur bilasiz. Yangi asarlar bilan bilimingizni yanada boyiting.";
-    if (quizScore === 5) {
+    if (percent === 100) {
       title = "Mukammal!";
       text = "Barcha savollarga to‘g‘ri javob berdingiz. Siz haqiqiy adabiyot bilimdonisiz.";
-    } else if (quizScore === 4) {
+    } else if (percent >= 80) {
       title = "Zo‘r natija!";
-      text = "Faqat bitta savolda xato qildingiz. Adiblar bo‘limini yana bir bor ko‘zdan kechiring.";
-    } else if (quizScore === 3) {
+      text = "Deyarli barcha savollarga to‘g‘ri javob berdingiz. Adiblar bo‘limini yana bir bor ko‘zdan kechiring.";
+    } else if (percent >= 60) {
       title = "Yaxshi qadam!";
       text = "Asoslarni bilasiz. Adiblar va asarlar bo‘limidagi ma’lumotlar bilan bilimingizni mustahkamlang.";
-    } else if (quizScore <= 2) {
+    } else {
       title = "Boshlanish yaxshi!";
       text = "Har bir xato — yangi bilim. Adiblar bo‘limidan boshlab, yana bir bor urinib ko‘ring.";
     }
 
     $("#quiz-result-title").text(title);
     $("#quiz-result-text").text(text);
-    $("#quiz-step").text("Yakunlandi · " + quizScore + " / " + quizQuestions.length);
+    $("#quiz-step").text("Yakunlandi · " + quizScore + " / " + total);
+
+    var canSave = window.MerosApi && window.MerosApi.enabled;
+    $("#quiz-save").prop("disabled", !canSave);
+    $("#quiz-save-status").removeClass("is-ok is-error").text(
+      canSave ? "" : "Natijani serverga saqlash uchun saytni PHP server orqali oching."
+    );
   }
 
   $("#quiz-restart").on("click", function () {
     quizIndex = 0;
     quizScore = 0;
+    quizAnswers = [];
+    quizStartedAt = Date.now();
     $quizResult.prop("hidden", true);
     $quizBody.prop("hidden", false);
     renderQuiz();
   });
 
-  renderQuiz();
+  $("#quiz-user-name").on("input", function () {
+    try {
+      window.localStorage.setItem("meros-quiz-name", String($(this).val() || ""));
+    } catch (e) {
+      /* localStorage mavjud bo‘lmasa jim davom etamiz */
+    }
+  });
+
+  $("#quiz-save").on("click", function () {
+    if (!(window.MerosApi && window.MerosApi.enabled)) return;
+
+    var $button = $(this);
+    var name = $.trim(String($("#quiz-user-name").val() || ""));
+    var allHaveIds = quizQuestions.every(function (q) {
+      return q.id !== null && q.id !== undefined;
+    });
+    var answers = quizAnswers.map(function (entry) {
+      return allHaveIds ? { savol_id: entry.id, tanlov: entry.tanlov } : entry.tanlov;
+    });
+    var payload = {
+      ism: name,
+      javoblar: answers,
+      sarflangan_vaqt: Math.max(0, Math.round((Date.now() - quizStartedAt) / 1000))
+    };
+
+    $button.prop("disabled", true);
+    $("#quiz-save-status").removeClass("is-ok is-error").text("Saqlanmoqda...");
+
+    window.MerosApi.saveResult(payload).done(function (saved) {
+      $("#quiz-save-status").addClass("is-ok").text(
+        "Natija saqlandi: " + saved.ball + " / " + saved.jami + " (" + saved.foiz + "%)."
+      );
+
+      try {
+        window.localStorage.setItem("meros-last-result", JSON.stringify({
+          ball: saved.ball,
+          jami: saved.jami,
+          foiz: saved.foiz,
+          sana: new Date().toISOString()
+        }));
+      } catch (e) {
+        /* jim */
+      }
+    }).fail(function (error) {
+      $("#quiz-save-status").addClass("is-error").text(
+        error && error.message ? error.message : "Natijani saqlab bo‘lmadi."
+      );
+      $button.prop("disabled", false);
+    });
+  });
+
+  function initQuiz() {
+    $("#quiz-question").text("Savollar yuklanmoqda...");
+    $("#quiz-step").text("Savol yuklanmoqda...");
+    $("#quiz-score").text("0 ball");
+    $quizOptions.empty();
+    $quizNext.prop("disabled", true);
+
+    try {
+      var savedName = window.localStorage.getItem("meros-quiz-name");
+      if (savedName) $("#quiz-user-name").val(savedName);
+    } catch (e) {
+      /* jim */
+    }
+
+    loadQuizQuestions().done(function (items) {
+      quizQuestions = items.length ? items : quizFallbackQuestions.slice();
+      quizIndex = 0;
+      quizScore = 0;
+      quizAnswers = [];
+      quizStartedAt = Date.now();
+      updateQuizLabels();
+      renderQuiz();
+    }).fail(function () {
+      quizQuestions = quizFallbackQuestions.slice();
+      quizIndex = 0;
+      quizScore = 0;
+      quizAnswers = [];
+      quizStartedAt = Date.now();
+      updateQuizLabels();
+      renderQuiz();
+    });
+  }
+
+  initQuiz();
 
   /* ---------- 10. Kod oynasi ---------- */
   var codeFiles = {
@@ -845,6 +1032,44 @@
     var title = $(this).attr("data-book-download");
     showToast("“" + title + "” 4 betlik PDF ma’lumotnomasi yuklanmoqda.");
   });
+
+  /* ---------- 12.1. Asarlarni API’dan sinxronlash ---------- */
+  function firstBookSentence(text) {
+    var match = String(text || "").match(/^.*?[.!?](?=\s|$)/);
+    return match ? match[0].trim() : String(text || "").trim();
+  }
+
+  function syncBooksFromApi() {
+    if (!(window.MerosApi && window.MerosApi.enabled)) return;
+
+    window.MerosApi.books().done(function (books) {
+      if (!$.isArray(books)) return;
+
+      books.forEach(function (book) {
+        if (!book.id) return;
+        var $card = $('.book-card[data-book-id="' + String(book.id) + '"]');
+        if (!$card.length) return;
+
+        if (book.annotatsiya) $card.find(".book-note").text(book.annotatsiya);
+
+        var $facts = $card.find(".book-facts li span");
+        if ($facts.length >= 3) {
+          $facts.eq(0).text(book.davr || "");
+          $facts.eq(1).text((book.mavzular || []).slice(0, 3).join(" · "));
+          $facts.eq(2).text(firstBookSentence(book.nega_oqish));
+        }
+
+        if (book.janr) $card.find(".book-genre").text(book.janr);
+        if (book.muallif) $card.find(".book-info p").text(book.muallif);
+
+        if (book.pdf_fayl) {
+          $card.find(".book-download, .book-object").attr("href", book.pdf_fayl);
+        }
+      });
+    });
+  }
+
+  syncBooksFromApi();
 
   /* ---------- 13. Tashqi havolalar ---------- */
   $('a[href^="http"]').attr({ target: "_blank", rel: "noopener noreferrer" });

@@ -10,7 +10,7 @@
   <link rel="preload" href="assets/fonts/fraunces-normal-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261209">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261219">
   <link rel="stylesheet" href="assets/css/lesson6.css?v=20261209">
   <!-- Mavzuni birinchi renderdan oldin qo'llash: sahifa miltillashini oldini oladi. -->
   <script>
@@ -26,10 +26,11 @@
       } catch (err) { /* localStorage mavjud emas */ }
     })();
   </script>
-  <!-- jQuery 3.7.1 → asosiy interfeys → 7-amaliy ishning AJAX qismi. -->
+  <!-- jQuery 3.7.1 → API mijozi → asosiy interfeys → 7-amaliy ishning AJAX qismi. -->
   <script src="assets/vendor/jquery-3.7.1.min.js" defer></script>
-  <script src="assets/js/app.js" defer></script>
-  <script src="assets/js/lesson6.js" defer></script>
+  <script src="assets/js/api.js?v=20261219" defer></script>
+  <script src="assets/js/app.js?v=20261219" defer></script>
+  <script src="assets/js/lesson6.js?v=20261209" defer></script>
 </head>
 <body>
   <!--
@@ -849,7 +850,7 @@
         </div>
 
         <div class="books-grid">
-          <article class="book-card">
+          <article class="book-card" data-book-id="xamsa">
             <a class="book-object book-object--xamsa" href="assets/pdf/xamsa.pdf" download="Xamsa — Meros.pdf" data-book-download="Xamsa" aria-label="“Xamsa” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 01</span>
@@ -877,7 +878,7 @@
             </a>
           </article>
 
-          <article class="book-card">
+          <article class="book-card" data-book-id="otkan-kunlar">
             <a class="book-object book-object--otkan" href="assets/pdf/otkan-kunlar.pdf" download="O‘tkan kunlar — Meros.pdf" data-book-download="O‘tkan kunlar" aria-label="“O‘tkan kunlar” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 02</span>
@@ -905,7 +906,7 @@
             </a>
           </article>
 
-          <article class="book-card">
+          <article class="book-card" data-book-id="kecha-va-kunduz">
             <a class="book-object book-object--kecha" href="assets/pdf/kecha-va-kunduz.pdf" download="Kecha va kunduz — Meros.pdf" data-book-download="Kecha va kunduz" aria-label="“Kecha va kunduz” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 03</span>
@@ -933,7 +934,7 @@
             </a>
           </article>
 
-          <article class="book-card">
+          <article class="book-card" data-book-id="shum-bola">
             <a class="book-object book-object--shum" href="assets/pdf/shum-bola.pdf" download="Shum bola — Meros.pdf" data-book-download="Shum bola" aria-label="“Shum bola” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 04</span>
@@ -961,7 +962,7 @@
             </a>
           </article>
 
-          <article class="book-card">
+          <article class="book-card" data-book-id="navoiy">
             <a class="book-object book-object--navoiy" href="assets/pdf/navoiy.pdf" download="Navoiy — Meros.pdf" data-book-download="Navoiy" aria-label="“Navoiy” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 05</span>
@@ -989,7 +990,7 @@
             </a>
           </article>
 
-          <article class="book-card">
+          <article class="book-card" data-book-id="yulduzli-tunlar">
             <a class="book-object book-object--yulduzli" href="assets/pdf/yulduzli-tunlar.pdf" download="Yulduzli tunlar — Meros.pdf" data-book-download="Yulduzli tunlar" aria-label="“Yulduzli tunlar” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 06</span>
@@ -1017,7 +1018,7 @@
             </a>
           </article>
 
-          <article class="book-card">
+          <article class="book-card" data-book-id="ikki-eshik-orasi">
             <a class="book-object book-object--ikki" href="assets/pdf/ikki-eshik-orasi.pdf" download="Ikki eshik orasi — Meros.pdf" data-book-download="Ikki eshik orasi" aria-label="“Ikki eshik orasi” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 07</span>
@@ -1045,7 +1046,7 @@
             </a>
           </article>
 
-          <article class="book-card">
+          <article class="book-card" data-book-id="ruhlar-isyoni">
             <a class="book-object book-object--ruhlar" href="assets/pdf/ruhlar-isyoni.pdf" download="Ruhlar isyoni — Meros.pdf" data-book-download="Ruhlar isyoni" aria-label="“Ruhlar isyoni” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 08</span>
@@ -1073,7 +1074,7 @@
             </a>
           </article>
 
-          <article class="book-card">
+          <article class="book-card" data-book-id="boburnoma">
             <a class="book-object book-object--boburnoma" href="assets/pdf/boburnoma.pdf" download="Boburnoma — Meros.pdf" data-book-download="Boburnoma" aria-label="“Boburnoma” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 09</span>
@@ -1101,7 +1102,7 @@
             </a>
           </article>
 
-          <article class="book-card">
+          <article class="book-card" data-book-id="mehrobdan-chayon">
             <a class="book-object book-object--mehrob" href="assets/pdf/mehrobdan-chayon.pdf" download="Mehrobdan chayon — Meros.pdf" data-book-download="Mehrobdan chayon" aria-label="“Mehrobdan chayon” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 10</span>
@@ -1129,7 +1130,7 @@
             </a>
           </article>
 
-          <article class="book-card">
+          <article class="book-card" data-book-id="qutlug-qon">
             <a class="book-object book-object--qutlug" href="assets/pdf/qutlug-qon.pdf" download="Qutlug‘ qon — Meros.pdf" data-book-download="Qutlug‘ qon" aria-label="“Qutlug‘ qon” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 11</span>
@@ -1157,7 +1158,7 @@
             </a>
           </article>
 
-          <article class="book-card">
+          <article class="book-card" data-book-id="sarob">
             <a class="book-object book-object--sarob" href="assets/pdf/sarob.pdf" download="Sarob — Meros.pdf" data-book-download="Sarob" aria-label="“Sarob” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 12</span>
@@ -1185,7 +1186,7 @@
             </a>
           </article>
 
-          <article class="book-card">
+          <article class="book-card" data-book-id="ufq">
             <a class="book-object book-object--ufq" href="assets/pdf/ufq.pdf" download="Ufq — Meros.pdf" data-book-download="Ufq" aria-label="“Ufq” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 13</span>
@@ -1213,7 +1214,7 @@
             </a>
           </article>
 
-          <article class="book-card">
+          <article class="book-card" data-book-id="dunyoning-ishlari">
             <a class="book-object book-object--dunyo" href="assets/pdf/dunyoning-ishlari.pdf" download="Dunyoning ishlari — Meros.pdf" data-book-download="Dunyoning ishlari" aria-label="“Dunyoning ishlari” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 14</span>
@@ -1241,7 +1242,7 @@
             </a>
           </article>
 
-          <article class="book-card">
+          <article class="book-card" data-book-id="shaytanat">
             <a class="book-object book-object--shaytanat" href="assets/pdf/shaytanat.pdf" download="Shaytanat — Meros.pdf" data-book-download="Shaytanat" aria-label="“Shaytanat” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 15</span>
@@ -1269,7 +1270,7 @@
             </a>
           </article>
 
-          <article class="book-card">
+          <article class="book-card" data-book-id="ozbegim">
             <a class="book-object book-object--ozbegim" href="assets/pdf/ozbegim.pdf" download="O‘zbegim — Meros.pdf" data-book-download="O‘zbegim" aria-label="“O‘zbegim” asari haqidagi 4 betlik PDF ma’lumotnomani yuklab olish">
               <div class="book-face">
                 <span class="book-series">MEROS · 16</span>
@@ -1303,7 +1304,7 @@
     <section class="section quiz-section" id="test" aria-labelledby="quiz-title">
       <div class="container quiz-layout">
         <div class="quiz-intro">
-          <span class="eyebrow"><span class="eyebrow-line"></span>Interaktiv test · 5 savol</span>
+          <span class="eyebrow"><span class="eyebrow-line"></span>Interaktiv test · <span id="quiz-count">5 savol</span></span>
           <h2 id="quiz-title">Bilimingizni <em>sinab ko‘ring</em></h2>
           <p>Adiblar, asarlar va adabiy davrlar haqidagi bilimingizni besh savol orqali sinang. Har bir javobdan so‘ng qisqa izoh chiqadi — xato qilsangiz ham o‘rganishda davom etasiz.</p>
           <ul class="quiz-perks">
@@ -1330,11 +1331,23 @@
 
           <div class="quiz-result" id="quiz-result" hidden>
             <div class="quiz-ring" id="quiz-ring" style="--score: 0">
-              <div class="quiz-ring__inner"><strong id="quiz-final-score">0</strong><span>/ 5</span></div>
+              <div class="quiz-ring__inner"><strong id="quiz-final-score">0</strong><span id="quiz-total">/ 5</span></div>
             </div>
             <span class="eyebrow">Yakuniy natija</span>
             <h3 id="quiz-result-title">Ajoyib!</h3>
             <p id="quiz-result-text">Siz adabiyot olamini yaxshi bilasiz.</p>
+
+            <div class="quiz-save" id="quiz-save-box">
+              <label for="quiz-user-name">Natijani saqlash <span>ismingiz (ixtiyoriy)</span></label>
+              <div class="quiz-save__row">
+                <input id="quiz-user-name" type="text" maxlength="80" autocomplete="name" placeholder="Masalan: Aziza">
+                <button class="btn btn-ghost" id="quiz-save" type="button">
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Natijani saqlash
+                </button>
+              </div>
+              <p class="quiz-save__status" id="quiz-save-status" role="status" aria-live="polite"></p>
+            </div>
+
             <button class="btn btn-gold" id="quiz-restart" type="button"><svg class="icon"><use href="#i-refresh"></use></svg> Qayta boshlash</button>
           </div>
         </div>

@@ -1,0 +1,21 @@
+# MEROS API — Apache uchun pretty URL va xavfsizlik sozlamalari.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Mavjud fayl yoki papkani o‘zgartirmaslik
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # /api/adiblar/5 -> index.php?resource=adiblar&id=5
+    # /api/adiblar/navoiy -> index.php?resource=adiblar&id=navoiy (slug sifatida o‘qiladi)
+    RewriteRule ^([A-Za-z0-9_-]+)(?:/([A-Za-z0-9_-]+))?/?$ index.php?resource=$1&id=$2 [QSA,L]
+</IfModule>
+
+# SQL, log va hujjat fayllariga kirishni yopish
+<FilesMatch "\.(sql|log|ini|md)$">
+    Require all denied
+</FilesMatch>

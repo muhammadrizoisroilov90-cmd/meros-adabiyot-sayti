@@ -32,8 +32,37 @@ const types = {
 http.createServer((req, res) => {
   try {
     const urlPath = decodeURIComponent(new URL(req.url, "http://127.0.0.1").pathname);
-    // Faqat sayt fayllari ochiladi; generator va Chrome profili tashqariga chiqmaydi.
-    if (urlPath === "/tools" || urlPath.startsWith("/tools/")) {
+
+    // Statik serverda PHP backend yo‘q: /api so‘rovlariga 404 emas, balki
+    // tushunarli JSON javob qaytaramiz — frontend JSON fallback’ga o‘tadi,
+    // brauzer konsolida esa tarmoq xatosi paydo bo‘lmaydi.
+    if (urlPath === "/api" || urlPath === "/api/" || urlPath.startsWith("/api/")) {
+      const body = JSON.stringify({
+        ok: false,
+        error: {
+          code: "api_unavailable",
+          message: "PHP backend bu statik serverda mavjud emas. Sayt JSON fayllardan foydalanadi."
+        }
+      });
+      res.writeHead(200, {
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": Buffer.byteLength(body),
+        "Cache-Control": "no-store",
+        "Access-Control-Allow-Origin": "*"
+      });
+      res.end(req.method === "HEAD" ? undefined : body);
+      return;
+    }
+
+    // Faqat sayt fayllari ochiladi: baza, generator, git va yashirin
+    // papkalar statik server orqali ko‘rinmaydi.
+    const blockedRoots = ["/tools", "/database", "/.git", "/.vscode"];
+    const firstSegment = urlPath.split("/")[1] || "";
+    if (
+      blockedRoots.some((prefix) => urlPath === prefix || urlPath.startsWith(prefix + "/")) ||
+      firstSegment.startsWith(".") ||
+      /\.(php|sql|md|log|ini)$/i.test(urlPath)
+    ) {
       res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("Not found");
       return;
     }

@@ -1,0 +1,42 @@
+[
+  {
+    "savol": "O‘zbek romanchiligining asoschisi kim?",
+    "variantlar": ["Abdulla Qodiriy", "Cho‘lpon", "G‘afur G‘ulom", "Oybek"],
+    "togri_javob": 0,
+    "izoh": "Abdulla Qodiriyning 1925-yilda chop etilgan “O‘tkan kunlar” romani o‘zbek romanchiligining tamal toshi hisoblanadi.",
+    "tartib": 1,
+    "faol": 1
+  },
+  {
+    "savol": "“Xamsa” qaysi adib qalamiga mansub?",
+    "variantlar": ["Abdurauf Fitrat", "Alisher Navoiy", "Erkin Vohidov", "Pirimqul Qodirov"],
+    "togri_javob": 1,
+    "izoh": "“Xamsa” besh dostondan iborat bo‘lib, Alisher Navoiy 1483–1485-yillarda yozib tugatgan.",
+    "tartib": 2,
+    "faol": 1
+  },
+  {
+    "savol": "“Shum bola” qissasining muallifi kim?",
+    "variantlar": ["O‘tkir Hoshimov", "Abdulla Oripov", "G‘afur G‘ulom", "Oybek"],
+    "togri_javob": 2,
+    "izoh": "“Shum bola” — G‘afur G‘ulomning bolalik va sarguzashtlar haqidagi mashhur qissasi.",
+    "tartib": 3,
+    "faol": 1
+  },
+  {
+    "savol": "“Yulduzli tunlar” romanida qaysi tarixiy shaxs tasvirlangan?",
+    "variantlar": ["Amir Temur", "Zahiriddin Muhammad Bobur", "Alisher Navoiy", "Husayn Boyqaro"],
+    "togri_javob": 1,
+    "izoh": "Pirimqul Qodirovning “Yulduzli tunlar” romani Bobur siymosi va boburiylar sulolasi tarixiga bag‘ishlangan.",
+    "tartib": 4,
+    "faol": 1
+  },
+  {
+    "savol": "O‘zbekiston Respublikasi madhiyasi matnining muallifi kim?",
+    "variantlar": ["Erkin Vohidov", "Abdulla Oripov", "Cho‘lpon", "Abdulla Qodiriy"],
+    "togri_javob": 1,
+    "izoh": "Madhiya matnini O‘zbekiston xalq shoiri Abdulla Oripov yozgan.",
+    "tartib": 5,
+    "faol": 1
+  }
+]
