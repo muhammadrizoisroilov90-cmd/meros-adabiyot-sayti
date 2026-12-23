@@ -9,6 +9,9 @@ node_modules/
 *.log
 *.zip
 
+# Maxfiy lokal API konfiguratsiyasi (admin token)
+api/config.local.php
+
 # Operatsion tizim fayllari
 .DS_Store
 Thumbs.db

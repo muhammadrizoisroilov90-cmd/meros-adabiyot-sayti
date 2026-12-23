@@ -1306,11 +1306,11 @@
         <div class="quiz-intro">
           <span class="eyebrow"><span class="eyebrow-line"></span>Interaktiv test · <span id="quiz-count">5 savol</span></span>
           <h2 id="quiz-title">Bilimingizni <em>sinab ko‘ring</em></h2>
-          <p>Adiblar, asarlar va adabiy davrlar haqidagi bilimingizni besh savol orqali sinang. Har bir javobdan so‘ng qisqa izoh chiqadi — xato qilsangiz ham o‘rganishda davom etasiz.</p>
+          <p>Adiblar, asarlar va adabiy davrlar haqidagi bilimingizni besh savol orqali sinang. Har bir savolga javob tanlang - test yakunida natija va javoblar tahlili ko'rsatiladi.</p>
           <ul class="quiz-perks">
             <li><span><svg class="icon"><use href="#i-clock"></use></svg></span><div><strong>2 daqiqa</strong><small>qisqa va maroqli</small></div></li>
-            <li><span><svg class="icon"><use href="#i-sparkle"></use></svg></span><div><strong>Darhol natija</strong><small>har bir javobga izoh</small></div></li>
-            <li><span><svg class="icon"><use href="#i-refresh"></use></svg></span><div><strong>Qayta urinish</strong><small>cheksiz imkoniyat</small></div></li>
+            <li><span><svg class="icon"><use href="#i-sparkle"></use></svg></span><div><strong>Aniq natija</strong><small>javoblar tahlili bilan</small></div></li>
+            <li><span><svg class="icon"><use href="#i-refresh"></use></svg></span><div><strong>Qayta urinish</strong><small>yangi imkoniyat</small></div></li>
           </ul>
           <blockquote class="quiz-quote">“Bilim — yagona boylikki, uni o‘g‘irlab bo‘lmaydi.”<span>O‘zbek hikmati</span></blockquote>
         </div>
@@ -1320,6 +1320,11 @@
             <span class="quiz-step" id="quiz-step">Savol 01 / 05</span>
             <div class="quiz-progress" role="progressbar" aria-label="Test jarayoni" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="quiz-progress-bar"></span></div>
             <span class="quiz-score" id="quiz-score">0 ball</span>
+          </div>
+
+          <div class="quiz-identity" id="quiz-identity" hidden>
+            <label for="quiz-user-name">Ismingiz <span>ixtiyoriy — natijada ko‘rinadi</span></label>
+            <input id="quiz-user-name" type="text" maxlength="80" autocomplete="name" placeholder="Masalan: Aziza">
           </div>
 
           <div class="quiz-body" id="quiz-body">
@@ -1338,15 +1343,10 @@
             <p id="quiz-result-text">Siz adabiyot olamini yaxshi bilasiz.</p>
 
             <div class="quiz-save" id="quiz-save-box">
-              <label for="quiz-user-name">Natijani saqlash <span>ismingiz (ixtiyoriy)</span></label>
-              <div class="quiz-save__row">
-                <input id="quiz-user-name" type="text" maxlength="80" autocomplete="name" placeholder="Masalan: Aziza">
-                <button class="btn btn-ghost" id="quiz-save" type="button">
-                  <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Natijani saqlash
-                </button>
-              </div>
               <p class="quiz-save__status" id="quiz-save-status" role="status" aria-live="polite"></p>
             </div>
+
+            <div class="quiz-review" id="quiz-review" hidden aria-label="Javoblar tahlili"></div>
 
             <button class="btn btn-gold" id="quiz-restart" type="button"><svg class="icon"><use href="#i-refresh"></use></svg> Qayta boshlash</button>
           </div>

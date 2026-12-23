@@ -406,17 +406,23 @@
     }
   ];
 
+  var QUIZ_USER_ID_KEY = "meros-foydalanuvchi-id";
   var quizQuestions = quizFallbackQuestions.slice();
+  var quizMode = "static";
   var quizAnswers = [];
   var quizStartedAt = 0;
   var quizIndex = 0;
   var quizScore = 0;
   var quizAnswered = false;
+  var quizMemoryUserId = "";
   var $quizBody = $("#quiz-body");
   var $quizResult = $("#quiz-result");
   var $quizOptions = $("#quiz-options");
   var $quizNext = $("#quiz-next");
   var $quizFeedback = $("#quiz-feedback");
+  var $quizIdentity = $("#quiz-identity");
+  var $quizReview = $("#quiz-review");
+  var $quizRestart = $("#quiz-restart");
 
   function normalizeQuizQuestions(items) {
     if (!$.isArray(items)) return [];
@@ -445,6 +451,32 @@
     return normalized;
   }
 
+  function normalizeApiQuizQuestions(items) {
+    if (!$.isArray(items)) return [];
+    var normalized = [];
+
+    items.forEach(function (item) {
+      if (!item || typeof item !== "object") return;
+
+      var question = item.savol || item.question;
+      var options = item.variantlar || item.options || [];
+      var rawId = item.id;
+      var id = Number(rawId);
+
+      if (!question || !$.isArray(options) || options.length < 2) return;
+      if (rawId === null || rawId === undefined || rawId === "" || !isFinite(id) || id <= 0 || Math.floor(id) !== id) return;
+
+      // Ommaviy API javobida togri_javob va izoh bo‘lmaydi; ular ataylab o‘qilmaydi.
+      normalized.push({
+        id: id,
+        question: String(question),
+        options: options.map(function (option) { return String(option); })
+      });
+    });
+
+    return normalized;
+  }
+
   function fetchQuizJson() {
     return $.ajax({
       url: "data/test-savollari.json",
@@ -462,13 +494,83 @@
 
   function loadQuizQuestions() {
     if (!(window.MerosApi && window.MerosApi.enabled)) {
-      return fetchQuizJson();
+      return fetchQuizJson().then(function (items) {
+        return { mode: "static", questions: items };
+      });
     }
 
     return window.MerosApi.quiz().then(function (items) {
-      var normalized = normalizeQuizQuestions(items);
-      return normalized.length ? normalized : fetchQuizJson();
-    }, fetchQuizJson);
+      var normalized = normalizeApiQuizQuestions(items);
+      if (normalized.length) {
+        return { mode: "api", questions: normalized };
+      }
+      return fetchQuizJson().then(function (fallback) {
+        return { mode: "static", questions: fallback };
+      });
+    }, function () {
+      return fetchQuizJson().then(function (fallback) {
+        return { mode: "static", questions: fallback };
+      });
+    });
+  }
+
+  function createUuidV4() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+      var nativeId = String(window.crypto.randomUUID()).toLowerCase();
+      if (isValidUuidV4(nativeId)) return nativeId;
+    }
+
+    var bytes = new Uint8Array(16);
+    if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+      window.crypto.getRandomValues(bytes);
+    } else {
+      for (var j = 0; j < 16; j += 1) {
+        bytes[j] = Math.floor(Math.random() * 256);
+      }
+    }
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+
+    var hex = [];
+    for (var i = 0; i < 16; i += 1) {
+      hex.push((bytes[i] + 256).toString(16).slice(1));
+    }
+
+    return (
+      hex.slice(0, 4).join("") + "-" +
+      hex.slice(4, 6).join("") + "-" +
+      hex.slice(6, 8).join("") + "-" +
+      hex.slice(8, 10).join("") + "-" +
+      hex.slice(10, 16).join("")
+    ).toLowerCase();
+  }
+
+  function isValidUuidV4(value) {
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(value || ""));
+  }
+
+  function getQuizUserId() {
+    try {
+      var stored = window.localStorage.getItem(QUIZ_USER_ID_KEY);
+      if (isValidUuidV4(stored)) return String(stored).toLowerCase();
+
+      var created = createUuidV4();
+      window.localStorage.setItem(QUIZ_USER_ID_KEY, created);
+      return created;
+    } catch (e) {
+      if (!quizMemoryUserId) quizMemoryUserId = createUuidV4();
+      return quizMemoryUserId;
+    }
+  }
+
+  function quizLetter(index) {
+    return (index >= 0 && index < 26) ? String.fromCharCode(65 + index) : String(index + 1);
+  }
+
+  function formatPercent(value) {
+    var number = Number(value);
+    if (!isFinite(number)) number = 0;
+    return String(Math.round(number * 100) / 100);
   }
 
   function updateQuizLabels() {
@@ -476,6 +578,14 @@
     $("#quiz-total").text("/ " + total);
     $("#quiz-count").text(total + " savol");
     $(".quiz-progress").attr("aria-valuemax", total);
+  }
+
+  function updateQuizScoreLabel() {
+    if (quizMode === "api") {
+      $("#quiz-score").text("— ball").attr("title", "Ball test yakunida serverda hisoblanadi");
+    } else {
+      $("#quiz-score").text(quizScore + " ball").removeAttr("title");
+    }
   }
 
   function renderQuiz() {
@@ -486,7 +596,7 @@
     quizAnswered = false;
 
     $("#quiz-step").text("Savol " + pad(quizIndex + 1) + " / " + pad(total));
-    $("#quiz-score").text(quizScore + " ball");
+    updateQuizScoreLabel();
     $("#quiz-question").text(item.question);
     $("#quiz-progress-bar").css("width", (quizIndex / total) * 100 + "%");
     $(".quiz-progress").attr("aria-valuenow", quizIndex);
@@ -495,7 +605,7 @@
     item.options.forEach(function (option, i) {
       var $option = $(
         '<button class="quiz-option" type="button" data-index="' + i + '">' +
-          '<span class="quiz-option__key">' + "ABCD".charAt(i) + "</span>" +
+          '<span class="quiz-option__key">' + quizLetter(i) + "</span>" +
           "<span class=\"quiz-option__label\"></span></button>"
       );
       $option.find(".quiz-option__label").text(option);
@@ -510,14 +620,36 @@
   }
 
   $quizOptions.on("click", ".quiz-option", function () {
-    if (quizAnswered) return;
-    quizAnswered = true;
+    if (quizMode === "static" && quizAnswered) return;
+
     var $picked = $(this);
     var pickedIndex = Number($picked.data("index"));
     var item = quizQuestions[quizIndex];
-    var isCorrect = pickedIndex === item.answer;
 
-    quizAnswers.push({ id: item.id, tanlov: pickedIndex });
+    if (quizMode === "api") {
+      quizAnswered = true;
+      quizAnswers[quizIndex] = pickedIndex;
+
+      $quizOptions.find(".quiz-option")
+        .removeClass("is-selected is-correct is-wrong is-dimmed")
+        .prop("disabled", false);
+      $picked.addClass("is-selected");
+      $quizOptions.find(".quiz-option").not($picked).addClass("is-dimmed");
+
+      $quizFeedback.empty().append(
+        $("<strong>").text("Javob tanlandi."),
+        document.createTextNode(" To‘g‘riligi va izohi test yakunida serverda aniqlanadi.")
+      );
+
+      $quizNext.prop("disabled", false);
+      $("#quiz-progress-bar").css("width", ((quizIndex + 1) / quizQuestions.length) * 100 + "%");
+      $(".quiz-progress").attr("aria-valuenow", quizIndex + 1);
+      return;
+    }
+
+    quizAnswered = true;
+    var isCorrect = pickedIndex === item.answer;
+    quizAnswers[quizIndex] = pickedIndex;
 
     $quizOptions.find(".quiz-option").each(function () {
       var $option = $(this);
@@ -549,25 +681,21 @@
 
   $quizNext.on("click", function () {
     if (!quizAnswered) return;
+
     if (quizIndex < quizQuestions.length - 1) {
       quizIndex += 1;
       renderQuiz();
       return;
     }
-    showQuizResult();
+
+    if (quizMode === "api") {
+      submitQuizToServer();
+    } else {
+      showStaticQuizResult();
+    }
   });
 
-  function showQuizResult() {
-    var total = quizQuestions.length;
-    var percent = total ? Math.round((quizScore / total) * 100) : 0;
-
-    $quizBody.prop("hidden", true);
-    $quizResult.prop("hidden", false);
-    $("#quiz-ring").css("--score", percent);
-    $("#quiz-final-score").text(quizScore);
-    $("#quiz-total").text("/ " + total);
-    $("#quiz-progress-bar").css("width", "100%");
-
+  function quizResultCopy(percent) {
     var title = "Ajoyib natija!";
     var text = "Siz o‘zbek adabiyotini chuqur bilasiz. Yangi asarlar bilan bilimingizni yanada boyiting.";
     if (percent === 100) {
@@ -583,25 +711,222 @@
       title = "Boshlanish yaxshi!";
       text = "Har bir xato — yangi bilim. Adiblar bo‘limidan boshlab, yana bir bor urinib ko‘ring.";
     }
+    return { title: title, text: text };
+  }
 
-    $("#quiz-result-title").text(title);
-    $("#quiz-result-text").text(text);
-    $("#quiz-step").text("Yakunlandi · " + quizScore + " / " + total);
+  function applyQuizResultVisual(score, total, percent) {
+    var safePercent = Number(percent);
+    if (!isFinite(safePercent)) safePercent = 0;
 
-    var canSave = window.MerosApi && window.MerosApi.enabled;
-    $("#quiz-save").prop("disabled", !canSave);
+    $quizBody.prop("hidden", true);
+    $quizResult.prop("hidden", false);
+    $quizIdentity.prop("hidden", true);
+    $("#quiz-ring").css("--score", safePercent);
+    $("#quiz-final-score").text(String(score));
+    $("#quiz-total").text("/ " + total);
+    $("#quiz-progress-bar").css("width", "100%");
+    $(".quiz-progress").attr("aria-valuenow", total);
+
+    var copy = quizResultCopy(safePercent);
+    $("#quiz-result-title").text(copy.title);
+    $("#quiz-result-text").text(copy.text);
+    $("#quiz-step").text("Yakunlandi · " + score + " / " + total);
+  }
+
+  function showStaticQuizResult() {
+    var total = quizQuestions.length;
+    var percent = total ? Math.round((quizScore / total) * 100) : 0;
+
+    $quizReview.prop("hidden", true).empty();
+    applyQuizResultVisual(quizScore, total, percent);
+    $("#quiz-score").text(quizScore + " ball").removeAttr("title");
+    $quizRestart.prop("disabled", false);
     $("#quiz-save-status").removeClass("is-ok is-error").text(
-      canSave ? "" : "Natijani serverga saqlash uchun saytni PHP server orqali oching."
+      "Natijani serverga saqlash va javoblar tahlilini ko‘rish uchun saytni PHP/MySQL server orqali oching."
     );
   }
 
-  $("#quiz-restart").on("click", function () {
+  function setQuizResultLoading() {
+    $quizBody.prop("hidden", true);
+    $quizResult.prop("hidden", false);
+    $quizIdentity.prop("hidden", true);
+    $quizReview.prop("hidden", true).empty();
+    $("#quiz-ring").css("--score", 0);
+    $("#quiz-final-score").text("…");
+    $("#quiz-total").text("/ " + quizQuestions.length);
+    $("#quiz-progress-bar").css("width", "100%");
+    $(".quiz-progress").attr("aria-valuenow", quizQuestions.length);
+    $("#quiz-result-title").text("Natija hisoblanmoqda...");
+    $("#quiz-result-text").text("Javoblaringiz serverda tekshirilmoqda va saqlanmoqda.");
+    $("#quiz-step").text("Yuborilmoqda...");
+    $("#quiz-save-status").removeClass("is-ok is-error").text("Server bilan aloqa...");
+    $quizRestart.prop("disabled", true);
+  }
+
+  function showApiQuizError(message) {
+    $quizBody.prop("hidden", true);
+    $quizResult.prop("hidden", false);
+    $quizIdentity.prop("hidden", true);
+    $quizReview.prop("hidden", true).empty();
+    $("#quiz-ring").css("--score", 0);
+    $("#quiz-final-score").text("—");
+    $("#quiz-total").text("/ " + quizQuestions.length);
+    $("#quiz-result-title").text("Natijani saqlab bo‘lmadi");
+    $("#quiz-result-text").text("Javoblaringiz serverda baholanmadi. Sababini o‘qib, qayta urinib ko‘ring.");
+    $("#quiz-step").text("Xatolik");
+    $("#quiz-save-status").removeClass("is-ok is-error").addClass("is-error").text(
+      message || "Serverda xatolik yuz berdi."
+    );
+    $("#quiz-score").text("— ball").removeAttr("title");
+    $quizRestart.prop("disabled", false);
+  }
+
+  function renderQuizReview(details) {
+    $quizReview.empty();
+
+    if (!$.isArray(details) || !details.length) {
+      $quizReview.prop("hidden", true);
+      return;
+    }
+
+    $quizReview.append($("<h4 class='quiz-review__title'>").text("Javoblar tahlili"));
+    var $list = $("<ol class='quiz-review__list'>");
+
+    details.forEach(function (detail, index) {
+      var isCorrect = !!detail.togri;
+      var variants = $.isArray(detail.variantlar) ? detail.variantlar : [];
+      var chosen = detail.tanlov;
+      var correct = Number(detail.togri_javob);
+      var $item = $("<li class='quiz-review__item'>").addClass(isCorrect ? "is-correct" : "is-wrong");
+      var $head = $("<div class='quiz-review__head'>");
+
+      $head.append($("<span class='quiz-review__num'>").text(pad(index + 1)));
+      $head.append($("<span class='quiz-review__question'>").text(
+        String(detail.savol || ("Savol #" + (detail.savol_id || index + 1)))
+      ));
+      $head.append($("<span class='quiz-review__badge'>").text(isCorrect ? "To‘g‘ri" : "Xato"));
+      $item.append($head);
+
+      var yourText = "Javob berilmagan";
+      if (chosen !== null && chosen !== undefined && variants[chosen] !== undefined) {
+        yourText = quizLetter(Number(chosen)) + ". " + String(variants[chosen]);
+      }
+      var correctText = variants[correct] !== undefined
+        ? quizLetter(correct) + ". " + String(variants[correct])
+        : "—";
+
+      $item.append(
+        $("<p class='quiz-review__line'>").append(
+          $("<strong>").text("Sizning javobingiz: "),
+          document.createTextNode(yourText)
+        )
+      );
+      $item.append(
+        $("<p class='quiz-review__line'>").append(
+          $("<strong>").text("To‘g‘ri javob: "),
+          document.createTextNode(correctText)
+        )
+      );
+
+      if (detail.izoh) {
+        $item.append($("<p class='quiz-review__note'>").text(String(detail.izoh)));
+      }
+
+      $list.append($item);
+    });
+
+    $quizReview.append($list).prop("hidden", false);
+  }
+
+  function collectApiAnswers() {
+    var answers = [];
+
+    for (var i = 0; i < quizQuestions.length; i += 1) {
+      var item = quizQuestions[i];
+      var choice = quizAnswers[i];
+
+      if (item.id === null || item.id === undefined) return null;
+      if (typeof choice !== "number" || !isFinite(choice)) return null;
+
+      answers.push({ savol_id: item.id, tanlov: choice });
+    }
+
+    return answers.length ? answers : null;
+  }
+
+  function submitQuizToServer() {
+    if (!(window.MerosApi && window.MerosApi.enabled)) {
+      showApiQuizError("API mavjud emas. Sahifani PHP/MySQL server orqali oching.");
+      return;
+    }
+
+    var answers = collectApiAnswers();
+    if (!answers) {
+      showApiQuizError("Ba’zi savollarga javob berilmagan. Qaytadan urinib ko‘ring.");
+      return;
+    }
+
+    setQuizResultLoading();
+
+    var payload = {
+      foydalanuvchi_id: getQuizUserId(),
+      ism: $.trim(String($("#quiz-user-name").val() || "")),
+      javoblar: answers,
+      sarflangan_vaqt: Math.max(0, Math.round((Date.now() - quizStartedAt) / 1000))
+    };
+
+    window.MerosApi.saveResult(payload).done(function (saved) {
+      var total = Number(saved && saved.jami) || quizQuestions.length;
+      var score = Number(saved && saved.ball) || 0;
+      var percent = saved && saved.foiz !== null && saved.foiz !== undefined && isFinite(Number(saved.foiz))
+        ? Number(saved.foiz)
+        : (total ? Math.round((score / total) * 100) : 0);
+
+      quizScore = score;
+      applyQuizResultVisual(score, total, percent);
+      $("#quiz-score").text(score + " / " + total).removeAttr("title");
+      renderQuizReview(saved && saved.javoblar);
+      $("#quiz-save-status").removeClass("is-error").addClass("is-ok").text(
+        "Natija serverda hisoblandi va saqlandi: " + score + " / " + total + " (" + formatPercent(percent) + "%)."
+      );
+      $quizRestart.prop("disabled", false);
+
+      try {
+        window.localStorage.setItem("meros-last-result", JSON.stringify({
+          ball: score,
+          jami: total,
+          foiz: percent,
+          foydalanuvchi_id: saved && saved.foydalanuvchi_id ? saved.foydalanuvchi_id : getQuizUserId(),
+          sana: new Date().toISOString()
+        }));
+      } catch (e) {
+        /* jim */
+      }
+    }).fail(function (error) {
+      var message = error && error.message ? error.message : "Natijani saqlab bo‘lmadi.";
+      if (error && error.code === "rate_limited") {
+        message = "Urinishlar chegarasi tugadi. " + message;
+      }
+      showApiQuizError(message);
+    });
+  }
+
+  $quizRestart.on("click", function () {
+    if ($(this).prop("disabled")) return;
+
     quizIndex = 0;
     quizScore = 0;
     quizAnswers = [];
     quizStartedAt = Date.now();
     $quizResult.prop("hidden", true);
+    $quizReview.prop("hidden", true).empty();
     $quizBody.prop("hidden", false);
+    $quizIdentity.prop("hidden", quizMode !== "api");
+    $("#quiz-save-status").removeClass("is-ok is-error").text("");
+    $("#quiz-final-score").text("0");
+    $("#quiz-total").text("/ " + (quizQuestions.length || 1));
+    $("#quiz-ring").css("--score", 0);
+    $(this).prop("disabled", false);
     renderQuiz();
   });
 
@@ -613,55 +938,15 @@
     }
   });
 
-  $("#quiz-save").on("click", function () {
-    if (!(window.MerosApi && window.MerosApi.enabled)) return;
-
-    var $button = $(this);
-    var name = $.trim(String($("#quiz-user-name").val() || ""));
-    var allHaveIds = quizQuestions.every(function (q) {
-      return q.id !== null && q.id !== undefined;
-    });
-    var answers = quizAnswers.map(function (entry) {
-      return allHaveIds ? { savol_id: entry.id, tanlov: entry.tanlov } : entry.tanlov;
-    });
-    var payload = {
-      ism: name,
-      javoblar: answers,
-      sarflangan_vaqt: Math.max(0, Math.round((Date.now() - quizStartedAt) / 1000))
-    };
-
-    $button.prop("disabled", true);
-    $("#quiz-save-status").removeClass("is-ok is-error").text("Saqlanmoqda...");
-
-    window.MerosApi.saveResult(payload).done(function (saved) {
-      $("#quiz-save-status").addClass("is-ok").text(
-        "Natija saqlandi: " + saved.ball + " / " + saved.jami + " (" + saved.foiz + "%)."
-      );
-
-      try {
-        window.localStorage.setItem("meros-last-result", JSON.stringify({
-          ball: saved.ball,
-          jami: saved.jami,
-          foiz: saved.foiz,
-          sana: new Date().toISOString()
-        }));
-      } catch (e) {
-        /* jim */
-      }
-    }).fail(function (error) {
-      $("#quiz-save-status").addClass("is-error").text(
-        error && error.message ? error.message : "Natijani saqlab bo‘lmadi."
-      );
-      $button.prop("disabled", false);
-    });
-  });
-
   function initQuiz() {
     $("#quiz-question").text("Savollar yuklanmoqda...");
     $("#quiz-step").text("Savol yuklanmoqda...");
     $("#quiz-score").text("0 ball");
     $quizOptions.empty();
     $quizNext.prop("disabled", true);
+    $quizResult.prop("hidden", true);
+    $quizReview.prop("hidden", true).empty();
+    $quizIdentity.prop("hidden", true);
 
     try {
       var savedName = window.localStorage.getItem("meros-quiz-name");
@@ -670,20 +955,35 @@
       /* jim */
     }
 
-    loadQuizQuestions().done(function (items) {
-      quizQuestions = items.length ? items : quizFallbackQuestions.slice();
+    loadQuizQuestions().done(function (result) {
+      quizMode = result && result.mode === "api" ? "api" : "static";
+      quizQuestions = result && result.questions && result.questions.length
+        ? result.questions
+        : quizFallbackQuestions.slice();
+
+      if (quizMode === "api" && !quizQuestions.every(function (q) {
+        return q.id !== null && q.id !== undefined;
+      })) {
+        quizMode = "static";
+        quizQuestions = quizFallbackQuestions.slice();
+      }
+
       quizIndex = 0;
       quizScore = 0;
       quizAnswers = [];
       quizStartedAt = Date.now();
+      $quizIdentity.prop("hidden", quizMode !== "api");
+      if (quizMode === "api") getQuizUserId();
       updateQuizLabels();
       renderQuiz();
     }).fail(function () {
+      quizMode = "static";
       quizQuestions = quizFallbackQuestions.slice();
       quizIndex = 0;
       quizScore = 0;
       quizAnswers = [];
       quizStartedAt = Date.now();
+      $quizIdentity.prop("hidden", true);
       updateQuizLabels();
       renderQuiz();
     });

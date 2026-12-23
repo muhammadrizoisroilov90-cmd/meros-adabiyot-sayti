@@ -8,7 +8,7 @@
 - 16 ta kitob muqovasi, har biri uchun 4 betlik PDF ma’lumotnoma. Har bir kartada asar davri, asosiy mavzular va “nega o‘qish kerak” izohi ko‘rsatilgan.
 - Har bir kitobning **muqovasi** yoki ostidagi **“PDF yuklab olish”** tugmasi orqali mos PDF’ni yuklab olish.
 - Adiblarni davr bo‘yicha filtrlash va ism bo‘yicha qidirish.
-- 5 savolli interaktiv test, darhol izoh va natija; PHP backend ishlaganda savollar API’dan olinadi va natijani ism bilan serverga saqlash mumkin.
+- 5 savolli interaktiv test; PHP/MySQL backend ishlaganda savollar ommaviy API’dan javoblarsiz olinadi, ball serverda hisoblanadi, natija bazaga saqlanadi va yakunda har bir javob tahlili (`izoh` bilan) ko‘rsatiladi. GitHub Pages’da test statik JSON asosida ishlaydi.
 - **PHP OOP + MySQL backend:** adiblar, asarlar, test savollari va test natijalari uchun JSON API hamda `admin.html` boshqaruv paneli (to‘liq CRUD, statistika).
 - jQuery + AJAX asosidagi “Qo‘shimcha o‘quv materiallari” bo‘limi: loading, empty va 404 holatlari.
 - HTML, CSS, JavaScript, jQuery, JSON va AJAX fayllarini ko‘rsatuvchi VS Code uslubidagi kod oynasi.
@@ -59,26 +59,38 @@ Sayt statik ko‘rinishda ham, PHP/MySQL backend bilan ham ishlay oladi. Backend
 | `adiblar` | 33 nafar adib: ism, yillar, davr, kasb, qisqa/batafsil tavsif, iqtibos, asarlar va faktlar (JSON). |
 | `asarlar` | 16 ta asar: nom, muallif, yil, janr, annotatsiya, davr, mavzular (JSON), “nega o‘qish”, PDF fayl va `qoshimcha` (JSON). |
 | `test_savollari` | Test savollari: savol matni, `variantlar` (JSON massiv), `togri_javob` indeksi, izoh, tartib, faollik. |
-| `test_natijalari` | Saqlangan test natijalari: ism, ball, jami, foiz, `javoblar` (JSON), sarflangan vaqt, sana. |
+| `test_natijalari` | Saqlangan test natijalari: `foydalanuvchi_id` (UUID v4), ism, server hisoblagan ball, jami, foiz, `javoblar` (JSON tahlil), sarflangan vaqt, sana. |
+| `test_urinishlari` | Natija saqlashga qilingan har bir urinish (muvaffaqiyatli va rad etilgan): foydalanuvchi UUID, IP manzil, holat, vaqt — urinishlarni cheklash uchun. |
 
 Qo‘shimcha ravishda `v_test_statistika` ko‘rinishi urinishlar soni, o‘rtacha ball/foiz va eng yaxshi/past ballni hisoblaydi.
+
+> **Muhim:** GitHub Pages faqat statik saytni xizmat qiladi — u PHP yoki MySQL bajarmaydi, shuning uchun API, admin panel va natijalarni bazaga saqlash faqat XAMPP kabi PHP/MySQL muhitida ishlaydi.
 
 ### Talablar
 
 - PHP **8.1+** (`pdo_mysql` kengaytmasi yoqilgan bo‘lishi kerak)
-- MySQL **8.0+** yoki MariaDB **10.5+**
+- MySQL **8.0+** yoki MariaDB **10.4+** (XAMPP 8.2.12 tarkibidagi MariaDB 10.4.32’da tekshirilgan)
 - Apache 2.4 (`mod_rewrite` bilan) yoki PHP’ning ichki serveri (`php -S`)
 
 ### 1. Ma’lumotlar bazasini yaratish
 
 ```bash
-mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS meros CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
-mysql -u root -p meros < database/schema.sql
+mysql -u root -p < database/schema.sql
 mysql -u root -p meros < database/seed.sql
 ```
 
-- `database/schema.sql` — jadvallar, indekslar va statistika ko‘rinishi.
+- `database/schema.sql` — `meros` bazasi, jadvallar (`test_urinishlari` bilan), indekslar va statistika ko‘rinishi.
 - `database/seed.sql` — 33 adib, 16 asar va 5 savolning boshlang‘ich ma’lumotlari (`ON DUPLICATE KEY UPDATE` bilan idempotent).
+
+Mavjud (eski) bazani yangilash uchun migratsiyani bir marta qo‘llang — u ma’lumotlarni o‘chirmaydi:
+
+```bash
+mysql -u root -p meros < database/migrations/001_security_hardening.sql
+```
+
+Migratsiya `test_natijalari` jadvaliga `foydalanuvchi_id` ustuni/indeksini qo‘shadi va `test_urinishlari` jadvalini yaratadi. Yangi bazada `schema.sql` allaqachon shu tuzilmani beradi, migratsiya kerak emas.
+
+**XAMPP (Windows) da import:** XAMPP Control Panel’da MySQL’ni ishga tushiring, so‘ng phpMyAdmin → **Import** orqali avval `database/schema.sql`, keyin `database/seed.sql` faylini yuklang (yoki `cmd` orqali `C:\xampp\mysql\bin\mysql.exe -u root < database\schema.sql` va keyin `C:\xampp\mysql\bin\mysql.exe -u root meros < database\seed.sql`). PowerShell’da `<` yo‘naltirish ishlamaydi — `cmd /c` yoki phpMyAdmin’dan foydalaning.
 
 Seed faylini JSON manbalardan qayta yaratish:
 
@@ -90,7 +102,7 @@ Skript `data/adiblar.json`, `data/asarlar.json` va `data/test-savollari.json` fa
 
 ### 2. Konfiguratsiya
 
-`api/config.php` standart qiymatlarni qaytaradi; ularni muhit o‘zgaruvchilari orqali o‘zgartirish mumkin:
+`api/config.php` standart qiymatlarni qaytaradi; ularni muhit o‘zgaruvchilari yoki git’ga qo‘shilmaydigan `api/config.local.php` fayli orqali o‘zgartirish mumkin:
 
 | O‘zgaruvchi | Standart | Izoh |
 |---|---|---|
@@ -99,16 +111,39 @@ Skript `data/adiblar.json`, `data/asarlar.json` va `data/test-savollari.json` fa
 | `MEROS_DB_NAME` | `meros` | Baza nomi |
 | `MEROS_DB_USER` | `root` | Foydalanuvchi |
 | `MEROS_DB_PASS` | bo‘sh | Parol |
-| `MEROS_ADMIN_TOKEN` | `meros-admin-2026` | Admin yozuvlari uchun token — **productionda albatta o‘zgartiring** |
+| `MEROS_ADMIN_TOKEN` | **yo‘q** | Majburiy maxfiy admin token: kamida 32 belgi, bo‘sh joysiz. Sozlanmasa admin amallari 503 `admin_not_configured` bilan yopiladi. |
+| `MEROS_RESULT_USER_LIMIT` | `5` | Bitta foydalanuvchi UUID uchun natija saqlash urinishlari chegarasi |
+| `MEROS_RESULT_USER_WINDOW` | `600` | Foydalanuvchi urinishlari oynasi (soniya) |
+| `MEROS_RESULT_IP_LIMIT` | `20` | Bitta IP manzil uchun urinishlar chegarasi |
+| `MEROS_RESULT_IP_WINDOW` | `600` | IP urinishlari oynasi (soniya) |
 | `MEROS_ALLOWED_ORIGINS` | localhost manzillari | CORS uchun ruxsat etilgan origin’lar (vergul bilan) |
 | `MEROS_TIMEZONE` | `Asia/Tashkent` | Vaqt zonasi (PHP timezone ID yoki `+05:00` offset) |
 | `MEROS_DEBUG` | `0` | `1` bo‘lsa 500 xatoliklar matni ko‘rinadi |
+
+**Admin tokenini sozlash (ochiq standart token ishlatilmaydi):**
+
+1. Kamida 32 belgili tasodifiy token yarating:
+
+   ```powershell
+   php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"
+   ```
+
+   yoki PowerShell’da:
+
+   ```powershell
+   [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
+   ```
+
+2. `api/config.local.example.php` faylini `api/config.local.php` nomi bilan nusxalang va `admin_token` qiymatiga tokenni yozing. Bu fayl `.gitignore` orqali git’ga qo‘shilmaydi, `api/.htaccess` esa unga Apache’dan to‘g‘ridan-to‘g‘ri kirishni yopadi.
+3. Muqobil: `MEROS_ADMIN_TOKEN` muhit o‘zgaruvchisini o‘rnating (u lokal fayldan ustun turadi).
+
+Token 32 belgidan qisqa bo‘lsa, bo‘sh joy/tab/satr ko‘chirishni o‘z ichiga olsa yoki umuman sozlanmagan bo‘lsa — barcha admin yozuv amallari **503 `admin_not_configured`** bilan rad etiladi. Noto‘g‘ri yoki ko‘rsatilmagan token **401 `unauthorized`** oladi.
 
 PowerShell’da muhit o‘zgaruvchilari bilan ishga tushirish misoli:
 
 ```powershell
 $env:MEROS_DB_PASS = "sizning_parolingiz"
-$env:MEROS_ADMIN_TOKEN = "kuchli-maxfiy-token"
+$env:MEROS_ADMIN_TOKEN = (php -r "echo bin2hex(random_bytes(32));")
 php -S 127.0.0.1:8000
 ```
 
@@ -116,9 +151,9 @@ So‘ng brauzerda:
 
 - Sayt: `http://127.0.0.1:8000/index.html`
 - Admin panel: `http://127.0.0.1:8000/admin.html`
-- API holati: `http://127.0.0.1:8000/api/index.php?resource=health`
+- API holati: `http://127.0.0.1:8000/api/index.php?resource=health` (`admin_configured` maydoni admin token sozlanganini ko‘rsatadi)
 
-Apache’da loyiha ildizini document root qilib ko‘rsating. `api/.htaccess` `mod_rewrite` yoqilganda qisqa URL’larni qo‘llaydi (`/api/adiblar`, `/api/adiblar/5`, `/api/adiblar/navoiy`). `api/src/.htaccess` va `database/.htaccess` klass hamda SQL fayllariga to‘g‘ridan-to‘g‘ri kirishni yopadi. `php -S` bilan ishlaganda `.htaccess` o‘qilmaydi — `api/index.php?resource=...` ko‘rinishidagi URL’lardan foydalaning (frontend aynan shunday ishlaydi).
+Apache’da loyiha ildizini document root qilib ko‘rsating. Ildizdagi `.htaccess` papka ro‘yxatini (`Options -Indexes`) hamda `.git`, `.vscode`, `.gitignore` kabi yashirin fayl-papkalarni, `tools/` va `README.md` faylini tashqaridan ochishni yopadi. `api/.htaccess` `mod_rewrite` yoqilganda qisqa URL’larni qo‘llaydi (`/api/adiblar`, `/api/adiblar/5`, `/api/adiblar/navoiy`), `api/src/.htaccess` va `database/.htaccess` klass hamda SQL fayllariga, `api/.htaccess` esa `config.local.php` fayliga to‘g‘ridan-to‘g‘ri kirishni to‘sadi (Apache’da ular 403 qaytaradi). `php -S` bilan ishlaganda `.htaccess` o‘qilmaydi — `api/index.php?resource=...` ko‘rinishidagi URL’lardan foydalaning (frontend aynan shunday ishlaydi).
 
 ### 3. API endpointlari
 
@@ -135,19 +170,22 @@ Barcha javoblar yagona formatda: muvaffaqiyatda `{ "ok": true, "data": ..., "met
 | `GET` | `api/index.php?resource=asarlar` | Asarlar ro‘yxati (`q`, `janr`, `muallif`, `order`, `dir`) | ochiq |
 | `GET` | `api/index.php?resource=asarlar&slug=xamsa` yoki `&id=1` | Bitta asar | ochiq |
 | `POST`/`PUT`/`DELETE` | `api/index.php?resource=asarlar` | Asar CRUD | admin |
-| `GET` | `api/index.php?resource=test-savollari` | Faol savollar (`all=1` + token — barchasi) | ochiq / admin |
+| `GET` | `api/index.php?resource=test-savollari` | Ommaviy faol savollar: faqat `id`, `savol`, `variantlar`, `tartib` (javob va izohsiz). `all=1` + token — admin uchun barcha maydonlar | ochiq / admin |
 | `POST`/`PUT`/`DELETE` | `api/index.php?resource=test-savollari` | Savol CRUD | admin |
 | `POST` | `api/index.php?resource=test-natijalari` | Natijani saqlash (ball serverda hisoblanadi) | ochiq |
 | `GET` | `api/index.php?resource=test-natijalari&stats=1` yoki `resource=stats` | Statistika | admin |
 | `GET` | `api/index.php?resource=test-natijalari` | Natijalar (`q`, `from`, `to`, `limit`, `offset`) | admin |
 | `DELETE` | `api/index.php?resource=test-natijalari&id=1` | Natijani o‘chirish | admin |
 
-**Admin himoyasi:** yozuv amallari `X-Admin-Token: <token>` sarlavhasini talab qiladi (`Authorization: Bearer <token>` ham qabul qilinadi). Token `hash_equals()` bilan tekshiriladi. Admin panel tokenni faqat `sessionStorage`da saqlaydi.
+**Admin himoyasi:** yozuv amallari `X-Admin-Token: <token>` sarlavhasini talab qiladi (`Authorization: Bearer <token>` ham qabul qilinadi; URL’dagi `?token=` **qabul qilinmaydi**). Token `hash_equals()` bilan tekshiriladi va kamida 32 belgili, bo‘sh joysiz sozlangan maxfiy qiymat bo‘lishi shart. Standart/ochiq token yo‘q: sozlanmagan yoki juda qisqa token bo‘lsa, admin amallari `503 admin_not_configured` bilan yopiladi; noto‘g‘ri token `401 unauthorized` qaytaradi. Admin panel tokenni faqat `sessionStorage`da saqlaydi.
+
+**Ommaviy test savollari:** `GET ...?resource=test-savollari` javobida `togri_javob` va `izoh` umuman qaytmaydi. Ommaviy so‘rovda `q`, `order`, `dir` kabi parametrlar e’tiborsiz qoldiriladi (javob yoki izohni bilvosita aniqlashga yo‘l qo‘ymaslik uchun). To‘liq savollar faqat `all=1` va haqiqiy admin tokeni bilan olinadi.
 
 **Natija yuborish misoli** (`POST api/index.php?resource=test-natijalari`):
 
 ```json
 {
+  "foydalanuvchi_id": "6f1c2a9e-3b4d-4c5e-8f01-23456789abcd",
   "ism": "Aziza",
   "javoblar": [
     { "savol_id": 1, "tanlov": 0 },
@@ -157,19 +195,27 @@ Barcha javoblar yagona formatda: muvaffaqiyatda `{ "ok": true, "data": ..., "met
 }
 ```
 
-Server faol savollarni bazadan oladi, har bir `tanlov`ni `togri_javob` bilan solishtiradi, `ball`, `jami`, `foiz` va batafsil `javoblar`ni o‘zi hisoblab saqlaydi. Mijoz yuborgan ballga ishonilmaydi. `javoblar` massiv yoki `{ "savol_id": tanlov }` obyekti ko‘rinishida ham qabul qilinadi.
+Server faol savollarni bazadan oladi, har bir `tanlov`ni `togri_javob` bilan solishtiradi, `ball`, `jami`, `foiz` va batafsil `javoblar`ni (savol, variantlar, tanlov, to‘g‘ri javob, `izoh`) o‘zi hisoblab saqlaydi. Mijoz yuborgan `ball`, `jami`, `foiz` maydonlari e’tiborga olinmaydi; ularsiz ham, javobsiz esa umuman natija qabul qilinmaydi. `javoblar` obyektlar ro‘yxati, `{ "savol_id": tanlov }` obyekti yoki savollar tartibidagi oddiy ro‘yxat ko‘rinishida bo‘lishi mumkin.
+
+Validatsiya va cheklovlar:
+
+- `foydalanuvchi_id` — qat’iy **UUID v4** (frontend uni `localStorage`dagi `meros-foydalanuvchi-id` kalitida saqlaydi). Yo‘q yoki noto‘g‘ri bo‘lsa — `422 validation_error`.
+- `javoblar` bo‘sh bo‘lsa, savol ID musbat butun son bo‘lmasa, savol faol bo‘lmasa, bir savol takrorlansa yoki `tanlov` kasr son / mantiqiy qiymat / noto‘g‘ri matn bo‘lsa — `422 validation_error`. `tanlov` shu savolning haqiqiy `variantlar` sonidan kichik bo‘lishi shart (`0..N-1`).
+- Natija saqlash urinishlari (muvaffaqiyatli va rad etilgan) `test_urinishlari` jadvalida qayd etiladi. Standart cheklov: bitta UUID uchun 10 daqiqada **5** urinish, bitta IP (`REMOTE_ADDR`, `X-Forwarded-For`ga ishonilmaydi) uchun 10 daqiqada **20** urinish. Oshsa — `429 rate_limited`, `Retry-After` sarlavhasi va `details.retry_after` qaytadi. Limitlar `MEROS_RESULT_*` muhit o‘zgaruvchilari orqali sozlanadi.
+- Faol savollar umuman bo‘lmasa — `409 test_unavailable`.
 
 ### 4. Kod tuzilishi (PHP OOP)
 
 | Fayl | Vazifasi |
 |---|---|
-| `api/index.php` | Front controller: CORS, marshrutlash, JSON tanani o‘qish, endpointlar. |
-| `api/bootstrap.php` | Konfiguratsiya, avtoyuklash (`spl_autoload_register`), xatoliklar handleri. |
-| `api/config.php` | DB, token, CORS va boshqa sozlamalar. |
+| `api/index.php` | Front controller: CORS, marshrutlash, JSON tanani o‘qish, endpointlar, `REMOTE_ADDR` asosidagi `client_ip()` va ommaviy savollar proyeksiyasi. |
+| `api/bootstrap.php` | Konfiguratsiya, avtoyuklash (`spl_autoload_register`), xatoliklar handleri, rate-limit sozlamalarini uzatish. |
+| `api/config.php` | DB, token (muhit yoki `config.local.php`), rate-limit, CORS va boshqa sozlamalar. |
+| `api/config.local.example.php` | Git’ga qo‘shilmaydigan `api/config.local.php` uchun namuna (ataylab qisqa `CHANGE_ME` bilan). |
 | `api/src/Database.php` | PDO singleton, `utf8mb4`, `ERRMODE_EXCEPTION`. |
 | `api/src/BaseModel.php` | Umumiy CRUD: oq ro‘yxat (`fillable`), filtr/qidiruv/tartiblash/sahifalash, JSON ustunlar, validatsiya, 1062 xatolikni 409 ga aylantirish. |
-| `api/src/Adib.php`, `Asar.php`, `TestSavol.php`, `TestNatija.php` | Model klasslari; `TestNatija` ballni serverda qayta hisoblaydi va statistika beradi. |
-| `api/src/Auth.php` | `X-Admin-Token` / Bearer tekshiruvi. |
+| `api/src/Adib.php`, `Asar.php`, `TestSavol.php`, `TestNatija.php` | Model klasslari; `TestSavol::toPublic()` javob va izohni yashiradi; `TestNatija` ballni serverda qayta hisoblaydi, javoblarni qat’iy tekshiradi, urinishlarni cheklaydi va statistika beradi. |
+| `api/src/Auth.php` | Kuchli admin tokenini tekshirish (`X-Admin-Token` / Bearer), sozlanmaganlikda 503 va `hash_equals()`. |
 | `api/src/Response.php` | Yagona JSON javob formati. |
 | `api/src/ApiException.php` | HTTP status va `details` bilan boshqariladigan xatolik. |
 
@@ -180,17 +226,35 @@ Barcha SQL so‘rovlar PDO prepared statement orqali bajariladi; jadval/ustun no
 - `assets/js/api.js` — yengil API mijozi. `*.github.io` va `file:` protokolida API butunlay o‘chiriladi, shuning uchun GitHub Pages’dagi statik sayt avvalgidek JSON fayllardan ishlaydi va konsolda tarmoq xatolari chiqmaydi.
 - Backend mavjud bo‘lganda (`MerosApi.enabled === true`):
   - adib modali ma’lumotni API’dan (`adiblar`), xato bo‘lsa `data/adiblar.json` dan oladi;
-  - test savollari API’dan (`test-savollari`) olinadi, `jami` va progress shkalasi savollar soniga moslashadi;
-  - test natijasini “Natijani saqlash” tugmasi bilan serverga yuborish mumkin;
+  - test savollari API’dan (`test-savollari`) javob va izohlarsiz olinadi, `jami` va progress shkalasi savollar soniga moslashadi;
+  - test paytida variant tanlanganda faqat “tanlandi” holati ko‘rinadi (erta javob oshkor bo‘lmaydi); test yakunida javoblar avtomatik ravishda serverga yuboriladi, server hisoblagan ball/foiz va har bir savol tahlili (`izoh` bilan) ko‘rsatiladi;
+  - foydalanuvchi UUID’si `localStorage`da (`meros-foydalanuvchi-id`) saqlanadi; ism ixtiyoriy maydon test kartasi ichida ko‘rsatiladi;
   - asar kartalari (`data-book-id`) API’dagi `asarlar` bilan sinxronlanadi.
-- `admin.html` + `assets/js/admin.js` + `assets/css/admin.css` — token orqali kirish, adiblar/asarlar/savollar uchun jadval, qidiruv, qo‘shish/tahrirlash/o‘chirish, natijalar ro‘yxati va statistika.
+- Statik rejimda (GitHub Pages yoki API mavjud bo‘lmaganda) test `data/test-savollari.json` asosida avvalgidek darhol izoh bilan ishlaydi va natijani serverga saqlash mumkin emasligini bildiradi.
+- `admin.html` + `assets/js/admin.js` + `assets/css/admin.css` — token orqali kirish, adiblar/asarlar/savollar uchun jadval, qidiruv, qo‘shish/tahrirlash/o‘chirish, natijalar ro‘yxati (foydalanuvchi UUID ustuni bilan) va statistika. Token sozlanmagan bo‘lsa, health javobidagi `admin_configured: false` sababli kirish formasi o‘chiriladi.
 
 > **Muhim:** GitHub Pages faqat statik fayllarni xizmat qiladi va PHP’ni bajarmaydi. Jonli sayt `https://muhammadrizoisroilov90-cmd.github.io/meros-adabiyot-sayti/` da backend’siz ishlaydi; `admin.html` va API faqat PHP/MySQL o‘rnatilgan serverda (lokal yoki hostingda) ishlaydi.
+
+### 6. XAMPP’da tekshirish natijalari
+
+Quyidagi tekshiruvlar **XAMPP 8.2.12** (Apache 2.4.58 + PHP 8.2.12 + MariaDB 10.4.32) da, loyiha ildizi `DocumentRoot` qilib ko‘rsatilgan holda amalda o‘tkazildi:
+
+- **SQL import:** `database/schema.sql` va `database/seed.sql` muvaffaqiyatli import qilindi — 33 adib, 16 asar, 5 test savoli, bo‘sh `test_natijalari` va `test_urinishlari`, `foydalanuvchi_id` ustuni va indeksi mavjud.
+- **Migratsiya:** eski sxema nusxasida `database/migrations/001_security_hardening.sql` qo‘llanib, mavjud natija saqlanib qoldi va yangi ustun/indeks/jadval qo‘shildi.
+- **Admin panel va CRUD:** `admin.html` da ochiq eski token rad etildi (401), 64 belgili tasodifiy token bilan kirish ishladi; adib CRUD API orqali, test savolini qo‘shish/tahrirlash/o‘chirish esa admin panelning brauzer interfeysida ham tekshirildi.
+- **Natija bazada:** brauzerda 5 savollik test topshirilganda javoblar `POST ...?resource=test-natijalari` orqali yuborildi; server 3/5 (60%) hisoblab, natijani `foydalanuvchi_id` (UUID v4), `javoblar` tahlili va `izoh` bilan `test_natijalari` jadvaliga saqladi; admin panel “Natijalar” bo‘limida qator ko‘rindi.
+- **Noto‘g‘ri so‘rovlar:** javobsiz/soxta `ball`, kasr yoki diapazondan tashqari `tanlov`, noto‘g‘ri UUID, noma’lum yoki takroriy savol ID kabi 20 ta noto‘g‘ri so‘rov 422 `validation_error` bilan rad etildi va bazaga natija yozilmadi.
+- **Rate limiting:** bitta UUID’dan 6-urinish va bitta IP’dan 21-urinish 429 `rate_limited` + `Retry-After` oldi; `X-Forwarded-For` sarlavhasi cheklovni chetlab o‘tmadi.
+- **Ommaviy API va Apache himoyasi:** `/api/test-savollari` javobida `togri_javob` va `izoh` yo‘q; `/api/config.local.php`, `/api/src/Auth.php`, `/database/schema.sql`, `/.git/HEAD`, `/.gitignore`, `/README.md`, `/tools/serve.js` Apache orqali 403 qaytardi; `/api/adiblar`, `/api/adiblar/navoiy`, `/api/test-savollari` qisqa URL’lari ishladi.
+- **Brauzer tekshiruvi:** API rejimida test davomida DOM’da javob yo‘q, tanlov neytral ko‘rinadi, yakunda avtomatik saqlash va server tahlili ishlaydi; statik rejimda (Node server, API mavjud emas) test JSON’dan ishladi, 3/5 natija va izohlar darhol ko‘rsatildi, konsolda xatolik bo‘lmadi.
+
+> Eslatma: GitHub Pages — faqat statik demo; u yuqoridagi PHP/MySQL amallarini bajarmaydi.
 
 ## Papka tuzilishi
 
 ```text
 .
+├── .htaccess                # Apache ildiz himoyasi (.git, tools, README.md, Indexes)
 ├── .gitignore
 ├── .vscode
 │   └── settings.json
@@ -201,7 +265,9 @@ Barcha SQL so‘rovlar PDO prepared statement orqali bajariladi; jadval/ustun no
 │   ├── .htaccess            # Apache: pretty URL va xavfsizlik
 │   ├── index.php            # Front controller / router
 │   ├── bootstrap.php        # Avtoyuklash va xatoliklar
-│   ├── config.php           # DB, token, CORS sozlamalari
+│   ├── config.php           # DB, token, rate-limit, CORS sozlamalari
+│   ├── config.local.example.php  # config.local.php uchun namuna
+│   ├── config.local.php     # Git’ga qo‘shilmaydigan maxfiy token (lokalda yaratiladi)
 │   └── src
 │       ├── .htaccess
 │       ├── ApiException.php
@@ -234,8 +300,10 @@ Barcha SQL so‘rovlar PDO prepared statement orqali bajariladi; jadval/ustun no
 │   └── materiallar.json
 ├── database
 │   ├── .htaccess
-│   ├── schema.sql          # Jadvallar va v_test_statistika ko‘rinishi
-│   └── seed.sql            # Boshlang‘ich ma’lumotlar (generatsiya qilinadi)
+│   ├── schema.sql          # Jadvallar (test_urinishlari bilan) va v_test_statistika ko‘rinishi
+│   ├── seed.sql            # Boshlang‘ich ma’lumotlar (generatsiya qilinadi)
+│   └── migrations
+│       └── 001_security_hardening.sql  # Eski bazaga foydalanuvchi_id va test_urinishlari
 └── tools
     ├── build-seed.js       # JSON → database/seed.sql
     ├── generate-pdfs.js    # PDF’larni qayta yaratish
@@ -249,22 +317,26 @@ Barcha SQL so‘rovlar PDO prepared statement orqali bajariladi; jadval/ustun no
 
 | Fayl | Vazifasi |
 |---|---|
-| `index.html` | Saytning semantik tuzilishi: header, hero, adiblar, kutubxona, test (natija saqlash formasi bilan), AJAX materiallari, kod oynasi, modal va toast. |
-| `admin.html` | PHP/MySQL backend uchun admin panel sahifasi: token bilan kirish, tablar, jadval, statistikata va tahrirlash oynasi. |
-| `assets/css/style.css` | Asosiy dizayn tizimi: ranglar, glassmorphism, tungi/kunduzgi mavzu, layout, kartalar (`.book-facts`, asarlar sinxroni), `quiz-save` natija formasi, animatsiyalar va responsive qoidalar. |
+| `.htaccess` | Apache ildiz himoyasi: papka ro‘yxatini o‘chirish, `.git`/`.vscode`/`.gitignore` kabi yashirin fayllarni, `tools/` va `README.md` ni tashqaridan ochishni taqiqlash (loyiha ildizi document root bo‘lganda). |
+| `api/.htaccess` | Apache: `mod_rewrite` orqali qisqa API URL’lari; `config.local.php` va manba fayllariga to‘g‘ridan-to‘g‘ri kirishni taqiqlash. |
+| `api/config.local.example.php` | `api/config.local.php` uchun namuna; haqiqiy maxfiy token faqat lokal git’ga qo‘shilmaydigan faylda yoki muhitda saqlanadi. |
+| `index.html` | Saytning semantik tuzilishi: header, hero, adiblar, kutubxona, test (ixtiyoriy ism maydoni, natija holati va javoblar tahlili bilan), AJAX materiallari, kod oynasi, modal va toast. |
+| `admin.html` | PHP/MySQL backend uchun admin panel sahifasi: kuchli token bilan kirish, tablar, jadval, statistika va tahrirlash oynasi. |
+| `assets/css/style.css` | Asosiy dizayn tizimi: ranglar, glassmorphism, tungi/kunduzgi mavzu, layout, kartalar (`.book-facts`, asarlar sinxroni), test tanlov/tahlil uslublari, animatsiyalar va responsive qoidalar. |
 | `assets/css/lesson6.css` | 7-amaliy ish uchun AJAX paneli, skelet yuklanish, holat qatori va material kartochkalari stillari. |
 | `assets/css/admin.css` | Admin panel uslublari: kirish kartasi, tablar, statistika, jadval, tahrirlash dialogi va toast. |
 | `assets/js/api.js` | API mijozi (`window.MerosApi`): `list/get/create/update/remove`, `writers/books/quiz/saveResult/results/stats/health`; `*.github.io` va `file:` da o‘chadi. |
-| `assets/js/app.js` | Asosiy interfeys: mavzu, mobil menyu, scroll, reveal animatsiyalari, adib filtri/qidiruvi, adib modali (API + JSON fallback), test (API savollari va natija saqlash), asarlar sinxroni, kod oynasi va PDF toast. |
+| `assets/js/app.js` | Asosiy interfeys: mavzu, mobil menyu, scroll, reveal animatsiyalari, adib filtri/qidiruvi, adib modali (API + JSON fallback), test (server baholaydigan API rejimi + statik fallback), UUID identifikatsiya, asarlar sinxroni, kod oynasi va PDF toast. |
 | `assets/js/lesson6.js` | jQuery + AJAX: `GET` so‘rovi, `.done()`, `.fail()`, `.always()`, JSON tekshiruvi, event delegation va `slideToggle`. |
 | `assets/js/admin.js` | Admin panel mantiqi: token bilan kirish, CRUD jadvallari, dinamik maydonlar, JSON validatsiya, statistika va natijalarni o‘chirish. |
 | `data/adiblar.json` | 33 nafar adib haqidagi ma’lumotlar; backend bo‘lmaganda modal oyna va seed manbasi. |
 | `data/asarlar.json` | 16 ta asar haqidagi normalizatsiyalangan ma’lumotlar; API va seed manbasi. |
 | `data/test-savollari.json` | 5 ta test savoli; backend bo‘lmaganda fallback va seed manbasi. |
 | `data/materiallar.json` | 6 ta qo‘shimcha o‘quv materiali; AJAX bo‘limi shu fayldan yuklaydi. |
-| `database/schema.sql` | `adiblar`, `asarlar`, `test_savollari`, `test_natijalari` jadvallari va `v_test_statistika` ko‘rinishi. |
+| `database/schema.sql` | `adiblar`, `asarlar`, `test_savollari`, `test_natijalari` (foydalanuvchi UUID bilan), `test_urinishlari` jadvallari va `v_test_statistika` ko‘rinishi. |
+| `database/migrations/001_security_hardening.sql` | Mavjud eski bazani yangilash: `foydalanuvchi_id` ustuni/indeksi va `test_urinishlari` jadvali. |
 | `database/seed.sql` | `tools/build-seed.js` orqali JSON’lardan yaratilgan boshlang‘ich SQL ma’lumotlari. |
-| `api/` | PHP OOP backend: front controller, bootstrap, config va `src/` klasslari (`Database`, `BaseModel`, `Adib`, `Asar`, `TestSavol`, `TestNatija`, `Auth`, `Response`, `ApiException`). |
+| `api/` | PHP OOP backend: front controller, bootstrap, config va `src/` klasslari (`Database`, `BaseModel`, `Adib`, `Asar`, `TestSavol`, `TestNatija`, `Auth`, `Response`, `ApiException`). `config.local.php` faqat lokalda yaratiladi va git’ga qo‘shilmaydi. |
 | `tools/build-seed.js` | `data/*.json` → `database/seed.sql` generatori. |
 | `assets/vendor/jquery-3.7.1.min.js` | Loyiha ichida saqlangan jQuery 3.7.1 (CDN’siz ishlash uchun). |
 | `assets/fonts/` | Fraunces, Manrope va JetBrains Mono shriftlari hamda `fonts.css`. |
@@ -285,7 +357,7 @@ Barcha SQL so‘rovlar PDO prepared statement orqali bajariladi; jadval/ustun no
 6. **Faol navigatsiya** — joriy bo‘limga mos menyu havolasini belgilash.
 7. **Adiblar filtri** — davr bo‘yicha filtrlash va ism/asar bo‘yicha qidirish.
 8. **Adib oynasi** — backend bo‘lsa API’dan (`adiblar`), aks holda `data/adiblar.json`dan ma’lumot yuklab, modalda ko‘rsatish.
-9. **Bilim testi** — savollar API’dan yoki `data/test-savollari.json`dan; dinamik savollar soni, javob tekshiruvi, ball, natija va natijani serverga saqlash.
+9. **Bilim testi** — savollar API’dan (javob/izohsiz) yoki `data/test-savollari.json`dan; API rejimida tanlov neytral ko‘rinadi, yakunda avtomatik server so‘rovi, server hisoblagan ball va javoblar tahlili; statik rejimda darhol izoh va lokal ball.
 10. **Kod oynasi** — HTML/CSS/JS/JSON fayllarini yoritish va tablar orqali almashtirish.
 11. **AJAX maslahatlari** — 404/empty holatlarini qanday tekshirish haqida yordam.
 12. **PDF yuklab olish** — muqova va tugma bosilganda toast va yuklab olish.

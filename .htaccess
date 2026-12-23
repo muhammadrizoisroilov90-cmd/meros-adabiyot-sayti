@@ -1,0 +1,18 @@
+# MEROS — Apache xavfsizlik sozlamalari (loyiha ildizi document root bo‘lganda).
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Yashirin fayl va papkalar (.git, .vscode, .htaccess, .gitignore va h.k.)
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+    # Faqat serverdan bajariladigan/yordamchi papkalarni ommaviy yopish
+    RewriteRule ^(tools)(/|$) - [F,L]
+</IfModule>
+
+# Hujjat va konfiguratsiya fayllarini to‘g‘ridan-to‘g‘ri ochishni taqiqlash
+<FilesMatch "^(README\.md|\.gitignore|\.gitattributes)$">
+    Require all denied
+</FilesMatch>

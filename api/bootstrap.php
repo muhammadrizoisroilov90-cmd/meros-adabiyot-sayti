@@ -51,6 +51,7 @@ if (@date_default_timezone_set($timezone) === false) {
 
 Database::configure($config['db']);
 Auth::configure($config);
+TestNatija::configureRateLimit(isset($config['rate_limit']) && is_array($config['rate_limit']) ? $config['rate_limit'] : []);
 
 set_exception_handler(static function (Throwable $e) use ($config): void {
     error_log('[MEROS API] ' . $e->getMessage() . ' @ ' . $e->getFile() . ':' . $e->getLine());

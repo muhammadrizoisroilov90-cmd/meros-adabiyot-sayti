@@ -19,3 +19,8 @@ Options -Indexes
 <FilesMatch "\.(sql|log|ini|md)$">
     Require all denied
 </FilesMatch>
+
+# Maxfiy lokal konfiguratsiyani to‘g‘ridan-to‘g‘ri ochishni taqiqlash
+<FilesMatch "^config\.local\.php$">
+    Require all denied
+</FilesMatch>

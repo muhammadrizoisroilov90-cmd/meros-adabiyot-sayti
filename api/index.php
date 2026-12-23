@@ -188,6 +188,7 @@ function health_check(): void
         'data' => [
             'status' => $database === 'ok' ? 'ok' : 'degraded',
             'database' => $database,
+            'admin_configured' => Auth::isConfigured(),
             'php' => PHP_VERSION,
             'time' => date('c'),
             'resources' => [
@@ -257,22 +258,31 @@ function handle_savollar(string $method, ?int $id, array $body): void
     $model = new TestSavol();
 
     if ($method === 'GET') {
+        // Admin faqat haqiqiy token bilan barcha savollarni to‘liq ko‘radi.
         $showAll = !empty($_GET['all']) && Auth::check();
-        $query = $_GET;
-
-        if (!$showAll) {
-            $query['faol'] = 1;
-        }
 
         if ($id !== null) {
             $item = $model->find($id);
             if ($item === null || (!$showAll && (int) $item['faol'] !== 1)) {
                 Response::error('not_found', 'Savol topilmadi.', 404);
             }
-            Response::success($item);
+
+            // Ommaviy javobda `togri_javob` va `izoh` test yakunigacha yashiriladi.
+            Response::success($showAll ? $item : $model->toPublic($item));
         }
 
-        $items = $model->all($query);
+        if ($showAll) {
+            $query = $_GET;
+            $items = $model->all($query);
+        } else {
+            // Ommaviy so‘rovda qidiruv/tartiblash orqali izoh yoki javobni
+            // bilvosita aniqlashga yo‘l qo‘ymaslik uchun faqat faol savollar.
+            $query = ['faol' => 1];
+            $items = array_map(static function (array $item) use ($model): array {
+                return $model->toPublic($item);
+            }, $model->all($query));
+        }
+
         Response::success($items, list_meta($model, $items, $query));
     }
 
@@ -307,7 +317,7 @@ function handle_natijalar(string $method, ?int $id, array $body): void
     $model = new TestNatija();
 
     if ($method === 'POST') {
-        Response::success($model->saveResult($body), [], 201);
+        Response::success($model->saveResult($body, client_ip()), [], 201);
     }
 
     Auth::requireAdmin();
@@ -340,6 +350,17 @@ function handle_natijalar(string $method, ?int $id, array $body): void
     }
 
     Response::error('method_not_allowed', 'Bu HTTP metod qo‘llab-quvvatlanmaydi.', 405);
+}
+
+/**
+ * Mijoz IP manzilini faqat ishonchli `REMOTE_ADDR` dan oladi.
+ * `X-Forwarded-For` kabi mijoz yuboradigan sarlavhalarga ishonilmaydi.
+ */
+function client_ip(): string
+{
+    $ip = isset($_SERVER['REMOTE_ADDR']) ? trim((string) $_SERVER['REMOTE_ADDR']) : '';
+
+    return ($ip !== '' && filter_var($ip, FILTER_VALIDATE_IP) !== false) ? $ip : '';
 }
 
 /**

@@ -82,8 +82,8 @@
       searchPlaceholder: "Savol matni bo‘yicha qidirish..."
     },
     "test-natijalari": {
-      columns: ["ID", "Ism", "Ball", "Foiz", "Sarflangan vaqt", "Sana", "Amallar"],
-      searchPlaceholder: "Ishtirokchi ismi bo‘yicha qidirish..."
+      columns: ["ID", "Foydalanuvchi", "Ism", "Ball", "Foiz", "Sarflangan vaqt", "Sana", "Amallar"],
+      searchPlaceholder: "Ism yoki foydalanuvchi ID bo‘yicha qidirish..."
     }
   };
 
@@ -138,6 +138,12 @@
   function truncate(text, max) {
     var value = String(text === null || text === undefined ? "" : text);
     return value.length > max ? value.slice(0, max - 1) + "…" : value;
+  }
+
+  function shortUserId(value) {
+    var id = String(value || "").trim();
+    if (!id) return "—";
+    return id.length > 14 ? id.slice(0, 8) + "…" + id.slice(-4) : id;
   }
 
   function formatDate(value) {
@@ -195,6 +201,12 @@
     logout("Sessiya tugadi yoki token o‘zgargan. Iltimos, qayta kiring.");
   }
 
+  function handleAdminNotConfigured(message) {
+    var text = message || "Admin token sozlanmagan.";
+    logout(text);
+    disableLogin(text);
+  }
+
   var $loginForm = $("#login-form");
   var $loginToken = $("#login-token");
 
@@ -221,6 +233,10 @@
         disableLogin("API server topilmadi. Admin panel faqat PHP/MySQL o‘rnatilgan serverda ishlaydi.");
         return;
       }
+      if (error && error.code === "admin_not_configured") {
+        disableLogin(apiErrorMessage(error));
+        return;
+      }
       $loginForm.find("input, button").prop("disabled", false);
       $("#login-submit").text("Kirish");
       if (error && error.status === 401) {
@@ -244,7 +260,12 @@
     $loginForm.find("input, button").prop("disabled", true);
     showLoginMessage("API tekshirilmoqda...", false);
 
-    window.MerosApi.health().done(function () {
+    window.MerosApi.health().done(function (data) {
+      if (data && data.admin_configured === false) {
+        disableLogin("Admin token sozlanmagan. Uni MEROS_ADMIN_TOKEN muhit o‘zgaruvchisi yoki api/config.local.php fayli orqali belgilang.");
+        return;
+      }
+
       $loginForm.find("input, button").prop("disabled", false);
       showLoginMessage("", false);
 
@@ -258,6 +279,10 @@
     }).fail(function (error) {
       if (error && error.code === "api_unavailable") {
         disableLogin("API server topilmadi. Admin panel faqat PHP/MySQL o‘rnatilgan serverda ishlaydi.");
+        return;
+      }
+      if (error && error.code === "admin_not_configured") {
+        disableLogin(apiErrorMessage(error));
         return;
       }
       $loginForm.find("input, button").prop("disabled", false);
@@ -302,6 +327,7 @@
         renderStats(stats);
       }).fail(function (error) {
         if (error && error.status === 401) handleUnauthorized();
+        else if (error && error.code === "admin_not_configured") handleAdminNotConfigured(apiErrorMessage(error));
       });
     }
 
@@ -324,6 +350,10 @@
       if (requestId !== state.requestId) return;
       if (error && error.status === 401) {
         handleUnauthorized();
+        return;
+      }
+      if (error && error.code === "admin_not_configured") {
+        handleAdminNotConfigured(apiErrorMessage(error));
         return;
       }
       state.items = [];
@@ -403,6 +433,7 @@
 
     return [
       textCell(String(item.id)),
+      textCell(shortUserId(item.foydalanuvchi_id), item.foydalanuvchi_id || ""),
       textCell(item.ism || "Anonim"),
       textCell(Number(item.ball) + " / " + Number(item.jami)),
       textCell(formatNumber(item.foiz) + "%"),
@@ -753,6 +784,11 @@
         handleUnauthorized();
         return;
       }
+      if (error && error.code === "admin_not_configured") {
+        closeEditor();
+        handleAdminNotConfigured(apiErrorMessage(error));
+        return;
+      }
       $("#editor-error").prop("hidden", false).text(apiErrorMessage(error));
       $submit.prop("disabled", false).text("Saqlash");
     });
@@ -771,6 +807,10 @@
     }).fail(function (error) {
       if (error && error.status === 401) {
         handleUnauthorized();
+        return;
+      }
+      if (error && error.code === "admin_not_configured") {
+        handleAdminNotConfigured(apiErrorMessage(error));
         return;
       }
       showToast(apiErrorMessage(error), "error");

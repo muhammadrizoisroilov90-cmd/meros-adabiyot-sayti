@@ -49,6 +49,27 @@ final class TestSavol extends BaseModel
     }
 
     /**
+     * Ommaviy API uchun xavfsiz ko‘rinish: to‘g‘ri javob va izoh
+     * test yakunigacha (natija POST qilinmaguncha) oshkor qilinmaydi.
+     *
+     * @param array<string, mixed> $item
+     * @return array<string, mixed>
+     */
+    public function toPublic(array $item): array
+    {
+        $variants = isset($item['variantlar']) && is_array($item['variantlar'])
+            ? array_values(array_map('strval', $item['variantlar']))
+            : [];
+
+        return [
+            'id' => isset($item['id']) ? (int) $item['id'] : 0,
+            'savol' => (string) ($item['savol'] ?? ''),
+            'variantlar' => $variants,
+            'tartib' => isset($item['tartib']) ? (int) $item['tartib'] : 0,
+        ];
+    }
+
+    /**
      * Qisman yangilashda `variantlar` va `togri_javob` juftligini saqlab qoladi,
      * shunda indeks har doim joriy variantlar soniga nisbatan tekshiriladi.
      */
